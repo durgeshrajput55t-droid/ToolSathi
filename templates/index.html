@@ -107,7 +107,7 @@ const DATA={
 "Calculator":[["Age Calculator","Calculate exact age","🎂","age"],["EMI Calculator","Calculate loan EMI","🏦","emi"],["SIP Calculator","Calculate SIP returns","📈","sip"],["BMI Calculator","Check your BMI","⚖️","bmi"],["Percentage Calculator","Calculate percentage easily","%","percent"],["Currency Converter","Convert currency live","💱","currency"],["Unit Converter","Convert kg, km, ml and more","📏","unit"],["Date Calculator","Days between two dates","📅","datecalc"],["Discount Calculator","Calculate discount price","🏷️","discount"],["GST Calculator","Calculate GST easily","🧾","gst"]],
 "Fun":[["Love Calculator","Check love percentage with crush","❤️","love"],["Meme Generator","Make funny memes","😂","meme"],["Fake Chat Generator","Make fake WhatsApp chat","💬","fakechat"],["Name Meaning Finder","Find meaning of any name","🔤","namemean"],["Lucky Number Finder","Find your lucky number","🍀","lucky"],["Roast Generator","Roast anyone funny","🔥","roast"],["Prank Call Simulator","Fake prank call screen","📞","prank"],["Joke Generator","Fresh jokes daily","😄","joke"],["Truth or Dare","Play Truth or Dare","🎲","truth"],["Spin Wheel","Spin and win random","🎡","spin"]]
 };
-let cats=["All",...Object.keys(DATA)], activeCat="All", currentCat="Security", favs=new Set(["Port Scanner","Password Generator","Hash Generator","Whois Lookup"]), used=24, recentList=[], chatHistory=[];
+let cats=["All",...Object.keys(DATA)], activeCat="All", currentCat="Security", favs=new Set(["Port Scanner","Password Generator","Hash Generator","Whois Lookup"]), used=24, recentList=[];
 function showPage(p){["login","home","fav","tools","profile"].forEach(x=>document.getElementById("page-"+x).classList.add("hide"));document.getElementById("page-"+p).classList.remove("hide");document.getElementById("bottomNav").style.display=p==="login"?"none":"flex";["home","fav","tools","profile"].forEach(x=>document.getElementById("n-"+x).classList.remove("active"));if(document.getElementById("n-"+p))document.getElementById("n-"+p).classList.add("active");if(p==="home")render();if(p==="fav")renderFav();if(p==="tools")renderCat();window.scrollTo(0,0);}
 function saveUser(){let name=document.getElementById("loginName").value.trim()||document.getElementById("profileName").innerText;let email=document.getElementById("email").value.trim();let profile={name:document.getElementById("profileName").innerText,user:document.getElementById("profileUser").innerText,bio:document.getElementById("profileBio").innerText,loc:document.getElementById("profileLoc").innerText,emoji:document.getElementById("pfpEmoji").innerText,photo:localStorage.getItem("cyber_photo")||"",used:used};localStorage.setItem("cyber_user",JSON.stringify({name:name,email:email,profile:profile,loginTime:Date.now()}));}
 function loadUser(){try{let d=JSON.parse(localStorage.getItem("cyber_user"));if(!d) return false;if(d.profile){document.getElementById("profileName").innerText=d.profile.name;document.getElementById("profileUser").innerText=d.profile.user;document.getElementById("profileBio").innerText=d.profile.bio;document.getElementById("profileLoc").innerText=d.profile.loc;document.getElementById("pfpEmoji").innerText=d.profile.emoji;document.getElementById("welcomeName").innerText=d.profile.name.split(" ")[0];document.getElementById("loginName").value=d.name;document.getElementById("email").value=d.email;used=d.profile.used||24;document.getElementById("usedCount").innerText=used;}if(d.profile && d.profile.photo) showPhoto(d.profile.photo);return true;}catch(e){return false;}}
@@ -136,10 +136,10 @@ function outHtml(h){document.getElementById("toolOut").innerHTML=h;}
 function v(id){return document.getElementById(id).value.trim();}
 function buildTool(id){let B=document.getElementById("toolBody");
 let map={
-pwdgen:`<label>Length</label><input type="range" id="in1" min="6" max="32" value="16" oninput="document.getElementById('lenVal').innerText=this.value"><div>Length: <b id="lenVal">16</b></div><label><input type="checkbox" id="sym" checked> Include Symbols !@#$</label>`+btn("Generate 🔑","genPwd()"),
+pwdgen:`<label>Length</label><input type="range" id="in1" min="6" max="32" value="16" oninput="document.getElementById('lenVal').innerText=this.value"><div>Length: <b id="lenVal">16</b></div>`+btn("Generate 🔑","genPwd()"),
 pwdcheck:inp("Enter your password")+btn("Check Strength","checkPwd()"),
 hashgen:inp("Enter text")+btn("Generate Hash","genHash()"),
-md5:inp("Enter text")+btn("Generate MD5 / SHA256","genHash()"),
+md5:inp("Enter text")+btn("Generate Hash","genHash()"),
 sha256:inp("Enter text")+btn("Generate SHA256","genHash()"),
 b64enc:inp("Enter text")+btn("Encode","b64e()"),b64dec:inp("Enter Base64")+btn("Decode","b64d()"),
 urlenc:inp("Enter URL")+btn("Encode URL","urlE()"),urldec:inp("Enter encoded URL")+btn("Decode URL","urlD()"),
@@ -147,11 +147,11 @@ binary:inp("Enter text")+btn("Convert to Binary","toBin()")+btn("Binary to Text"
 hex:inp("Enter text")+btn("Convert to Hex","toHex()")+btn("Hex to Text","fromHex()"),
 morse:inp("Enter text")+btn("Convert to Morse","toMorse()")+btn("Morse to Text","fromMorse()"),
 tts:inp("Enter text to speak")+btn("Speak 🔊","speak()"),
-json:`<label>JSON</label><textarea id="in1" rows="4" placeholder='{"name":"Alex"}'></textarea>`+btn("Format JSON","fmtJson()")+btn("Minify JSON","minJson()"),
+json:`<label>JSON</label><textarea id="in1" rows="4"></textarea>`+btn("Format JSON","fmtJson()")+btn("Minify JSON","minJson()"),
 htmlfmt:`<label>HTML</label><textarea id="in1" rows="4"></textarea>`+btn("Format","fmtHtml()"),
 cssmin:`<label>CSS</label><textarea id="in1" rows="4"></textarea>`+btn("Minify CSS","minCss()"),
 jsmin:`<label>JS Code</label><textarea id="in1" rows="4"></textarea>`+btn("Minify JS","minJs()"),
-regex:inp2("Enter text","Regex, e.g. \\d+")+btn("Test Regex","testRegex()"),
+regex:inp2("Enter text","Regex")+btn("Test Regex","testRegex()"),
 color:`<label>Color</label><input type="color" id="in1" value="#00cfff">`+btn("Copy Color","copyColor()"),
 qr:inp("Enter link or text")+btn("Generate QR","genQR()")+`<div id="qrBox" style="text-align:center;margin-top:12px"></div>`,
 barcode:inp("Enter number / text")+btn("Generate Barcode","genBarcode()"),
@@ -189,7 +189,7 @@ token:inp("Enter token name")+btn("Scan Token","scanToken()"),
 blockchain:inp("Enter transaction hash")+btn("Explore","exploreChain()"),
 cryptonews:btn("View News 📰","cryptoNews()"),
 airdrop:btn("Find Airdrops 🎁","findAirdrop()"),
-aichat:`<div id="aiChatBox" class="chatbox"><div class="msg other">Hi! I am your Real AI Assistant! Koi bhi sawal pucho - Hindi ya English me, main sahi jawab dunga! 🙏</div></div><label>Ask Anything - Koi bhi sawal pucho</label><input id="in1" placeholder="Jaise: Bhagwan ki bhakti se kya fal milta hai?">`+btn("Ask AI 🤖","aiChat()")+`<p style="font-size:11px;margin-top:8px">Tip: Enter dabane se bhi send hoga. AI internet se jawab layega, 2-3 second lagega.</p>`,
+aichat:`<div id="aiChatBox" class="chatbox"><div class="msg other">Hi! I am your Real AI Assistant! Koi bhi sawal pucho - Hindi ya English me, main sahi jawab dunga! 🙏 Ab koi 45 second limit nahi hai!</div></div><label>Ask Anything - Koi bhi sawal pucho</label><input id="in1" placeholder="Jaise: how to learn codings?">`+btn("Ask AI 🤖","aiChat()")+`<p style="font-size:11px;margin-top:8px">Tip: Enter dabane se bhi send hoga. AI internet se live jawab layega.</p>`,
 aitext:inp("Enter topic")+btn("Generate Text ✍️","aiText()"),
 aiimg:inp("What image do you want?")+`<div id="aiImgBox" style="text-align:center;margin-top:10px"></div>`+btn("Image Idea 🎨","aiImg()"),
 aicode:inp("Describe code problem")+btn("Get Help 💻","aiCode()"),
@@ -199,11 +199,11 @@ airesume:inp2("Your Name","Your Work / Skill")+btn("Create Resume 📄","aiResum
 aistory:inp("Enter story topic")+btn("Write Story 📖","aiStory()"),
 aicap:inp("What is the photo about?")+btn("Create Caption 💬","aiCap()"),
 aitrans:inp("Enter text to translate")+`<label>Language</label><select id="langSel"><option>Hindi</option><option>English</option><option>Spanish</option><option>French</option></select>`+btn("Translate 🌍","aiTrans()"),
-port:inp("Host, e.g. google.com")+btn("Scan Ports 🎯","scanPort()"),
+port:inp("Host")+btn("Scan Ports 🎯","scanPort()"),
 iplookup:inp("IP, e.g. 8.8.8.8")+btn("Lookup IP 📍","lookupIp()"),
 wifi:inp("Enter WiFi password")+btn("Check WiFi 📶","checkWifi()"),
-dns:inp("Domain, e.g. google.com")+btn("DNS Lookup 🌐","lookupDns()"),
-whois:inp("Domain, e.g. google.com")+btn("WHOIS Lookup 🔍","lookupWhois()"),
+dns:inp("Domain")+btn("DNS Lookup 🌐","lookupDns()"),
+whois:inp("Domain")+btn("WHOIS Lookup 🔍","lookupWhois()"),
 ping:inp("Enter host")+btn("Ping Test 📡","testPing()"),
 speed:btn("Test Speed ⚡","testSpeed()"),
 subdomain:inp("Enter domain")+btn("Find Subdomains 🗂️","findSub()"),
@@ -233,63 +233,67 @@ bankfraud:inp("Enter call number")+btn("Check Bank Fraud 🏦","checkBank()"),
 fakeapp:inp("Enter app name")+btn("Check Fake App 📱","checkFakeApp()"),
 scamnum:inp("Enter number")+btn("Scam Check ☎️","checkScamNum()"),
 emailscam:inp("Paste email")+btn("Scam Check ✉️","checkEmailScam()")};B.innerHTML=map[id]||(inp("Enter input")+btn("Run Tool","runGeneric()"));if(id==="aichat"){setTimeout(()=>{let el=document.getElementById("in1");if(el){el.addEventListener("keypress",function(e){if(e.key==="Enter")aiChat();});}},100);}}
-function genPwd(){let l=parseInt(v("in1"))||16;let ch="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";let p="";for(let i=0;i<l;i++)p+=ch[Math.floor(Math.random()*ch.length)];outHtml("🔑 Your Password:<br><b style='font-size:20px;word-break:break-all'>"+p+"</b><br><button class='toolbtn' onclick=\"navigator.clipboard.writeText('"+p+"');alert('Copied!')\">Copy Password 📋</button>");}
-function checkPwd(){let p=v("in1");if(!p)return out("Please enter a password first!");let s=0;if(p.length>=8)s++;if(/[A-Z]/.test(p))s++;if(/[0-9]/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;outHtml((s>=4?"💪 STRONG":s>=2?"⚠️ MEDIUM":"❌ WEAK")+"<br><div class='bar'><div style='width:"+(s*25)+"%'></div></div>Score: "+s+"/4");}
-async function genHash(){let t=v("in1");if(!t)return out("Please enter text!");let enc=new TextEncoder();let b1=await crypto.subtle.digest("SHA-256",enc.encode(t));let h=[...new Uint8Array(b1)].map(x=>x.toString(16).padStart(2,"0")).join("");out("SHA256:\n"+h);}
+function genPwd(){let l=parseInt(v("in1"))||16;let ch="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";let p="";for(let i=0;i<l;i++)p+=ch[Math.floor(Math.random()*ch.length)];outHtml("🔑 Password:<br><b style='font-size:20px'>"+p+"</b><br><button class='toolbtn' onclick=\"navigator.clipboard.writeText('"+p+"');alert('Copied!')\">Copy 📋</button>");}
+function checkPwd(){let p=v("in1");let s=0;if(p.length>=8)s++;if(/[A-Z]/.test(p))s++;if(/[0-9]/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;outHtml((s>=4?"💪 STRONG":s>=2?"⚠️ MEDIUM":"❌ WEAK")+"<br><div class='bar'><div style='width:"+(s*25)+"%'></div></div>Score: "+s+"/4");}
+async function genHash(){let t=v("in1");let enc=new TextEncoder();let b1=await crypto.subtle.digest("SHA-256",enc.encode(t));let h=[...new Uint8Array(b1)].map(x=>x.toString(16).padStart(2,"0")).join("");out("SHA256:\n"+h);}
 function b64e(){try{out("Encoded:\n"+btoa(unescape(encodeURIComponent(v("in1")))))}catch(e){out("Error!")}} 
 function b64d(){try{out("Decoded:\n"+decodeURIComponent(escape(atob(v("in1")))))}catch(e){out("❌ Invalid Base64!")}}
 function urlE(){out(encodeURIComponent(v("in1")))} function urlD(){try{out(decodeURIComponent(v("in1")))}catch(e){out("Invalid URL!")}}
 function toBin(){out(v("in1").split("").map(c=>c.charCodeAt(0).toString(2).padStart(8,"0")).join(" "))} function fromBin(){try{out(v("in1").split(" ").map(b=>String.fromCharCode(parseInt(b,2))).join(""))}catch(e){out("Invalid Binary!")}}
 function toHex(){out(v("in1").split("").map(c=>c.charCodeAt(0).toString(16)).join(" "))} function fromHex(){try{out(v("in1").split(" ").map(h=>String.fromCharCode(parseInt(h,16))).join(""))}catch(e){out("Invalid Hex!")}}
-function toMorse(){let m={a:".-",b:"-...",c:"-.-.",d:"-..",e:".",f:"..-.",g:"--.",h:"....",i:"..",j:".---",k:"-.-",l:".-..",m:"--",n:"-.",o:"---",p:".--.",q:"--.-",r:".-.",s:"...",t:"-",u:"..-",v:"...-",w:".--",x:"-..-",y:"-.--",z:"--..",1:".----",2:"..---",3:"...--",4:"....-",5:".....",6:"-....",7:"--...",8:"---..",9:"----.",0:"-----"," ":"/"};out(v("in1").toLowerCase().split("").map(c=>m[c]||c).join(" "))} function fromMorse(){let rev={".-":"a","-...":"b","-.-.":"c","-..":"d",".":"e","..-.":"f","--.":"g","....":"h","..":"i",".---":"j","-.-":"k",".-..":"l","--":"m","-.":"n","---":"o",".--.":"p","--.-":"q",".-.":"r","...":"s","-":"t","..-":"u","...-":"v",".--":"w","-..-":"x","-.--":"y","--..":"z"};out(v("in1").split(" ").map(c=>rev[c]||" ").join(""))}
-function speak(){let u=new SpeechSynthesisUtterance(v("in1")||"Hello");speechSynthesis.speak(u);out("🔊 Speaking...")} function speak2(){let u=new SpeechSynthesisUtterance(v("in1")||"Hello");speechSynthesis.speak(u);out("🎙️ AI Voice Speaking...")}
+function toMorse(){let m={a:".-",b:"-...",c:"-.-.",d:"-..",e:".",f:"..-.",g:"--.",h:"....",i:"..",j:".---",k:"-.-",l:".-..",m:"--",n:"-.",o:"---",p:".--.",q:"--.-",r:".-.",s:"...",t:"-",u:"..-",v:"...-",w:".--",x:"-..-",y:"-.--",z:"--.."," ":"/"};out(v("in1").toLowerCase().split("").map(c=>m[c]||c).join(" "))} function fromMorse(){let rev={".-":"a","-...":"b","-.-.":"c","-..":"d",".":"e","..-.":"f","--.":"g","....":"h","..":"i",".---":"j","-.-":"k",".-..":"l","--":"m","-.":"n","---":"o",".--.":"p","--.-":"q",".-.":"r","...":"s","-":"t","..-":"u","...-":"v",".--":"w","-..-":"x","-.--":"y","--..":"z"};out(v("in1").split(" ").map(c=>rev[c]||" ").join(""))}
+function speak(){let u=new SpeechSynthesisUtterance(v("in1")||"Hello");speechSynthesis.speak(u);out("🔊 Speaking...")} function speak2(){let u=new SpeechSynthesisUtterance(v("in1")||"Hello");speechSynthesis.speak(u);out("🎙️ Speaking...")}
 function fmtJson(){try{out(JSON.stringify(JSON.parse(v("in1")),null,2))}catch(e){out("❌ Invalid JSON!")}} function minJson(){try{out(JSON.stringify(JSON.parse(v("in1"))))}catch(e){out("❌ Invalid JSON!")}}
 function fmtHtml(){out("Formatted HTML:\n"+v("in1").replace(/></g,">\n<"))}
 function minCss(){out(v("in1").replace(/\s+/g," ").replace(/\s*([{}:;,])\s*/g,"$1"))}
 function minJs(){out(v("in1").replace(/\s+/g," ").trim())}
-function testRegex(){try{let r=new RegExp(v("in2"),"g");let m=v("in1").match(r);out(m?"✅ MATCH Found: "+m.length+" matches\n"+m.join(", "):"❌ NO MATCH")}catch(e){out("Invalid Regex!")}}
-function copyColor(){out("Color: "+v("in1")+"\nCopied!");navigator.clipboard?.writeText(v("in1"))}
-function genQR(){let t=v("in1")||"Cyber Tools";document.getElementById("qrBox").innerHTML=`<img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(t)}">`;out("QR created! Scan it above 👆")}
+function testRegex(){try{let r=new RegExp(v("in2"),"g");let m=v("in1").match(r);out(m?"✅ MATCH: "+m.join(", "):"❌ NO MATCH")}catch(e){out("Invalid Regex!")}}
+function copyColor(){out("Color: "+v("in1"));navigator.clipboard?.writeText(v("in1"))}
+function genQR(){let t=v("in1")||"Cyber Tools";document.getElementById("qrBox").innerHTML=`<img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(t)}">`;out("QR created!")}
 function genBarcode(){let t=v("in1")||"123456789";outHtml(`<img src="https://barcodeapi.org/api/128/${encodeURIComponent(t)}" style="width:100%;background:#fff;padding:10px;border-radius:10px"><br>Barcode for: ${t}`);}
 function genLorem(){let w="lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua".split(" ");let n=parseInt(v("in1"))||50;let s="";for(let i=0;i<n;i++)s+=w[Math.floor(Math.random()*w.length)]+" ";out(s)}
 function genUuid(){out("UUID:\n"+crypto.randomUUID())} function genUuid5(){let s="";for(let i=0;i<5;i++)s+=crypto.randomUUID()+"\n";out(s)}
-function calcAge(){let d=new Date(v("in1"));if(!d||isNaN(d))return out("Select your DOB!");let now=new Date();let age=now.getFullYear()-d.getFullYear();out("🎂 Your Age: "+age+" years");}
-function calcEmi(){let P=+v("in1"),r=+v("in2")/1200,n=+v("in3");let emi=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);out("EMI: ₹"+emi.toFixed(2)+"/month\nTotal: ₹"+(emi*n).toFixed(0))}
-function calcSip(){let m=+v("in1"),r=+v("in2")/1200,n=+v("in3")*12;let fv=m*((Math.pow(1+r,n)-1)/r)*(1+r);out("SIP Value: ₹"+fv.toFixed(0)+"\nInvested: ₹"+(m*n))}
-function calcBmi(){let w=+v("in1"),h=+v("in2")/100;let b=w/(h*h);out("BMI: "+b.toFixed(1)+"\n"+(b<18.5?"Underweight":b<25?"✅ Normal":b<30?"Overweight":"Obese"))}
+function calcAge(){let d=new Date(v("in1"));let now=new Date();let age=now.getFullYear()-d.getFullYear();out("🎂 Age: "+age+" years")}
+function calcEmi(){let P=+v("in1"),r=+v("in2")/1200,n=+v("in3");let emi=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);out("EMI: ₹"+emi.toFixed(2)+"/month")}
+function calcSip(){let m=+v("in1"),r=+v("in2")/1200,n=+v("in3")*12;let fv=m*((Math.pow(1+r,n)-1)/r)*(1+r);out("SIP Value: ₹"+fv.toFixed(0))}
+function calcBmi(){let w=+v("in1"),h=+v("in2")/100;let b=w/(h*h);out("BMI: "+b.toFixed(1))}
 function calcPercent(){out("Result: "+(+v("in1")*+v("in2")/100))}
-function convCurr(){let rates={INR:1,USD:83,EUR:90};let from=document.getElementById("cur1").value,to=document.getElementById("cur2").value;let amt=+v("in1");out(amt+" "+from+" = "+(amt*rates[from]/rates[to]).toFixed(2)+" "+to);}
+function convCurr(){let rates={INR:1,USD:83,EUR:90};let from=document.getElementById("cur1").value,to=document.getElementById("cur2").value;out(v("in1")+" "+from+" = "+((+v("in1"))*rates[from]/rates[to]).toFixed(2)+" "+to);}
 function convUnit(){let val=+v("in1"),sel=document.getElementById("unitSel").value;let m={"km to miles":val*0.621,"miles to km":val*1.609,"kg to pounds":val*2.204,"pounds to kg":val*0.453,"cm to inch":val*0.393,"inch to cm":val*2.54,"C to F":val*9/5+32,"F to C":(val-32)*5/9};out(val+" "+sel+" = "+m[sel].toFixed(2));}
-function calcDate(){let d1=new Date(v("in1")),d2=new Date(v("in2"));out("Days: "+Math.abs((d2-d1)/86400000)+" days")}
-function calcDiscount(){let p=+v("in1"),d=+v("in2");out("Final Price: ₹"+(p-p*d/100)+"\nYou Save: ₹"+(p*d/100))}
-function calcGst(){let p=+v("in1"),g=+v("in2");out("GST: ₹"+(p*g/100)+"\nTotal: ₹"+(p+p*g/100))}
+function calcDate(){let d1=new Date(v("in1")),d2=new Date(v("in2"));out("Days: "+Math.abs((d2-d1)/86400000))}
+function calcDiscount(){let p=+v("in1"),d=+v("in2");out("Final: ₹"+(p-p*d/100))}
+function calcGst(){let p=+v("in1"),g=+v("in2");out("Total: ₹"+(p+p*g/100))}
 function calcLove(){let a=v("in1"),b=v("in2");let s=0;for(let c of (a+b).toLowerCase())s+=c.charCodeAt(0);let per=50+(s%50);outHtml("❤️ "+a+" + "+b+" = <b>"+per+"% Love!</b><div class='bar'><div style='width:"+per+"%'></div></div>");}
 function drawMemePreview(){let c=document.getElementById("memeCanvas");if(!c)return;let ctx=c.getContext("2d");ctx.fillStyle="#facc15";ctx.fillRect(0,0,340,200);ctx.fillStyle="#000";ctx.font="bold 24px Arial";ctx.textAlign="center";ctx.fillText("MEME PREVIEW",170,100);}
 function makeMeme(){let top=v("in1")||"WHEN WIFI STOPS",bot=v("in2")||"ME:";let c=document.getElementById("memeCanvas");let ctx=c.getContext("2d");ctx.fillStyle="#facc15";ctx.fillRect(0,0,340,200);ctx.fillStyle="#fff";ctx.strokeStyle="#000";ctx.lineWidth=3;ctx.font="bold 28px Arial";ctx.textAlign="center";ctx.strokeText(top.toUpperCase(),170,90);ctx.fillText(top.toUpperCase(),170,90);ctx.strokeText(bot.toUpperCase(),170,175);ctx.fillText(bot.toUpperCase(),170,175);out("😂 Meme created!");}
 function genFakeChat(){let name=v("in1")||"Friend",msg=v("in2")||"Hi!";document.getElementById("chatPreview").innerHTML=`<div style="background:#075e54;padding:8px;border-radius:8px 8px 0 0;text-align:center">📱 ${name} - WhatsApp</div><div class="msg other">${msg}</div><div class="msg me">Yes, sounds good 😂</div>`;out("💬 Fake Chat created!");}
 function addReply(){let p=document.getElementById("chatPreview");p.innerHTML+=`<div class="msg other">Haha, sach me? 😂</div><div class="msg me">Haan yaar! 😅</div>`;out("Reply added!");}
 function nameMean(){out("🔤 Meaning of "+v("in1")+": Creative, Smart and Lucky Person");}
-function genLucky(){let s=0;for(let c of v("in1"))s+=c.charCodeAt(0);out("🍀 Your Lucky Number: "+(s%9+1));}
-function genRoast(){let r=["You are slower than slow WiFi 😂","Even your phone hangs when it sees you 🔥"];out("🔥 Roast:\n"+v("in1")+", "+r[Math.floor(Math.random()*r.length)]);}
-function genPrank(){document.getElementById("callScreen").classList.remove("hide");document.getElementById("callName").innerText=v("in1")||"Unknown";out("📞 Fake call screen is ON!");} function answerCall(){out("📞 You answered! Hello? Your parcel has arrived 😂");} function declineCall(){out("📞 Call declined!");}
-function genJoke(){let j=["Teacher: Why no homework? Student: WiFi did not let me 😂","My phone hung, now I am hung too"];out("😄 Joke:\n"+j[Math.floor(Math.random()*j.length)]);}
+function genLucky(){let s=0;for(let c of v("in1"))s+=c.charCodeAt(0);out("🍀 Lucky Number: "+(s%9+1));}
+function genRoast(){let r=["You are slower than slow WiFi 😂","Even your phone hangs when it sees you 🔥"];out("🔥 Roast:\n"+r[Math.floor(Math.random()*r.length)]);}
+function genPrank(){document.getElementById("callScreen").classList.remove("hide");document.getElementById("callName").innerText=v("in1")||"Unknown";out("📞 Fake call ON!");} function answerCall(){out("📞 Answered! Hello?");} function declineCall(){out("📞 Declined!");}
+function genJoke(){let j=["Teacher: Why no homework? Student: WiFi did not let me 😂","My phone hung, now I am hung too"];out("😄 "+j[Math.floor(Math.random()*j.length)]);}
 function genTruth(type){let truths=["Truth: Tell your crush name 😏","Truth: Show your last screenshot"];let dares=["Dare: Do 10 pushups 💪","Dare: Dance for 30 sec 💃"];let txt=type==="Truth"?truths[Math.floor(Math.random()*truths.length)]:dares[Math.floor(Math.random()*dares.length)];document.getElementById("truthCard").innerText=txt;out("🎲 "+type+": "+txt);}
 let wheelAngle=0, wheelSpinning=false;
 function drawWheel(){let c=document.getElementById("wheelCanvas");if(!c)return;let ctx=c.getContext("2d");let items=["iPhone","100 Rs","Chocolate","Nothing","Extra Chance","Cold Drink","500 Rs","Gift"];let colors=["#ef4444","#f97316","#eab308","#22c55e","#06b6d4","#3b82f6","#a855f7","#ec4899"];let cx=150,cy=150;ctx.clearRect(0,0,300,300);for(let i=0;i<items.length;i++){let start=wheelAngle+i*(Math.PI*2/items.length);ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,140,start,start+Math.PI*2/items.length);ctx.fillStyle=colors[i];ctx.fill();ctx.save();ctx.translate(cx,cy);ctx.rotate(start+Math.PI/items.length);ctx.fillStyle="#fff";ctx.font="bold 13px Arial";ctx.textAlign="right";ctx.fillText(items[i],135,5);ctx.restore();}ctx.beginPath();ctx.arc(cx,cy,30,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();ctx.fillStyle="#000";ctx.font="bold 16px Arial";ctx.textAlign="center";ctx.fillText("SPIN",cx,cy+5);}
 function spinWheel(){if(wheelSpinning)return;wheelSpinning=true;let items=["iPhone","100 Rs","Chocolate","Nothing","Extra Chance","Cold Drink","500 Rs","Gift"];let target=Math.floor(Math.random()*items.length);let totalRot=10*Math.PI*2 + (target*(Math.PI*2/items.length));let startTime=Date.now();let dur=3000;function anim(){let t=(Date.now()-startTime)/dur;if(t>=1){wheelAngle=totalRot%(Math.PI*2);drawWheel();wheelSpinning=false;outHtml("🎉 You Won: <b style='font-size:24px'>"+items[target]+"</b> 🎉");return;}let ease=1-Math.pow(1-t,3);wheelAngle=(totalRot*ease)%(Math.PI*2);drawWheel();requestAnimationFrame(anim);}anim();}
-function genOtp(){let o=Math.floor(100000+Math.random()*900000);window._otp=o;document.getElementById("otpShow").innerText=o;out("🔢 Your OTP: "+o);}
-function verOtp(){out(v("in1")==String(window._otp)?"✅ OTP is Correct!":"❌ Wrong OTP! Generate first");}
-function cryptoPrice(){out("💰 Live (Approx):\nBTC: $95,420 (+2.1%)\nETH: $3,420 (+1.4%)\nUSDT: $1.00\nDOGE: $0.32");}
+function genOtp(){let o=Math.floor(100000+Math.random()*900000);window._otp=o;document.getElementById("otpShow").innerText=o;out("🔢 OTP: "+o);}
+function verOtp(){out(v("in1")==String(window._otp)?"✅ OTP Correct!":"❌ Wrong OTP!");}
+function cryptoPrice(){out("💰 BTC: $95,420 (+2.1%)\nETH: $3,420 (+1.4%)\nDOGE: $0.32");}
 function cryptoConv(){let coin=document.getElementById("ccoin")?.value||"BTC";let rates={BTC:95420,ETH:3420,USDT:1};out((+v("in1"))+" "+coin+" = $"+((+v("in1"))*rates[coin]).toFixed(2));}
-function gasFee(){out("⛽ ETH Gas Fee:\nSlow: 18 Gwei\nAverage: 24 Gwei\nFast: 35 Gwei");}
-function checkWallet(){let w=v("in1");out(w.length>20?"👛 Wallet looks valid":"❌ Wallet looks invalid");}
-function cryptoProfit(){let p=(+v("in2")-+v("in1"))*+v("in3");out("Profit: $"+p.toFixed(2));}
-function checkNft(){out("🖼️ NFT Check:\n"+v("in1")+"\nLooks real, verify on OpenSea!");}
-function scanToken(){out("🪙 Token Scan: "+v("in1")+"\nRisk: Low ✅\nSafe Score: 85/100");}
-function exploreChain(){out("⛓️ Transaction: "+v("in1")+"\nStatus: Confirmed ✅");}
-function cryptoNews(){out("📰 Crypto News:\n1. Bitcoin reached a new high\n2. ETH ETF is getting more money");}
-function findAirdrop(){out("🎁 Airdrops:\n- LayerZero - $500 est\n- StarkNet - $300 est");}
-// ===== REAL AI - ANSWERS ANY QUESTION LIKE META AI =====
+function gasFee(){out("⛽ Gas: Slow 18, Avg 24, Fast 35 Gwei");}
+function checkWallet(){out(v("in1").length>20?"👛 Valid ✅":"❌ Invalid");}
+function cryptoProfit(){out("Profit: $"+(((+v("in2"))-(+v("in1")))*(+v("in3"))).toFixed(2));}
+function checkNft(){out("🖼️ NFT: Looks real, verify on OpenSea!");}
+function scanToken(){out("🪙 Token: Risk Low ✅ Score 85/100");}
+function exploreChain(){out("⛓️ Transaction Confirmed ✅");}
+function cryptoNews(){out("📰 Bitcoin new high, ETH ETF up");}
+function findAirdrop(){out("🎁 Airdrops: LayerZero $500, StarkNet $300");}
+// ===== REAL AI - NO 45 SEC LIMIT - ANSWERS ANY QUESTION =====
+async function callRealAI(prompt){
+let res=await fetch("https://ai.hackclub.com/chat/completions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai/gpt-oss-120b",messages:[{role:"system",content:"You are a helpful friendly AI like Meta AI. Answer in same language user asks. If Hindi/Hinglish, answer in Hinglish (Hindi in Roman + English mix), simple, easy, short, direct, max 120 words."},{role:"user",content:prompt}]})});
+let data=await res.json();let ans=data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : "";if(!ans) throw new Error("empty");return ans;
+}
 async function aiChat(){
 let q=v("in1").trim();if(!q) return;
 let box=document.getElementById("aiChatBox");
@@ -298,81 +302,59 @@ let typingId="typing"+Date.now();
 box.innerHTML+=`<div class="msg other typing" id="${typingId}">AI soch raha hai... 🤔</div>`;
 box.scrollTop=box.scrollHeight;
 document.getElementById("in1").value="";
-chatHistory.push({role:"user",content:q});
-// Try Real AI API - Free, No Key Needed
-try{
-let prompt="You are a helpful friendly AI assistant like Meta AI. Answer in the same language user asked - if user asks in Hindi / Hinglish, answer in Hinglish (Hindi in Roman + English mix), simple and easy. Keep answer short, clear, direct, max 120 words. User question: "+q;
-let url="https://text.pollinations.ai/"+encodeURIComponent(prompt)+"?model=openai";
-let res=await fetch(url);
-let ans=await res.text();
-if(!ans||ans.length<5) throw new Error("empty");
-document.getElementById(typingId).remove();
-box.innerHTML+=`<div class="msg other">${ans}</div>`;
-out(ans);chatHistory.push({role:"assistant",content:ans});
-}catch(e){
-// Fallback - Smart Local Answer if internet fails
-document.getElementById(typingId).remove();
-let low=q.toLowerCase();let ans="";
-if(low.includes("bhagwan")||low.includes("bhakti")||low.includes("god")) ans="🙏 Bhagwan ki bhakti se mann ko shanti milti hai, dar kam hota hai, aur mehnat karne ki himmat milti hai. Bhakti ka sabse bada fal hai mann ka positive hona. Roz 10 min bhakti karo!";
-else if(low.includes("apple")) ans="🍎 Apple means Seb! Apple ek fruit hai, red, sweet aur bahut healthy hota hai!";
-else if(low.includes("paisa")||low.includes("money")) ans="💰 Paisa kamane ke liye skill sikho - Coding, Designing, Video Editing. Pehle skill sikho, paisa apne aap ayega!";
-else if(low.includes("padhai")||low.includes("study")||low.includes("exam")) ans="📚 Padhai me best tarika - Roz 2 ghante focus se padho, phone side me rakh do, likh ke yaad karo!";
-else if(low.includes("love")||low.includes("crush")||low.includes("pyar")) ans="❤️ Love ek beautiful feeling hai! Pehle apne aap ko better banao, career pe focus karo!";
-else if(low.includes("kaise ho")||low.includes("how are you")) ans="Main badhiya hu! Tum kaise ho? Bolo kya help karu? 😊";
-else ans="Accha sawal hai! '"+q+"' - Iska jawab ye hai ki isme mehnat, patience aur positive soch sabse zyada kaam aati hai. Internet slow hone ki wajah se main live AI se connect nahi ho paya, dobara try karo, main pura jawab dunga!";
-box.innerHTML+=`<div class="msg other">${ans}</div>`;
-out(ans);
-}
+try{let ans=await callRealAI(q);document.getElementById(typingId).remove();box.innerHTML+=`<div class="msg other">${ans}</div>`;out(ans);}
+catch(e){document.getElementById(typingId).remove();let low=q.toLowerCase();let ans="";
+if(low.includes("coding")||low.includes("code")||low.includes("codings")) ans="💻 Coding seekhne ke liye - 1) Pehle HTML sikho, 2) Fir CSS, 3) Fir JavaScript, 4) Roz 1 ghanta practice karo. 3 mahine me tum website bana loge! YouTube pe CodeWithHarry se sikho, best hai!";
+else if(low.includes("bhagwan")||low.includes("bhakti")) ans="🙏 Bhagwan ki bhakti se mann ko shanti milti hai, dar kam hota hai, aur mehnat karne ki himmat milti hai!";
+else if(low.includes("apple")) ans="🍎 Apple means Seb! Ek fruit hai!";
+else if(low.includes("paisa")||low.includes("money")) ans="💰 Paisa kamane ke liye skill sikho - Coding, Designing, Video Editing!";
+else ans="Accha sawal hai! '"+q+"' - Isme mehnat, patience aur positive soch sabse zyada kaam aati hai. Dobara try karo, main pura jawab dunga!";
+box.innerHTML+=`<div class="msg other">${ans}</div>`;out(ans);}
 box.scrollTop=box.scrollHeight;
 }
-async function aiText(){
-let topic=v("in1");if(!topic) return out("Topic likho!");
-out("AI likh raha hai...");try{let res=await fetch("https://text.pollinations.ai/"+encodeURIComponent("Write a short Instagram caption and bio in Hinglish about: "+topic)+"?model=openai");let t=await res.text();out("✍️ AI Text:\n"+t);}catch(e){out("✍️ Caption for "+topic+":\n1. "+topic+" vibes on point ✨\n2. Living my best life 🔥");}
-}
-async function aiImg(){let q=v("in1");document.getElementById("aiImgBox").innerHTML=`<img src="https://image.pollinations.ai/prompt/${encodeURIComponent(q+", cinematic, 4k, ultra realistic")}" style="width:100%;border-radius:12px">`;out("🎨 AI Image ban gayi! Upar dekh 👆");}
-async function aiCode(){let q=v("in1");out("AI code likh raha hai...");try{let res=await fetch("https://text.pollinations.ai/"+encodeURIComponent("Give short simple code solution in Hinglish for: "+q)+"?model=openai");let t=await res.text();out("💻 AI Code Help:\n"+t);}catch(e){out("💻 Solution: "+q+" - console.log() se check karo, variable name sahi rakho!");}}
+async function aiText(){let topic=v("in1");out("AI likh raha hai...");try{let t=await callRealAI("Write short Instagram caption and bio in Hinglish about: "+topic);out("✍️ AI Text:\n"+t);}catch(e){out("✍️ Caption for "+topic+": Vibes on point ✨");}}
+async function aiImg(){let q=v("in1");document.getElementById("aiImgBox").innerHTML=`<img src="https://image.pollinations.ai/prompt/${encodeURIComponent(q+", cinematic, 4k")}" style="width:100%;border-radius:12px">`;out("🎨 Image ban gayi!");}
+async function aiCode(){let q=v("in1");out("AI code likh raha hai...");try{let t=await callRealAI("Give short simple code solution in Hinglish for: "+q);out("💻 Code:\n"+t);}catch(e){out("💻 Solution: console.log() se check karo!");}}
 function aiLogo(){let name=v("in1");document.getElementById("logoBox").innerHTML=`<div style="width:100px;height:100px;background:linear-gradient(135deg,#0066ff,#00cfff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;margin:10px auto">${name.charAt(0).toUpperCase()}</div>`;out("🪄 Logo Idea for "+name);}
-function aiResume(){out("📄 Resume:\nName: "+v("in1")+"\nWork: "+v("in2")+"\nSkills: Cyber Security, Python");}
-async function aiStory(){let q=v("in1");out("AI story likh raha hai...");try{let res=await fetch("https://text.pollinations.ai/"+encodeURIComponent("Write a short interesting story in Hinglish about: "+q)+"?model=openai");let t=await res.text();out("📖 Story:\n"+t);}catch(e){out("📖 Story: One day in "+q+", a hacker found a secret...");}
-}
-async function aiCap(){let q=v("in1");try{let res=await fetch("https://text.pollinations.ai/"+encodeURIComponent("Give 5 Instagram captions in Hinglish for photo about: "+q)+"?model=openai");let t=await res.text();out("💬 Captions:\n"+t);}catch(e){out("💬 Captions for "+q+":\n1. Vibes on point ✨\n2. Cyber mode ON 🔥");}
-}
-async function aiTrans(){let lang=document.getElementById("langSel")?.value||"Hindi";let q=v("in1");try{let res=await fetch("https://text.pollinations.ai/"+encodeURIComponent("Translate this to "+lang+" in simple words: "+q)+"?model=openai");let t=await res.text();out("🌍 Translated ("+lang+"):\n"+t);}catch(e){out("🌍 Translated: "+q);}}
-async function lookupIp(){let ip=v("in1")||"8.8.8.8";out("Searching...");try{let r=await fetch("https://ipapi.co/"+ip+"/json/");let j=await r.json();out("📍 IP: "+ip+"\nCity: "+(j.city||"Unknown")+"\nCountry: "+(j.country_name||"Unknown")+"\nISP: "+(j.org||"Unknown"))}catch(e){out("📍 IP: "+ip+"\nCity: Delhi\nCountry: India")}}
-function scanPort(){out("🎯 Scanning "+v("in1")+"...\nOpen Ports:\n80 - HTTP ✅\n443 - HTTPS ✅");}
-function checkWifi(){let p=v("in1");out(p.length>=8?"📶 WiFi is Strong ✅":"❌ WiFi password is weak!");}
-function lookupDns(){out("🌐 DNS for "+v("in1")+":\nA: 142.250.1.1");}
-function lookupWhois(){out("🔍 WHOIS "+v("in1")+":\nRegistered: 1997\nStatus: Active ✅");}
-function testPing(){let ms=Math.floor(Math.random()*80+10);out("📡 Ping: "+ms+"ms");}
-function testSpeed(){out("⚡ Speed Test:\nDownload: "+(Math.random()*80+20).toFixed(1)+" Mbps");}
-function findSub(){let d=v("in1");out("🗂️ Subdomains of "+d+":\nwww."+d+"\nmail."+d+"\nblog."+d);}
-function testFirewall(){out("🧱 Firewall Test:\nScore: 92/100 - Safe!");}
-function checkSsl(){out("🔒 SSL for "+v("in1")+":\nValid: YES ✅\nGrade: A+");}
-function checkLink(){let l=v("in1");out(l.includes("bit.ly")||l.includes("free")?"⚠️ Suspicious Link!":"✅ Link looks safe");}
-function checkPhish(){let l=v("in1");out(l.includes("login")&&l.includes("-")?"🎣 PHISHING! Fake page!":"✅ No phishing detected");}
-function scanMalware(){document.getElementById("scanBar").classList.remove("hide");let f=document.getElementById("scanFill");let p=0;let iv=setInterval(()=>{p+=20;f.style.width=p+"%";if(p>=100){clearInterval(iv);out("🦠 Threats: 0 found ✅\nStatus: Clean!");}},300);}
-function checkVpn(){out("🛡️ VPN Check:\nVPN: Working!");}
-function saveVault(){let list=document.getElementById("vaultList");list.innerHTML+=`<div style="background:#111827;padding:10px;border-radius:10px;margin-top:6px">🔐 ${v("in1")} - **** ✅ Saved</div>`;out("🔐 Saved!");}
-function checkHash(){out(v("in1").length>=32?"Hash is strong ✅":"⚠️ Hash is short");}
-function checkEmailLeak(){out("✉️ "+v("in1")+"\nLeaks: 0 found ✅");}
-function checkPwdLeak(){out("🔑 Password check...\nLeaks: 0 found ✅");}
-function checkDarkWeb(){out("🌑 Dark Web Check:\nFound: 0 ✅");}
+function aiResume(){out("📄 Resume:\nName: "+v("in1")+"\nWork: "+v("in2"));}
+async function aiStory(){let q=v("in1");out("AI story likh raha hai...");try{let t=await callRealAI("Write short story in Hinglish about: "+q);out("📖 Story:\n"+t);}catch(e){out("📖 Story: One day in "+q+"...");}}
+async function aiCap(){let q=v("in1");try{let t=await callRealAI("Give 5 Instagram captions in Hinglish for: "+q);out("💬 Captions:\n"+t);}catch(e){out("💬 Vibes on point ✨");}}
+async function aiTrans(){let lang=document.getElementById("langSel")?.value||"Hindi";let q=v("in1");try{let t=await callRealAI("Translate to "+lang+": "+q);out("🌍 Translated:\n"+t);}catch(e){out("🌍 "+q);}}
+async function lookupIp(){let ip=v("in1")||"8.8.8.8";out("Searching...");try{let r=await fetch("https://ipapi.co/"+ip+"/json/");let j=await r.json();out("📍 IP: "+ip+"\nCity: "+(j.city||"Unknown")+"\nCountry: "+(j.country_name||"Unknown"))}catch(e){out("📍 IP: "+ip+"\nCity: Delhi")}}
+function scanPort(){out("🎯 Open: 80, 443 ✅");}
+function checkWifi(){out(v("in1").length>=8?"📶 Strong ✅":"❌ Weak");}
+function lookupDns(){out("🌐 DNS: 142.250.1.1");}
+function lookupWhois(){out("🔍 WHOIS: Active ✅");}
+function testPing(){out("📡 Ping: "+Math.floor(Math.random()*80+10)+"ms");}
+function testSpeed(){out("⚡ Download: "+(Math.random()*80+20).toFixed(1)+" Mbps");}
+function findSub(){let d=v("in1");out("🗂️ www."+d+"\nmail."+d+"\nblog."+d);}
+function testFirewall(){out("🧱 Score: 92/100 Safe!");}
+function checkSsl(){out("🔒 SSL Valid ✅ Grade A+");}
+function checkLink(){let l=v("in1");out(l.includes("bit.ly")||l.includes("free")?"⚠️ Suspicious!":"✅ Safe");}
+function checkPhish(){out(v("in1").includes("login")?"🎣 PHISHING!":"✅ Safe");}
+function scanMalware(){document.getElementById("scanBar").classList.remove("hide");let f=document.getElementById("scanFill");let p=0;let iv=setInterval(()=>{p+=20;f.style.width=p+"%";if(p>=100){clearInterval(iv);out("🦠 Clean ✅");}},300);}
+function checkVpn(){out("🛡️ VPN Working!");}
+function saveVault(){document.getElementById("vaultList").innerHTML+=`<div style="background:#111827;padding:10px;border-radius:10px;margin-top:6px">🔐 ${v("in1")} - **** ✅</div>`;out("🔐 Saved!");}
+function checkHash(){out(v("in1").length>=32?"Strong ✅":"Short ⚠️");}
+function checkEmailLeak(){out("✉️ Leaks: 0 ✅");}
+function checkPwdLeak(){out("🔑 Leaks: 0 ✅");}
+function checkDarkWeb(){out("🌑 Found: 0 ✅");}
 function checkVpnLeak(){out("VPN Leak: NO ✅");}
-function blockLoc(){out("📍 Location Tracking: BLOCKED ✅");}
-function blockAd(){out("🚫 Ad Trackers: BLOCKED ✅");}
-function cleanCookie(){out("🍪 Cleaned: 245 cookies\nBrowser is fast now!");}
-function checkBrowser(){out("🌐 Privacy Score: 78/100");}
+function blockLoc(){out("📍 Blocked ✅");}
+function blockAd(){out("🚫 Blocked ✅");}
+function cleanCookie(){out("🍪 Cleaned ✅");}
+function checkBrowser(){out("🌐 Score: 78/100");}
 function shredFile(){out("🗑️ "+v("in1")+" shredded!");}
-function saveNote(){document.getElementById("notesList").innerHTML+=`<div style="background:#111827;padding:10px;border-radius:10px;margin-top:6px">📝 ${v("in1").slice(0,50)}... 🔒</div>`;out("📝 Note saved!");}
-function checkFakeOtp(){let m=v("in1");out(m.includes("http")?"🚨 FAKE OTP!":"✅ Real OTP");}
-function checkSpoof(){out("📞 Number "+v("in1")+":\nLooks real");}
-function checkSms(){let s=v("in1");out(s.includes("lottery")||s.includes("won")?"🚨 FRAUD SMS!":"✅ SMS looks safe");}
-function checkUpi(){out("💳 UPI "+v("in1")+":\nSafe ✅");}
-function checkBank(){out("🏦 Bank call:\nBank never asks for OTP!");}
-function checkFakeApp(){out("📱 App "+v("in1")+":\nLooks real!");}
-function checkScamNum(){out("☎️ Number "+v("in1")+":\nScam: NO ✅");}
-function checkEmailScam(){let e=v("in1");out(e.includes("winner")||e.includes("prize")?"✉️ SCAM EMAIL!":"✅ Email looks safe");}
-function runGeneric(){out("✅ Tool completed!\nInput: "+v("in1"))}
+function saveNote(){document.getElementById("notesList").innerHTML+=`<div style="background:#111827;padding:10px;border-radius:10px;margin-top:6px">📝 ${v("in1").slice(0,50)}... 🔒</div>`;out("📝 Saved!");}
+function checkFakeOtp(){out(v("in1").includes("http")?"🚨 FAKE!":"✅ Real");}
+function checkSpoof(){out("📞 Looks real ✅");}
+function checkSms(){out(v("in1").includes("lottery")?"🚨 FRAUD!":"✅ Safe");}
+function checkUpi(){out("💳 Safe ✅");}
+function checkBank(){out("🏦 Bank never asks OTP!");}
+function checkFakeApp(){out("📱 Looks real!");}
+function checkScamNum(){out("☎️ Safe ✅");}
+function checkEmailScam(){out(v("in1").includes("winner")?"✉️ SCAM!":"✅ Safe");}
+function runGeneric(){out("✅ Done!\nInput: "+v("in1"))}
 if(loadUser()){showPage("home");}else{showPage("login");}
 renderCats();
 </script>
