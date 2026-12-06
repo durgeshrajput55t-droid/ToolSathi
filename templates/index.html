@@ -1,77 +1,168 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cyber Tools - Login</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Tools</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:#000;display:flex;justify-content:center;min-height:100vh;color:#fff}
-.phone{width:100%;max-width:420px;min-height:100vh;border:2px solid #00a2ff;border-radius:28px;padding:30px 24px;position:relative;box-shadow:0 0 30px #007bff88, inset 0 0 20px #007bff33;background:#010102}
-.logo{text-align:center;margin-top:10px}
-.shield{font-size:90px;filter:drop-shadow(0 0 15px #00a2ff)}
-h1{text-align:center;color:#2aa5ff;font-size:58px;font-weight:800;text-shadow:0 0 20px #007bff;margin:10px 0}
-p.sub{text-align:center;color:#7a8ac0;font-size:15px;margin-bottom:30px}
-label{display:block;font-size:19px;margin:22px 0 10px}
-.input-box{display:flex;align-items:center;gap:10px;border:2px solid #00a2ff;border-radius:16px;padding:16px 14px;box-shadow:0 0 15px #007bff;background:#000}
-.input-box span{font-size:22px}
-.input-box input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:17px}
-.input-box input::placeholder{color:#5a6aa0}
-.forgot{text-align:right;color:#7a8ac0;margin:14px 0 22px;font-size:15px;cursor:pointer}
-.btn{width:100%;background:#0066ff;border:2px solid #4db5ff;padding:18px;border-radius:16px;color:#fff;font-size:38px;font-weight:800;letter-spacing:1px;box-shadow:0 0 25px #007bff;cursor:pointer}
-.btn:active{transform:scale(0.98)}
-.signup{text-align:center;margin-top:28px;color:#6a7aa8;font-size:18px;line-height:1.8}
-.signup b{color:#2aa5ff;text-decoration:underline;cursor:pointer}
-.footer{text-align:center;margin-top:35px;color:#4a5a85;font-size:13px}
-#home{display:none}
-.tool{background:#0a0f1e;border:1px solid #00a2ff55;border-radius:14px;padding:15px;margin:12px 0;display:flex;justify-content:space-between}
-.tool b{font-size:17px}.tool small{color:#7a8ac0}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:#05070f;border-top:1px solid #00a2ff55;display:flex;justify-content:space-around;padding:13px 0}
-.nav div{text-align:center;color:#7a8ac0;font-size:12px}.nav .active{color:#2aa5ff}
-.search{width:100%;background:#0a0f1e;border:1px solid #00a2ff88;border-radius:12px;padding:13px;color:#fff;outline:none;margin:15px 0}
+body{background:#000;color:#fff;display:flex;justify-content:center}
+.app{width:100%;max-width:430px;min-height:100vh;background:#000;border:2px solid #00a2ff;border-radius:28px;overflow:hidden;position:relative;padding-bottom:90px}
+.hide{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 16px}
+.top h1{font-size:34px;color:#fff;text-shadow:0 0 15px #00a2ff}
+.icon-btn{font-size:26px;cursor:pointer}
+.search{display:flex;align-items:center;gap:10px;margin:0 16px;background:#020617;border:2px solid #00a2ff;border-radius:18px;padding:14px;box-shadow:0 0 18px #007bff}
+.search input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:16px}
+.search input::placeholder{color:#5a6aa0}
+.cats{display:flex;gap:10px;overflow-x:auto;padding:16px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{white-space:nowrap;padding:10px 16px;border:1.5px solid #00a2ff;border-radius:12px;color:#00cfff;cursor:pointer;font-size:15px;background:#020617}
+.cat.active{background:#00cfff;color:#000;font-weight:800}
+.meta{display:flex;justify-content:space-between;padding:0 16px;color:#2aa5ff;font-size:14px}
+.card{margin:12px 16px;background:#020617;border:1.5px solid #00a2ff88;border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;cursor:pointer;box-shadow:0 0 12px #007bff33}
+.card:hover{border-color:#00cfff}
+.ic{width:52px;height:52px;border:1.5px solid #00cfff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.card h3{font-size:17px}.card p{font-size:13px;color:#9aa8d0;margin-top:3px}
+.badge{background:#00cfff;color:#000;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:700;margin-left:6px}
+.arrow{margin-left:auto;color:#00cfff;font-size:22px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#05070f;border:2px solid #00a2ff;border-radius:20px 20px 0 0;display:flex;justify-content:space-around;padding:12px 0;z-index:10}
+.nav div{text-align:center;color:#7a8ac0;font-size:12px;cursor:pointer}.nav .active{color:#00cfff}
+.login{padding:30px 24px;text-align:center}
+.logo{font-size:90px;filter:drop-shadow(0 0 15px #00a2ff)}
+.login h1{font-size:52px;color:#2aa5ff;text-shadow:0 0 20px #007bff}
+.sub{color:#7a8ac0;font-size:14px;margin:10px 0 25px}
+.field{margin:16px 0;text-align:left}.field label{display:block;margin-bottom:8px}
+.inp{display:flex;gap:10px;border:2px solid #00a2ff;border-radius:14px;padding:15px;background:#000;box-shadow:0 0 12px #007bff}
+.inp input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:16px}
+.btn{width:100%;background:#0066ff;border:2px solid #4db5ff;padding:16px;border-radius:14px;color:#fff;font-size:30px;font-weight:800;box-shadow:0 0 20px #007bff;cursor:pointer;margin-top:15px}
+.signup{margin-top:20px;color:#6a7aa8}.signup b{color:#2aa5ff}
+.fav-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 16px}
+.fav{background:#020617;border:1.5px solid #00a2ff88;border-radius:14px;padding:14px;position:relative;box-shadow:0 0 12px #007bff33}
+.fav .heart{position:absolute;top:10px;right:10px;color:#ff2a5a;font-size:20px;cursor:pointer}
+.fav h3{font-size:17px;margin:12px 0 6px}.fav p{font-size:12px;color:#9aa8d0;line-height:1.4}
+.tag{display:inline-block;border:1px solid #00a2ff;border-radius:20px;padding:4px 8px;font-size:11px;color:#00cfff;margin-top:10px}
+.profile{text-align:center;padding:20px}
+.pfp{width:130px;height:130px;border-radius:50%;border:3px solid #00a2ff;box-shadow:0 0 25px #007bff;margin:15px auto;background:linear-gradient(135deg,#007bff,#00cfff);display:flex;align-items:center;justify-content:center;font-size:65px}
+.stats{display:flex;gap:12px;padding:0 16px;margin:18px 0}
+.stat{flex:1;border:1.5px solid #00a2ff;border-radius:14px;padding:16px;background:#020617}
+.stat b{font-size:38px;color:#00a2ff;display:block}
+.stat span{color:#9aa8d0;font-size:13px}
+.edit{margin:0 16px;background:#00cfff;border:none;padding:15px;border-radius:12px;font-size:20px;font-weight:800;width:calc(100% - 32px);cursor:pointer}
+.back{font-size:26px;cursor:pointer}
+.cat-title{text-align:center;padding:10px}.cat-title h1{color:#00a2ff;font-size:42px}.cat-title p{color:#9aa8d0}
 </style>
 </head>
 <body>
-<div class="phone" id="loginPage">
-  <div class="logo"><div class="shield">🛡️</div></div>
-  <h1>Cyber Tools</h1>
-  <p class="sub">Welcome back. Please login to continue.</p>
-
-  <label>Email</label>
-  <div class="input-box"><span>✉️</span><input id="email" type="email" placeholder="Enter your email"></div>
-
-  <label>Password</label>
-  <div class="input-box"><span>🔒</span><input id="pass" type="password" placeholder="Enter your password"><span onclick="showPass()" style="cursor:pointer">👁️</span></div>
-
-  <div class="forgot">Forgot password?</div>
-  <button class="btn" onclick="login()">LOGIN</button>
-  <div class="signup">Don't have an account?<br><b>Sign Up</b></div>
-  <div class="footer">v2.1 • Secure • Encrypted</div>
+<div class="app">
+<!-- LOGIN -->
+<div id="page-login" class="login">
+<div class="logo">🛡️</div><h1>Cyber Tools</h1><p class="sub">Welcome back. Please login to continue.</p>
+<div class="field"><label>Email</label><div class="inp">✉️<input id="email" placeholder="Enter your email"></div></div>
+<div class="field"><label>Password</label><div class="inp">🔒<input id="pass" type="password" placeholder="Enter your password"></div></div>
+<div style="text-align:right;color:#7a8ac0;font-size:14px">Forgot password?</div>
+<button class="btn" onclick="goHome()">LOGIN</button>
+<div class="signup">Don't have an account?<br><b>Sign Up</b></div><p style="margin-top:25px;color:#4a5a85;font-size:12px">v2.1 • Secure • Encrypted</p>
 </div>
 
-<div class="phone" id="home">
-  <h1 style="font-size:32px;text-align:left">Cyber Tools</h1>
-  <p class="sub" style="text-align:left">Welcome! 100+ Tools Ready</p>
-  <input class="search" placeholder="🔍 Search 100+ tools...">
-  <div class="tool"><div><b>Port Scanner</b><br><small>Network • Free</small></div><span>➡️</span></div>
-  <div class="tool"><div><b>Password Generator</b><br><small>Security • Popular</small></div><span>➡️</span></div>
-  <div class="tool"><div><b>Hash Generator</b><br><small>Security • Free</small></div><span>➡️</span></div>
-  <div class="tool"><div><b>IP Lookup</b><br><small>Network • Free</small></div><span>➡️</span></div>
-  <div class="tool"><div><b>Base64 Encoder</b><br><small>Encoding • Free</small></div><span>➡️</span></div>
-  <div style="height:60px"></div>
-  <div class="nav"><div class="active">🏠<br>Home</div><div>❤️<br>Favorites</div><div>🧰<br>Tools</div><div>👤<br>Profile</div></div>
+<!-- HOME -->
+<div id="page-home" class="hide">
+<div class="top"><span class="icon-btn">☰</span><h1>Cyber Tools</h1><span class="icon-btn" onclick="showPage('profile')">👤</span></div>
+<div class="search">🔍<input id="searchHome" oninput="render()" placeholder="Search 100+ tools..."><span>⚙️</span></div>
+<div class="cats" id="cats"></div>
+<div class="meta"><span id="count">100 tools • Trending now</span><span>Sort • Most popular ›</span></div>
+<div id="list"></div>
+</div>
+
+<!-- FAVORITES -->
+<div id="page-fav" class="hide">
+<div style="padding:20px 16px 0"><h1 style="font-size:38px">Favorites <span style="color:#00cfff">♡</span></h1><p style="color:#7a8ac0">Your saved tools</p></div>
+<div class="search" style="margin-top:14px">🔍<input id="searchFav" oninput="renderFav()" placeholder="Search favorites..."></div>
+<div class="fav-grid" id="favGrid"></div>
+<p style="text-align:center;color:#7a8ac0;font-size:13px;padding:10px">Tap ❤️ to remove • Tap card to open</p>
+</div>
+
+<!-- TOOLS / CATEGORY -->
+<div id="page-tools" class="hide">
+<div class="top"><span class="back" onclick="showPage('home')">←</span><h1 id="catName" style="color:#00a2ff">Security</h1><span></span></div>
+<div class="cat-title"><p id="catSub">10 tools inside this category</p></div>
+<div class="search" style="margin:0 16px 10px">🔍<input id="searchCat" oninput="renderCat()" placeholder="Search tools..."></div>
+<div id="catList"></div>
+</div>
+
+<!-- PROFILE -->
+<div id="page-profile" class="hide">
+<div class="top"><span></span><h1 style="color:#00a2ff">Cyber Tools</h1><span class="icon-btn">⚙️</span></div>
+<div class="profile"><div class="pfp">👤</div><h1 style="font-size:32px">Alex Riven</h1><p style="color:#00cfff">@alexriven</p><p style="color:#9aa8d0;margin-top:10px;font-size:13px">Security researcher • Automation tinkerer • Always learning</p></div>
+<div style="display:flex;justify-content:space-between;padding:0 16px"><span>📍 Seattle, WA</span><span style="background:#00cfff;color:#000;padding:6px 12px;border-radius:20px;font-weight:700;font-size:13px">Level 12 • Hacker</span></div>
+<div class="stats"><div class="stat">🔧<span>Tools Used</span><b id="usedCount">24</b></div><div class="stat">🛡️<span>Safety Score</span><b>92%</b></div></div>
+<button class="edit" onclick="alert('Edit Profile - jaldi ayega!')">Edit Profile</button>
+</div>
+
+<div class="nav" id="bottomNav">
+<div onclick="showPage('home')" id="n-home">🏠<br>Home</div>
+<div onclick="showPage('fav')" id="n-fav">♡<br>Favorites</div>
+<div onclick="showPage('tools')" id="n-tools">🧰<br>Tools</div>
+<div onclick="showPage('profile')" id="n-profile">👤<br>Profile</div>
+</div>
 </div>
 
 <script>
-function showPass(){let p=document.getElementById('pass');p.type=p.type==='password'?'text':'password'}
-function login(){
-  let e=document.getElementById('email').value;
-  let p=document.getElementById('pass').value;
-  if(!e || !p){alert('Bhai Email aur Password dono daal!');return;}
-  document.getElementById('loginPage').style.display='none';
-  document.getElementById('home').style.display='block';
-  alert('Welcome to Cyber Tools!');
+const DATA={
+"Security":[["Password Generator","Create strong random passwords instantly","🔑","Popular"],["Password Strength Checker","Check how strong your password is","💪"],["Hash Generator","MD5, SHA256, SHA512 hashing tool","#"],["Hash Cracker Checker","Check if your hash is easy to crack","🔓"],["SSL Certificate Checker","Validate SSL certs & expiration","🔒"],["Fake Link Checker","Check if a link is fake or safe","🔗"],["Phishing Link Detector","Detect phishing links instantly","🎣"],["Malware Scanner","Scan and remove malware threats","🦠"],["VPN Checker","Check if your VPN is leaking","🛡️"],["Secure Password Vault","Securely store and manage passwords","🔐"]],
+"Network":[["Port Scanner","Scan open ports & services on any host","🎯","Free"],["IP Lookup","Get geolocation & details for any IP","📍"],["IP Tracker","Track IP location live","🛰️"],["WiFi Password Checker","Check WiFi security & password strength","📶"],["DNS Lookup","Lookup DNS records for any domain","🌐"],["Whois Lookup","Lookup domain registration and details","🔍"],["Ping Tester","Test ping & latency","📡"],["Speed Test","Check your internet speed","⚡"],["Subdomain Finder","Find subdomains of any website","🗂️"],["Firewall Tester","Test your firewall protection","🧱"]],
+"Crypto":[["Crypto Price Tracker","Live crypto prices","💰"],["Crypto Converter","Convert BTC, ETH, USDT instantly","🔄"],["Gas Fee Checker","Check ETH gas fees live","⛽"],["Wallet Address Checker","Check wallet is valid or scam","👛"],["Crypto Profit Calculator","Calculate your crypto profit","📈"],["NFT Checker","Check NFT is real or fake","🖼️"],["Token Scanner","Scan token for scam","🪙"],["Blockchain Explorer","Explore blockchain transactions","⛓️"],["Crypto News","Latest crypto news","📰"],["Airdrop Finder","Find free crypto airdrops","🎁"]],
+"AI":[["AI Chat Assistant","Chat with AI like ChatGPT","🤖"],["AI Text Generator","Generate text, captions, bio","✍️"],["AI Image Generator","Create AI images from text","🎨"],["AI Code Helper","Fix & write code with AI","💻"],["AI Voice Generator","Convert text to AI voice","🎙️"],["AI Logo Maker","Make logo in 1 click","🪄"],["AI Resume Builder","Make professional resume","📄"],["AI Story Writer","Write stories with AI","📖"],["AI Caption Generator","Instagram captions with AI","💬"],["AI Translator","Translate in 100+ languages","🌍"]],
+"Dev":[["JSON Formatter","Format & validate JSON","{}"],["HTML Formatter","Format HTML code","<>"],["CSS Minifier","Minify CSS code","🎨"],["JS Minifier","Minify JS code","⚡"],["Regex Tester","Test regex patterns live","🔎"],["Color Picker","Pick & copy any color","🎨"],["QR Code Generator","Make QR code instantly","⬛"],["Barcode Generator","Generate barcodes","📊"],["Lorem Ipsum Generator","Dummy text generator","📝"],["UUID Generator","Generate unique UUIDs","🆔"]],
+"Encoding":[["Base64 Encoder","Encode Base64 strings quickly","🔡"],["Base64 Decoder","Decode Base64 strings","🔤"],["URL Encoder","Encode URL safely","🔗"],["URL Decoder","Decode any URL","↩️"],["MD5 Generator","Generate MD5 hash","#"],["SHA256 Generator","Generate SHA256 hash","#"],["Binary Converter","Text to Binary & back","01"],["Hex Converter","Text to Hex & back","🔢"],["Morse Code Converter","Text to Morse code","••"],["Text to Speech","Listen any text in voice","🔊"]],
+"OTP":[["OTP Generator","Generate OTP instantly","🔢"],["OTP Verifier","Verify OTP is correct","✅"],["Fake OTP Detector","Detect fake OTP messages","🚨"],["Call Spoof Checker","Check call is spoofed or real","📞"],["SMS Fraud Checker","Check SMS is fraud or real","💬"],["UPI Fraud Checker","Check UPI payment fraud","💳"],["Bank Fraud Checker","Check bank call is fraud","🏦"],["Fake App Detector","Check app is fake or real","📱"],["Scam Number Checker","Check number is scam","☎️"],["Email Scam Checker","Check email is scam","✉️"]],
+"Privacy":[["Email Leak Checker","Check email leaked in data breach","✉️"],["Password Leak Checker","Check password leaked or not","🔑"],["Dark Web Checker","Check data on dark web","🌑"],["VPN Leak Checker","Check VPN leak","🛡️"],["Location Tracker Blocker","Block location tracking","📍"],["Ad Tracker Blocker","Block ads tracking","🚫"],["Cookie Cleaner","Clean cookies & cache","🍪"],["Browser Privacy Checker","Check browser privacy score","🌐"],["File Shredder","Delete file permanently","🗑️"],["Secure Notes","Keep private notes encrypted safely","📝"]],
+"Calculator":[["Age Calculator","Calculate exact age","🎂"],["EMI Calculator","Calculate loan EMI","🏦"],["SIP Calculator","Calculate SIP returns","📈"],["BMI Calculator","Check your BMI","⚖️"],["Percentage Calculator","Calculate % easily","%"],["Currency Converter","Convert currency live","💱"],["Unit Converter","Convert kg, km, ml & more","📏"],["Date Calculator","Days between two dates","📅"],["Discount Calculator","Calculate discount price","🏷️"],["GST Calculator","Calculate GST easily","🧾"]],
+"Fun":[["Love Calculator","Check love % with crush","❤️"],["Meme Generator","Make funny memes","😂"],["Fake Chat Generator","Make fake WhatsApp chat","💬"],["Name Meaning Finder","Find meaning of any name","🔤"],["Lucky Number Finder","Find your lucky number","🍀"],["Roast Generator","Roast anyone funny","🔥"],["Prank Call Simulator","Fake prank call screen","📞"],["Joke Generator","Fresh jokes daily","😄"],["Truth or Dare","Play Truth or Dare","🎲"],["Spin Wheel","Spin & win random","🎡"]]
+};
+let cats=["All",...Object.keys(DATA)];
+let activeCat="All";
+let currentCat="Security";
+let favs=new Set(["Port Scanner","Password Generator","Hash Generator","Whois Lookup"]);
+let used=24;
+function showPage(p){
+["login","home","fav","tools","profile"].forEach(x=>document.getElementById("page-"+x).classList.add("hide"));
+document.getElementById("page-"+(p==="fav"?"fav":p)).classList.remove("hide");
+document.getElementById("bottomNav").style.display = p==="login" ? "none":"flex";
+["home","fav","tools","profile"].forEach(x=>document.getElementById("n-"+x).classList.remove("active"));
+if(document.getElementById("n-"+p)) document.getElementById("n-"+p).classList.add("active");
+if(p==="home") render(); if(p==="fav") renderFav(); if(p==="tools") renderCat();
+window.scrollTo(0,0);
 }
+function goHome(){let e=document.getElementById("email").value; if(!e){alert("Bhai Email daal!");return;} showPage("home");}
+function toggleFav(name,ev){ev.stopPropagation(); if(favs.has(name)) favs.delete(name); else favs.add(name); render(); renderFav();}
+function openTool(name){used++; document.getElementById("usedCount").innerText=used; alert(name+" khul raha hai! - Iska full tool agle step me banayenge");}
+function renderCats(){
+document.getElementById("cats").innerHTML=cats.map(c=>`<div class="cat ${c===activeCat?'active':''}" onclick="setCat('${c}')">${c==="All"?"All":c}</div>`).join("");
+}
+function setCat(c){activeCat=c; if(c!=="All"){currentCat=c; showPage("tools");} else {renderCats(); render();}}
+function getAll(){let arr=[]; for(let k in DATA){DATA[k].forEach(t=>arr.push({cat:k,name:t[0],desc:t[1],icon:t[2],badge:t[3]||""}));} return arr;}
+function render(){
+renderCats();
+let q=(document.getElementById("searchHome").value||"").toLowerCase();
+let all=getAll().filter(t=> activeCat==="All" || t.cat===activeCat).filter(t=> t.name.toLowerCase().includes(q));
+document.getElementById("count").innerText=all.length+" tools • Trending now";
+document.getElementById("list").innerHTML=all.map(t=>`<div class="card" onclick="openTool('${t.name}')"><div class="ic">${t.icon}</div><div><h3>${t.name} ${t.badge?`<span class="badge">${t.badge}</span>`:""}</h3><p>${t.desc}</p><p style="color:#00cfff;font-size:11px">${t.cat}</p></div><span class="arrow">›</span></div>`).join("") || "<p style='text-align:center;padding:20px;color:#7a8ac0'>Koi tool nahi mila</p>";
+}
+function renderFav(){
+let q=(document.getElementById("searchFav").value||"").toLowerCase();
+let all=getAll().filter(t=>favs.has(t.name) && t.name.toLowerCase().includes(q));
+document.getElementById("favGrid").innerHTML=all.map(t=>`<div class="fav" onclick="openTool('${t.name}')"><span class="heart" onclick="toggleFav('${t.name}',event)">❤️</span><div style="font-size:32px">${t.icon}</div><h3>${t.name}</h3><p>${t.desc}</p><span class="tag">${t.cat} • ${t.cat==="Network"?"Utility":"Generator"}</span></div>`).join("") || "<p style='grid-column:span 2;text-align:center;color:#7a8ac0'>Abhi koi favorite nahi, Home se ❤️ kar!</p>";
+}
+function renderCat(){
+document.getElementById("catName").innerText=currentCat;
+let q=(document.getElementById("searchCat").value||"").toLowerCase();
+let list=DATA[currentCat].filter(t=>t[0].toLowerCase().includes(q));
+document.getElementById("catSub").innerText=list.length+" tools inside this category";
+document.getElementById("catList").innerHTML=list.map(t=>`<div class="card" onclick="openTool('${t[0]}')"><div class="ic">${t[2]}</div><div><h3>${t[0]}</h3><p>${t[1]}</p></div><span class="arrow">›</span></div>`).join("");
+}
+// Category card click from Home - if user clicks cat pill with name, show tools page
+document.addEventListener("click",e=>{ if(e.target.classList.contains("cat") && e.target.innerText!=="All"){ currentCat=e.target.innerText; }});
+renderCats();
 </script>
 </body>
 </html>
