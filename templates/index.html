@@ -10,10 +10,11 @@ body{background:#000;color:#fff;display:flex;justify-content:center}
 .hide{display:none!important}
 .top{display:flex;justify-content:space-between;align-items:center;padding:18px 16px}
 .top h1{font-size:30px;text-shadow:0 0 15px #00a2ff}
-.icon-btn{font-size:26px;cursor:pointer}
+.icon-btn{font-size:26px;cursor:pointer;padding:6px 10px;border-radius:10px;border:1.5px solid #00a2ff;background:#020617}
+.top-photo-wrap{width:44px;height:44px;border-radius:50%;border:2.5px solid #00a2ff;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;background:#020617;box-shadow:0 0 12px #007bff;overflow:hidden}
+.top-photo-wrap img{width:100%;height:100%;object-fit:cover}
 .search{display:flex;align-items:center;gap:10px;margin:0 16px;background:#020617;border:2px solid #00a2ff;border-radius:18px;padding:14px}
 .search input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:16px}
-.search input::placeholder{color:#5a6aa0}
 .cats{display:flex;gap:10px;overflow-x:auto;padding:16px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
 .cat{white-space:nowrap;padding:10px 16px;border:1.5px solid #00a2ff;border-radius:12px;color:#00cfff;cursor:pointer;font-size:15px;background:#020617}
 .cat.active{background:#00cfff;color:#000;font-weight:800}
@@ -60,31 +61,45 @@ body{background:#000;color:#fff;display:flex;justify-content:center}
 .wheelwrap{text-align:center}.wheelwrap canvas{max-width:100%}
 .callbox{background:#111827;border-radius:18px;padding:20px;text-align:center}
 .typing{color:#9aa8d0;font-style:italic}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:280px;background:#020617;border-right:2px solid #00a2ff;z-index:200;transform:translateX(-100%);transition:transform .3s;padding:20px}
+.drawer.open{transform:translateX(0)}
+.drawer a{display:block;padding:14px 12px;border:1.5px solid #00a2ff44;border-radius:12px;margin:8px 0;cursor:pointer;font-size:16px;background:#000}
+.overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:150;display:none}
+.overlay.show{display:block}
+.setrow{display:flex;justify-content:space-between;align-items:center;background:#000;border:1.5px solid #00a2ff55;border-radius:12px;padding:13px;margin:8px 0}
+.drawer-photo{width:70px;height:70px;border-radius:50%;border:3px solid #00a2ff;object-fit:cover;margin:0 auto}
+.loc-btn{width:100%;background:#0066ff;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:700;cursor:pointer;margin-top:8px}
 </style>
 </head>
 <body>
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+<div class="drawer" id="drawer">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="color:#00cfff">☰ Menu</h2><span onclick="closeMenu()" style="font-size:26px;cursor:pointer">✕</span></div>
+<div style="text-align:center;padding:18px 0"><div onclick="goMenu('profile')" style="cursor:pointer"><span id="drawerEmoji" style="font-size:50px">🛡️</span><img id="drawerPhoto" class="drawer-photo hide" src=""></div><h3 id="drawerName">SARVESH</h3><p id="drawerLoc" style="color:#00cfff;font-size:13px">📍 Delhi, India</p></div>
+<a onclick="goMenu('home')">🏠 Home</a><a onclick="goMenu('fav')">♡ Favorites</a><a onclick="goMenu('tools')">🧰 All Tools</a><a onclick="goMenu('profile')">👤 My Profile</a><a onclick="openSettings();closeMenu()">⚙️ Settings</a><a onclick="openEdit();closeMenu()">✏️ Edit Profile</a><a onclick="shareApp();closeMenu()">📤 Share App</a><a onclick="showAbout();closeMenu()">ℹ️ About App</a><a onclick="doLogout();closeMenu()" style="border-color:#ff2a5a;color:#ff6b8a">🚪 Logout</a>
+</div>
 <div class="app">
 <div id="page-login" class="login"><div class="logo">🛡️</div><h1>Cyber Tools</h1><p class="sub">Welcome back. Please login to continue.</p>
 <div class="field"><label>Full Name</label><div class="inp">👤<input id="loginName" placeholder="Enter your name"></div></div>
 <div class="field"><label>Email</label><div class="inp">✉️<input id="email" placeholder="Enter your email"></div></div>
 <div class="field"><label>Password</label><div class="inp">🔒<input id="pass" type="password" placeholder="Enter your password"></div></div>
 <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:#9aa8d0;margin-top:10px"><input type="checkbox" id="remember" checked> Remember Me - Stay Logged In</label>
-<button class="btn" onclick="goHome()">LOGIN</button><div class="signup">Don't have an account?<br><b>Sign Up</b></div><p style="margin-top:15px;color:#4a5a85;font-size:12px">Your login is saved in this device</p></div>
+<button class="btn" onclick="goHome()">LOGIN</button><div class="signup">Don't have an account?<br><b>Sign Up</b></div></div>
 <div id="page-home" class="hide">
-<div class="top"><span class="icon-btn">☰</span><h1>Cyber Tools</h1><span class="icon-btn" onclick="showPage('profile')">👤</span></div>
+<div class="top"><span class="icon-btn" onclick="openMenu()">☰</span><h1>Cyber Tools</h1><div class="top-photo-wrap" onclick="showPage('profile')"><span id="topEmoji">👤</span><img id="topPhoto" class="hide" src=""></div></div>
 <div style="padding:0 16px 10px;color:#9aa8d0;font-size:14px">Welcome back, <b id="welcomeName" style="color:#00cfff">Alex</b> 👋</div>
-<div class="search">🔍<input id="searchHome" oninput="render()" placeholder="Search 100+ tools..."><span>⚙️</span></div>
+<div class="search">🔍<input id="searchHome" oninput="render()" placeholder="Search 100+ tools..."><span class="icon-btn" onclick="openSettings()" style="border:none;background:transparent;padding:0;font-size:22px">⚙️</span></div>
 <div class="cats" id="cats"></div><div class="meta"><span id="count"></span><span>Most Popular ›</span></div><div id="list"></div></div>
 <div id="page-fav" class="hide"><div style="padding:20px 16px 0"><h1 style="font-size:36px">Favorites ♡</h1><p style="color:#7a8ac0">Your saved tools</p></div>
 <div class="search" style="margin-top:14px">🔍<input id="searchFav" oninput="renderFav()" placeholder="Search favorites..."></div><div class="fav-grid" id="favGrid"></div></div>
 <div id="page-tools" class="hide"><div class="top"><span class="back" onclick="showPage('home')">←</span><h1 id="catName" style="color:#00a2ff">Security</h1><span></span></div>
 <div class="cat-title"><p id="catSub"></p></div><div class="search" style="margin:0 16px 10px">🔍<input id="searchCat" oninput="renderCat()" placeholder="Search tools..."></div><div id="catList"></div></div>
-<div id="page-profile" class="hide"><div class="top"><span></span><h1 style="color:#00a2ff">Cyber Tools</h1><span class="icon-btn">⚙️</span></div>
+<div id="page-profile" class="hide"><div class="top"><span class="icon-btn" onclick="openMenu()">☰</span><h1 style="color:#00a2ff">Cyber Tools</h1><span class="icon-btn" onclick="openSettings()">⚙️</span></div>
 <div class="profile">
-<div class="pfp" id="pfpBox" onclick="document.getElementById('photoInput').click()"><span id="pfpEmoji">👤</span><img id="pfpImg" class="hide" src=""><span>Tap to Change Photo</span></div>
+<div class="pfp" onclick="document.getElementById('photoInput').click()"><span id="pfpEmoji">👤</span><img id="pfpImg" class="hide" src=""><span>Tap to Change Photo</span></div>
 <input type="file" id="photoInput" accept="image/*" class="hide" onchange="uploadPhoto(event)">
 <h1 id="profileName" style="font-size:32px">Alex Riven</h1><p id="profileUser" style="color:#00cfff">@alexriven</p><p id="profileBio" style="color:#9aa8d0;margin-top:10px;font-size:13px">Security researcher • Automation tinkerer • Always learning</p></div>
-<div style="display:flex;justify-content:space-between;padding:0 16px"><span id="profileLoc">📍 Seattle, WA</span><span style="background:#00cfff;color:#000;padding:6px 12px;border-radius:20px;font-weight:700;font-size:13px">Level 12 • Hacker</span></div>
+<div style="display:flex;justify-content:space-between;padding:0 16px"><span id="profileLoc" onclick="openEdit()" style="cursor:pointer;border:1.5px solid #00a2ff;padding:8px 12px;border-radius:20px">📍 Delhi, India ✏️</span><span style="background:#00cfff;color:#000;padding:8px 12px;border-radius:20px;font-weight:700;font-size:13px">Level 12 • Hacker</span></div>
 <div class="stats"><div class="stat">🔧<span>Tools Used</span><b id="usedCount">24</b></div><div class="stat">🛡️<span>Safety Score</span><b>92%</b></div></div>
 <button class="edit" onclick="openEdit()">Edit Profile</button>
 <button class="edit photobtn" style="margin-top:10px" onclick="document.getElementById('photoInput').click()">Upload Profile Photo 📷</button>
@@ -93,7 +108,47 @@ body{background:#000;color:#fff;display:flex;justify-content:center}
 <div class="nav" id="bottomNav"><div onclick="showPage('home')" id="n-home">🏠<br>Home</div><div onclick="showPage('fav')" id="n-fav">♡<br>Favorites</div><div onclick="showPage('tools')" id="n-tools">🧰<br>Tools</div><div onclick="showPage('profile')" id="n-profile">👤<br>Profile</div></div>
 </div>
 <div id="toolPopup" class="popup hide"><div class="box"><div style="display:flex;justify-content:space-between"><h2 id="toolTitle">Tool</h2><span onclick="closeTool()" style="font-size:24px;cursor:pointer">✕</span></div><p id="toolDesc"></p><div id="toolBody"></div><div class="out" id="toolOut">Result will appear here...</div><button class="cancel" onclick="closeTool()">Back</button></div></div>
-<div id="editPopup" class="popup hide"><div class="box"><h2>Edit Profile ✏️</h2><label>Full Name</label><input id="eName"><label>Username</label><input id="eUser"><label>Bio</label><textarea id="eBio" rows="2"></textarea><label>Location</label><input id="eLoc"><label>Emoji (If No Photo)</label><input id="eEmoji"><button class="photobtn" onclick="document.getElementById('photoInput').click();document.getElementById('editPopup').classList.add('hide')">Upload Photo 📷</button><button class="save" onclick="saveProfile()">SAVE ✅</button><button class="cancel" onclick="document.getElementById('editPopup').classList.add('hide')">Cancel</button><button class="cancel" style="background:#ff2a5a" onclick="removePhoto()">Remove Photo ❌</button></div></div>
+<div id="editPopup" class="popup hide"><div class="box"><h2>Edit Profile ✏️</h2><label>Full Name</label><input id="eName"><label>Username</label><input id="eUser"><label>Bio</label><textarea id="eBio" rows="2"></textarea>
+<label>📍 Location - Select Karo</label>
+<select id="eLocSelect" onchange="onLocChange()">
+<option value="Delhi, India">📍 Delhi, India</option>
+<option value="Mumbai, Maharashtra">📍 Mumbai, Maharashtra</option>
+<option value="Pune, Maharashtra">📍 Pune, Maharashtra</option>
+<option value="Lucknow, Uttar Pradesh">📍 Lucknow, Uttar Pradesh</option>
+<option value="Kanpur, Uttar Pradesh">📍 Kanpur, Uttar Pradesh</option>
+<option value="Varanasi, Uttar Pradesh">📍 Varanasi, Uttar Pradesh</option>
+<option value="Patna, Bihar">📍 Patna, Bihar</option>
+<option value="Gaya, Bihar">📍 Gaya, Bihar</option>
+<option value="Kolkata, West Bengal">📍 Kolkata, West Bengal</option>
+<option value="Indore, Madhya Pradesh">📍 Indore, Madhya Pradesh</option>
+<option value="Bhopal, Madhya Pradesh">📍 Bhopal, Madhya Pradesh</option>
+<option value="Jaipur, Rajasthan">📍 Jaipur, Rajasthan</option>
+<option value="Ahmedabad, Gujarat">📍 Ahmedabad, Gujarat</option>
+<option value="Surat, Gujarat">📍 Surat, Gujarat</option>
+<option value="Bangalore, Karnataka">📍 Bangalore, Karnataka</option>
+<option value="Hyderabad, Telangana">📍 Hyderabad, Telangana</option>
+<option value="Chennai, Tamil Nadu">📍 Chennai, Tamil Nadu</option>
+<option value="Chandigarh">📍 Chandigarh</option>
+<option value="Dehradun, Uttarakhand">📍 Dehradun, Uttarakhand</option>
+<option value="Ranchi, Jharkhand">📍 Ranchi, Jharkhand</option>
+<option value="Guwahati, Assam">📍 Guwahati, Assam</option>
+<option value="Other">✏️ Other - Khud Likho...</option>
+</select>
+<input id="eLocCustom" class="hide" placeholder="Apna City, State likho - Jaise: Noida, UP" style="margin-top:8px">
+<button type="button" class="loc-btn" onclick="detectLocation()">📡 Use My Current Location (GPS)</button>
+<p id="locStatus" style="font-size:12px;color:#00cfff;margin-top:6px"></p>
+<label>Emoji (If No Photo)</label><input id="eEmoji">
+<button class="photobtn" onclick="document.getElementById('photoInput').click();document.getElementById('editPopup').classList.add('hide')">Upload Photo 📷</button><button class="save" onclick="saveProfile()">SAVE ✅</button><button class="cancel" onclick="document.getElementById('editPopup').classList.add('hide')">Cancel</button><button class="cancel" style="background:#ff2a5a" onclick="removePhoto()">Remove Photo ❌</button></div></div>
+<div id="settingsPopup" class="popup hide"><div class="box"><div style="display:flex;justify-content:space-between"><h2>⚙️ Settings</h2><span onclick="document.getElementById('settingsPopup').classList.add('hide')" style="font-size:24px;cursor:pointer">✕</span></div><p>Apni app ko apne hisab se set karo</p>
+<div class="setrow"><span>🔔 Notifications</span><input type="checkbox" id="setNotif" checked onchange="saveSettings()" style="width:20px;height:20px"></div>
+<div class="setrow"><span>🔊 Sound</span><input type="checkbox" id="setSound" checked onchange="saveSettings()" style="width:20px;height:20px"></div>
+<div class="setrow"><span>📍 Location</span><b id="setLoc" style="color:#00cfff">Delhi, India</b></div>
+<div class="setrow"><span>👤 Your Name</span><b id="setName" style="color:#00cfff">Alex</b></div>
+<button class="save" onclick="openEdit();document.getElementById('settingsPopup').classList.add('hide')">Edit Profile ✏️</button>
+<button class="toolbtn" onclick="shareApp()">Share App 📤</button>
+<button class="cancel" onclick="clearAllData()">Clear All Data 🗑️</button>
+<button class="cancel" onclick="showAbout()">About App ℹ️</button>
+<button class="cancel" onclick="document.getElementById('settingsPopup').classList.add('hide')">Back</button></div></div>
 <script>
 const DATA={
 "Security":[["Password Generator","Create strong random passwords instantly","🔑","pwdgen"],["Password Strength Checker","Check how strong your password is","💪","pwdcheck"],["Hash Generator","MD5, SHA256, SHA512 hashing tool","#","hashgen"],["Hash Cracker Checker","Check if your hash is easy to crack","🔓","hashcheck"],["SSL Certificate Checker","Validate SSL certificates and expiration","🔒","ssl"],["Fake Link Checker","Check if a link is fake or safe","🔗","linkcheck"],["Phishing Link Detector","Detect phishing links instantly","🎣","phish"],["Malware Scanner","Scan and remove malware threats","🦠","malware"],["VPN Checker","Check if your VPN is leaking","🛡️","vpn"],["Secure Password Vault","Securely store and manage passwords","🔐","vault"]],
@@ -108,23 +163,36 @@ const DATA={
 "Fun":[["Love Calculator","Check love percentage with crush","❤️","love"],["Meme Generator","Make funny memes","😂","meme"],["Fake Chat Generator","Make fake WhatsApp chat","💬","fakechat"],["Name Meaning Finder","Find meaning of any name","🔤","namemean"],["Lucky Number Finder","Find your lucky number","🍀","lucky"],["Roast Generator","Roast anyone funny","🔥","roast"],["Prank Call Simulator","Fake prank call screen","📞","prank"],["Joke Generator","Fresh jokes daily","😄","joke"],["Truth or Dare","Play Truth or Dare","🎲","truth"],["Spin Wheel","Spin and win random","🎡","spin"]]
 };
 let cats=["All",...Object.keys(DATA)], activeCat="All", currentCat="Security", favs=new Set(["Port Scanner","Password Generator","Hash Generator","Whois Lookup"]), used=24, recentList=[];
-function showPage(p){["login","home","fav","tools","profile"].forEach(x=>document.getElementById("page-"+x).classList.add("hide"));document.getElementById("page-"+p).classList.remove("hide");document.getElementById("bottomNav").style.display=p==="login"?"none":"flex";["home","fav","tools","profile"].forEach(x=>document.getElementById("n-"+x).classList.remove("active"));if(document.getElementById("n-"+p))document.getElementById("n-"+p).classList.add("active");if(p==="home")render();if(p==="fav")renderFav();if(p==="tools")renderCat();window.scrollTo(0,0);}
+function openMenu(){document.getElementById("drawer").classList.add("open");document.getElementById("overlay").classList.add("show");document.getElementById("drawerName").innerText=document.getElementById("profileName").innerText;document.getElementById("drawerLoc").innerText=document.getElementById("profileLoc").innerText;syncAllPhotos();}
+function closeMenu(){document.getElementById("drawer").classList.remove("open");document.getElementById("overlay").classList.remove("show");}
+function goMenu(p){closeMenu();showPage(p);}
+function openSettings(){document.getElementById("setName").innerText=document.getElementById("profileName").innerText;document.getElementById("setLoc").innerText=document.getElementById("profileLoc").innerText.replace("📍 ","").replace(" ✏️","");document.getElementById("settingsPopup").classList.remove("hide");}
+function saveSettings(){localStorage.setItem("cyber_settings",JSON.stringify({notif:document.getElementById("setNotif").checked,sound:document.getElementById("setSound").checked}));}
+function clearAllData(){if(confirm("Sab data delete kar du?")){localStorage.clear();alert("Data cleared!");location.reload();}}
+function shareApp(){let u=location.href;if(navigator.share){navigator.share({title:"Cyber Tools",text:"100 Tools wali app dekho!",url:u})}else{navigator.clipboard?.writeText(u);alert("Link copied!");}}
+function showAbout(){alert("🛡️ Cyber Tools v2.0\n100 Tools\nBada Bhai ne Chhota AI banaya 😅");}
+function showPage(p){["login","home","fav","tools","profile"].forEach(x=>document.getElementById("page-"+x).classList.add("hide"));document.getElementById("page-"+p).classList.remove("hide");document.getElementById("bottomNav").style.display=p==="login"?"none":"flex";["home","fav","tools","profile"].forEach(x=>document.getElementById("n-"+x).classList.remove("active"));if(document.getElementById("n-"+p))document.getElementById("n-"+p).classList.add("active");if(p==="home")render();if(p==="fav")renderFav();if(p==="tools")renderCat();window.scrollTo(0,0);syncAllPhotos();}
 function saveUser(){let name=document.getElementById("loginName").value.trim()||document.getElementById("profileName").innerText;let email=document.getElementById("email").value.trim();let profile={name:document.getElementById("profileName").innerText,user:document.getElementById("profileUser").innerText,bio:document.getElementById("profileBio").innerText,loc:document.getElementById("profileLoc").innerText,emoji:document.getElementById("pfpEmoji").innerText,photo:localStorage.getItem("cyber_photo")||"",used:used};localStorage.setItem("cyber_user",JSON.stringify({name:name,email:email,profile:profile,loginTime:Date.now()}));}
 function loadUser(){try{let d=JSON.parse(localStorage.getItem("cyber_user"));if(!d) return false;if(d.profile){document.getElementById("profileName").innerText=d.profile.name;document.getElementById("profileUser").innerText=d.profile.user;document.getElementById("profileBio").innerText=d.profile.bio;document.getElementById("profileLoc").innerText=d.profile.loc;document.getElementById("pfpEmoji").innerText=d.profile.emoji;document.getElementById("welcomeName").innerText=d.profile.name.split(" ")[0];document.getElementById("loginName").value=d.name;document.getElementById("email").value=d.email;used=d.profile.used||24;document.getElementById("usedCount").innerText=used;}if(d.profile && d.profile.photo) showPhoto(d.profile.photo);return true;}catch(e){return false;}}
-function goHome(){let e=document.getElementById("email").value;let n=document.getElementById("loginName").value;if(!e){alert("Please enter your email!");return;}if(n){document.getElementById("profileName").innerText=n;document.getElementById("welcomeName").innerText=n.split(" ")[0];let uname="@"+n.toLowerCase().replace(/[^a-z0-9]/g,"");document.getElementById("profileUser").innerText=uname;}saveUser();showPage("home");}
+function goHome(){let e=document.getElementById("email").value;let n=document.getElementById("loginName").value;if(!e){alert("Please enter your email!");return;}if(n){document.getElementById("profileName").innerText=n;document.getElementById("welcomeName").innerText=n.split(" ")[0];let uname="@"+n.toLowerCase().replace(/[^a-z0-9]/g,"");document.getElementById("profileUser").innerText=uname;}saveUser();showPage("home");syncAllPhotos();}
 function doLogout(){if(confirm("Do you want to logout?")){localStorage.removeItem("cyber_user");showPage("login");}}
-function uploadPhoto(ev){let file=ev.target.files[0];if(!file) return;let r=new FileReader();r.onload=function(e){showPhoto(e.target.result);localStorage.setItem("cyber_photo",e.target.result);saveUser();alert("Profile photo updated!");};r.readAsDataURL(file);}
-function showPhoto(src){let img=document.getElementById("pfpImg");img.src=src;img.classList.remove("hide");document.getElementById("pfpEmoji").style.display="none";}
-function removePhoto(){localStorage.removeItem("cyber_photo");document.getElementById("pfpImg").classList.add("hide");document.getElementById("pfpImg").src="";document.getElementById("pfpEmoji").style.display="block";saveUser();document.getElementById("editPopup").classList.add("hide");alert("Photo removed!");}
+function uploadPhoto(ev){let file=ev.target.files[0];if(!file) return;let r=new FileReader();r.onload=function(e){showPhoto(e.target.result);localStorage.setItem("cyber_photo",e.target.result);saveUser();syncAllPhotos();alert("Photo updated! Ab upar bhi teri photo dikhegi!");};r.readAsDataURL(file);}
+function showPhoto(src){let img=document.getElementById("pfpImg");img.src=src;img.classList.remove("hide");document.getElementById("pfpEmoji").style.display="none";syncAllPhotos();}
+function syncAllPhotos(){let src=localStorage.getItem("cyber_photo")||"";let topImg=document.getElementById("topPhoto");let topEmoji=document.getElementById("topEmoji");let drawerImg=document.getElementById("drawerPhoto");let drawerEmoji=document.getElementById("drawerEmoji");if(src){topImg.src=src;topImg.classList.remove("hide");topEmoji.style.display="none";drawerImg.src=src;drawerImg.classList.remove("hide");drawerEmoji.style.display="none";}else{topImg.classList.add("hide");topImg.src="";topEmoji.style.display="block";drawerImg.classList.add("hide");drawerImg.src="";drawerEmoji.style.display="block";}}
+function removePhoto(){localStorage.removeItem("cyber_photo");document.getElementById("pfpImg").classList.add("hide");document.getElementById("pfpImg").src="";document.getElementById("pfpEmoji").style.display="block";saveUser();syncAllPhotos();document.getElementById("editPopup").classList.add("hide");alert("Photo removed!");}
 function toggleFav(name,ev){ev.stopPropagation();if(favs.has(name))favs.delete(name);else favs.add(name);render();renderFav();}
 function getAll(){let a=[];for(let k in DATA)DATA[k].forEach(t=>a.push({cat:k,name:t[0],desc:t[1],icon:t[2],id:t[3]}));return a;}
 function renderCats(){document.getElementById("cats").innerHTML=cats.map(c=>`<div class="cat ${c===activeCat?'active':''}" onclick="setCat('${c}')">${c}</div>`).join("");}
 function setCat(c){activeCat=c;if(c!=="All"){currentCat=c;showPage("tools");}else{renderCats();render();}}
-function render(){renderCats();let q=(document.getElementById("searchHome").value||"").toLowerCase();let all=getAll().filter(t=>activeCat==="All"||t.cat===activeCat).filter(t=>t.name.toLowerCase().includes(q));document.getElementById("count").innerText=all.length+" tools • Trending now";document.getElementById("list").innerHTML=all.map(t=>`<div class="card" onclick="openTool('${t.id}','${t.name}')"><div class="ic">${t.icon}</div><div><h3>${t.name}</h3><p>${t.desc}</p><p style="color:#00cfff;font-size:11px">${t.cat}</p></div><span class="arrow">›</span></div>`).join("");}
+function render(){renderCats();let q=(document.getElementById("searchHome").value||"").toLowerCase();let all=getAll().filter(t=>activeCat==="All"||t.cat===activeCat).filter(t=>t.name.toLowerCase().includes(q));document.getElementById("count").innerText=all.length+" tools • Trending now";document.getElementById("list").innerHTML=all.map(t=>`<div class="card" onclick="openTool('${t.id}','${t.name}')"><div class="ic">${t.icon}</div><div><h3>${t.name}</h3><p>${t.desc}</p><p style="color:#00cfff;font-size:11px">${t.cat}</p></div><span class="arrow">›</span></div>`).join("");syncAllPhotos();}
 function renderFav(){let q=(document.getElementById("searchFav").value||"").toLowerCase();let all=getAll().filter(t=>favs.has(t.name)&&t.name.toLowerCase().includes(q));document.getElementById("favGrid").innerHTML=all.map(t=>`<div class="fav" onclick="openTool('${t.id}','${t.name}')"><span class="heart" onclick="toggleFav('${t.name}',event)">❤️</span><div style="font-size:32px">${t.icon}</div><h3>${t.name}</h3><p>${t.desc}</p><span class="tag">${t.cat}</span></div>`).join("")||"<p style='grid-column:span 2;text-align:center;color:#7a8ac0'>No favorites yet</p>";}
 function renderCat(){document.getElementById("catName").innerText=currentCat;let q=(document.getElementById("searchCat").value||"").toLowerCase();let list=DATA[currentCat].filter(t=>t[0].toLowerCase().includes(q));document.getElementById("catSub").innerText=list.length+" tools inside this category";document.getElementById("catList").innerHTML=list.map(t=>`<div class="card" onclick="openTool('${t[3]}','${t[0]}')"><div class="ic">${t[2]}</div><div><h3>${t[0]}</h3><p>${t[1]}</p></div><span class="arrow">›</span></div>`).join("");}
-function openEdit(){document.getElementById("eName").value=document.getElementById("profileName").innerText;document.getElementById("eUser").value=document.getElementById("profileUser").innerText;document.getElementById("eBio").value=document.getElementById("profileBio").innerText;document.getElementById("eLoc").value=document.getElementById("profileLoc").innerText.replace("📍 ","");document.getElementById("eEmoji").value=document.getElementById("pfpEmoji").innerText;document.getElementById("editPopup").classList.remove("hide");}
-function saveProfile(){let n=document.getElementById("eName").value.trim(),u=document.getElementById("eUser").value.trim(),b=document.getElementById("eBio").value.trim(),l=document.getElementById("eLoc").value.trim(),e=document.getElementById("eEmoji").value.trim();if(n){document.getElementById("profileName").innerText=n;document.getElementById("welcomeName").innerText=n.split(" ")[0];}if(u)document.getElementById("profileUser").innerText=u.startsWith("@")?u:"@"+u;if(b)document.getElementById("profileBio").innerText=b;if(l)document.getElementById("profileLoc").innerText="📍 "+l;if(e)document.getElementById("pfpEmoji").innerText=e;saveUser();document.getElementById("editPopup").classList.add("hide");alert("Profile saved successfully!");}
+// ===== LOCATION FIX =====
+function onLocChange(){let sel=document.getElementById("eLocSelect").value;let custom=document.getElementById("eLocCustom");if(sel==="Other"){custom.classList.remove("hide");custom.value="";custom.focus();}else{custom.classList.add("hide");}}
+function detectLocation(){let st=document.getElementById("locStatus");st.innerText="📡 Location dhoondh raha hu... Allow dabao!";if(!navigator.geolocation){st.innerText="❌ GPS support nahi hai!";return;}navigator.geolocation.getCurrentPosition(async function(pos){try{let lat=pos.coords.latitude,lon=pos.coords.longitude;let r=await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);let j=await r.json();let city=j.address.city||j.address.town||j.address.village||j.address.state||"My Location";let state=j.address.state||"India";let full=city+", "+state;let sel=document.getElementById("eLocSelect");let exists=[...sel.options].some(o=>o.value===full);if(!exists){let opt=document.createElement("option");opt.value=full;opt.text="📍 "+full+" (GPS)";sel.appendChild(opt);}sel.value=full;document.getElementById("eLocCustom").classList.add("hide");st.innerText="✅ Location mil gayi: "+full+" - Ab SAVE dabao!";}catch(e){st.innerText="✅ GPS mil gaya! Lat: "+pos.coords.latitude.toFixed(2);}},function(){st.innerText="❌ Location allow nahi kiya! Dropdown se select karo.";});}
+function getSelectedLoc(){let sel=document.getElementById("eLocSelect").value;if(sel==="Other"){let c=document.getElementById("eLocCustom").value.trim();return c||"Delhi, India";}return sel;}
+function openEdit(){document.getElementById("eName").value=document.getElementById("profileName").innerText;document.getElementById("eUser").value=document.getElementById("profileUser").innerText;document.getElementById("eBio").value=document.getElementById("profileBio").innerText;let curLoc=document.getElementById("profileLoc").innerText.replace("📍 ","").replace(" ✏️","").trim();let sel=document.getElementById("eLocSelect");let found=[...sel.options].some(o=>o.value===curLoc);if(found){sel.value=curLoc;document.getElementById("eLocCustom").classList.add("hide");}else if(curLoc && curLoc!=="Seattle, WA"){let opt=document.createElement("option");opt.value=curLoc;opt.text="📍 "+curLoc;sel.appendChild(opt);sel.value=curLoc;}document.getElementById("eEmoji").value=document.getElementById("pfpEmoji").innerText;document.getElementById("locStatus").innerText="";document.getElementById("editPopup").classList.remove("hide");}
+function saveProfile(){let n=document.getElementById("eName").value.trim(),u=document.getElementById("eUser").value.trim(),b=document.getElementById("eBio").value.trim(),l=getSelectedLoc(),e=document.getElementById("eEmoji").value.trim();if(n){document.getElementById("profileName").innerText=n;document.getElementById("welcomeName").innerText=n.split(" ")[0];}if(u)document.getElementById("profileUser").innerText=u.startsWith("@")?u:"@"+u;if(b)document.getElementById("profileBio").innerText=b;if(l)document.getElementById("profileLoc").innerText="📍 "+l+" ✏️";if(e)document.getElementById("pfpEmoji").innerText=e;saveUser();syncAllPhotos();document.getElementById("editPopup").classList.add("hide");alert("Profile saved! Location: "+l+" ✅");}
 function openTool(id,name){used++;document.getElementById("usedCount").innerText=used;recentList.unshift("✅ "+name+" - Just now");document.getElementById("recent").innerHTML=recentList.slice(0,5).join("<br>");saveUser();document.getElementById("toolTitle").innerText=name;let t=getAll().find(x=>x.id===id);document.getElementById("toolDesc").innerText=t?t.desc:"";document.getElementById("toolOut").innerText="Result will appear here...";buildTool(id);document.getElementById("toolPopup").classList.remove("hide");if(id==="spin")setTimeout(drawWheel,80);if(id==="meme")setTimeout(drawMemePreview,80);}
 function closeTool(){document.getElementById("toolPopup").classList.add("hide");}
 function inp(ph,id="in1"){return `<label>Input</label><input id="${id}" placeholder="${ph}">`;}
@@ -189,7 +257,7 @@ token:inp("Enter token name")+btn("Scan Token","scanToken()"),
 blockchain:inp("Enter transaction hash")+btn("Explore","exploreChain()"),
 cryptonews:btn("View News 📰","cryptoNews()"),
 airdrop:btn("Find Airdrops 🎁","findAirdrop()"),
-aichat:`<div id="aiChatBox" class="chatbox"><div class="msg other">Hi bhai! Main tumhara Smart AI hu! Koi bhi sawal pucho - Chest, Coding, Padhai, Paisa, Bhakti - sab ka seedha jawab dunga! 💪</div></div><label>Ask Anything - Koi bhi sawal pucho</label><input id="in1" placeholder="Jaise: bhai chest exercise do 5">`+btn("Ask AI 🤖","aiChat()")+`<p style="font-size:11px;margin-top:8px">Tip: Enter dabane se bhi send hoga. Ab koi limit nahi, offline bhi chalega!</p>`,
+aichat:`<div id="aiChatBox" class="chatbox"><div class="msg other">Hi bhai! Main tumhara Chhota AI hu! Bade Bhai ne banaya hai! Koi bhi sawal pucho! 💪</div></div><label>Ask Anything</label><input id="in1" placeholder="Jaise: bhai chest exercise do 5">`+btn("Ask AI 🤖","aiChat()"),
 aitext:inp("Enter topic")+btn("Generate Text ✍️","aiText()"),
 aiimg:inp("What image do you want?")+`<div id="aiImgBox" style="text-align:center;margin-top:10px"></div>`+btn("Image Idea 🎨","aiImg()"),
 aicode:inp("Describe code problem")+btn("Get Help 💻","aiCode()"),
@@ -289,31 +357,14 @@ function scanToken(){out("🪙 Token: Risk Low ✅ Score 85/100");}
 function exploreChain(){out("⛓️ Transaction Confirmed ✅");}
 function cryptoNews(){out("📰 Bitcoin new high, ETH ETF up");}
 function findAirdrop(){out("🎁 Airdrops: LayerZero $500, StarkNet $300");}
-// ===== SMART AI - OFFLINE, NO LIMIT, DIRECT ANSWER =====
 function smartAnswer(q){
 let s=q.toLowerCase();
-if(s.includes("chest")||s.includes("chhati")) return "💪 Chest ke 5 Best Exercise:\n\n1) Push-ups - 3 set x 15 reps\n2) Wide Push-ups - 3 set x 12 reps\n3) Incline Push-ups (kursi pe) - 3 set x 15\n4) Diamond Push-ups - 3 set x 10\n5) Chest Dips - 3 set x 12\n\nRoz 1 din chhod ke karo, 1 mahine me chest tight lagegi! Protein ke liye anda, dal, doodh piyo!";
-if(s.includes("biceps")||s.includes("bicep")) return "💪 Biceps ke 5 Exercise:\n1) Dumbbell Curl - 3x12\n2) Hammer Curl - 3x12\n3) Chin-ups - 3x10\n4) Concentration Curl - 3x12\n5) Resistance Band Curl - 3x15";
-if(s.includes("triceps")) return "💪 Triceps ke 5 Exercise:\n1) Diamond Push-ups - 3x12\n2) Dips - 3x12\n3) Overhead Extension - 3x12\n4) Kickback - 3x12\n5) Close Grip Push-ups - 3x15";
-if(s.includes("shoulder")) return "💪 Shoulder ke 5 Exercise:\n1) Pike Push-ups - 3x12\n2) Shoulder Press - 3x12\n3) Lateral Raises - 3x15\n4) Front Raises - 3x12\n5) Plank Shoulder Tap - 3x15";
-if(s.includes("leg")||s.includes("pair")) return "🦵 Leg ke 5 Exercise:\n1) Squats - 3x15\n2) Lunges - 3x12\n3) Calf Raises - 3x20\n4) Wall Sit - 1 min\n5) Jump Squats - 3x12";
-if(s.includes("abs")||s.includes("pet")||s.includes("belly")) return "🔥 Abs / Pet ke 5 Exercise:\n1) Crunches - 3x20\n2) Plank - 1 min\n3) Leg Raises - 3x15\n4) Mountain Climbers - 3x20\n5) Bicycle Crunches - 3x20\n\nJunk food band karo, paani zyada piyo!";
-if(s.includes("gym")||s.includes("exercise")||s.includes("exerxise")||s.includes("workout")||s.includes("body")) return "💪 Best Full Body Plan:\nChest - Push-ups 3x15\nBiceps - Curl 3x12\nLeg - Squats 3x15\nPet - Plank 1 min\n\nRoz 30 min karo, 8 glass paani piyo!";
-if(s.includes("coding")||s.includes("code")||s.includes("codings")||s.includes("program")) return "💻 Coding seekhne ke liye:\n\n1) Pehle HTML sikho - 7 din\n2) Fir CSS sikho - 7 din\n3) Fir JavaScript sikho - 1 mahina\n4) Roz 1 ghanta practice karo\n5) YouTube pe CodeWithHarry se sikho\n\n3 mahine me tum apni khud ki website bana loge!";
-if(s.includes("bhagwan")||s.includes("bhakti")||s.includes("god")||s.includes("mandir")||s.includes("puja")) return "🙏 Bhagwan ki bhakti se mann ko shanti milti hai, dar kam hota hai, aur mehnat karne ki himmat milti hai. Bhakti ka sabse bada fal hai mann ka positive hona. Roz 10 min bhakti karo, mann halka lagega!";
-if(s.includes("apple")) return "🍎 Apple means Seb! Apple ek fruit hai. Red, sweet aur bahut healthy hota hai. Roz 1 apple khane se doctor ke paas nahi jana padta!";
-if(s.includes("paisa")||s.includes("money")||s.includes("paise")||s.includes("earn")||s.includes("kamai")) return "💰 Paisa kamane ke liye:\n1) Skill sikho - Coding, Designing, Video Editing\n2) YouTube / Instagram pe content banao\n3) Freelancing karo\nPehle skill sikho, paisa apne aap ayega. Roz 1 ghanta skill pe lagao!";
-if(s.includes("padhai")||s.includes("study")||s.includes("exam")||s.includes("school")||s.includes("college")) return "📚 Padhai me top karne ke liye:\n1) Roz 2 ghante focus se padho\n2) Phone side me rakh do\n3) Likh ke yaad karo\n4) Raat ko jaldi so jao\nExam me 90%+ aayenge!";
-if(s.includes("love")||s.includes("crush")||s.includes("pyar")||s.includes("girlfriend")||s.includes("boyfriend")) return "❤️ Love ek beautiful feeling hai! Pehle apne aap ko better banao, padhai aur career pe focus karo. Sacha pyar wahi hai jo tumhe aage badhaye!";
-if(s.includes("health")||s.includes("bimar")||s.includes("motapa")||s.includes("thak")||s.includes("bimari")||s.includes("weight")) return "💪 Health ke liye:\n1) Roz 30 min walk karo\n2) 8 glass paani piyo\n3) Junk food kam khao\n4) 7-8 ghante so jao\n1 mahine me farak dikhega!";
-if(s.includes("kaise ho")||s.includes("how are you")||s.includes("hello")||s.includes("hi ")||s.includes("hey")) return "Hello bhai! Main badhiya hu! Tum kaise ho? Bolo kya help karu? Chest exercise, Coding, Padhai - kuch bhi puch sakte ho! 😊";
-if(s.includes("who are you")||s.includes("tum kaun")||s.includes("tera naam")) return "Main Cyber Tools AI hu! Tumhari help ke liye bana hu. Koi bhi sawal pucho - Gym, Coding, Padhai, Paisa, Bhakti - sab ka jawab dunga!";
-if(s.includes("photo")||s.includes("image")||s.includes("pic")) return "📸 Photo banane ke liye AI Image Generator me jao, waha likho kaisi photo chahiye!";
-if(s.includes("password")) return "🔑 Strong password ke liye Password Generator use karo, 16 characters rakho, usme symbols bhi rakho!";
-if(s.includes("hack")) return "💻 Hacker banne ke liye pehle Python aur Cyber Security sikho. Ethical Hacker bano, galat kaam mat karo!";
-if(s.includes("joke")||s.includes("hansi")||s.includes("funny")) return "😂 Joke: Teacher - Homework kyu nahi kiya? Student - WiFi ne karne nahi diya! 😂";
-let topic=q.replace(/bhai|please|plz|do|de do|batao/gi,"").trim();
-return "👍 Samajh gaya! Tumne pucha - '"+q+"'\n\nIska best jawab:\n1) Pehle iski basic samjho\n2) Roz thoda-thoda practice karo\n3) YouTube se 1 video dekho\n4) 1 hafte me result dikhne lagega\n\nAur detail chahiye to aise pucho - '"+topic+" kaise kare step by step'";
+if(s.includes("chest")) return "💪 Chest ke 5: 1) Push-ups 3x15 2) Wide Push-ups 3x12 3) Incline Push-ups 3x15 4) Diamond 3x10 5) Dips 3x12";
+if(s.includes("coding")||s.includes("code")) return "💻 Coding: 1) HTML 7 din 2) CSS 7 din 3) JavaScript 1 mahina 4) Roz 1 ghanta practice";
+if(s.includes("bhagwan")||s.includes("bhakti")) return "🙏 Bhakti se mann ko shanti milti hai, Roz 10 min bhakti karo!";
+if(s.includes("apple")) return "🍎 Apple means Seb! Healthy fruit hai!";
+if(s.includes("paisa")||s.includes("money")) return "💰 Paisa: Skill sikho - Coding, Designing, Editing. Pehle skill, fir paisa!";
+return "👍 Samajh gaya! '"+q+"' - Basic samjho, roz practice karo, YouTube se 1 video dekho!";
 }
 async function aiChat(){
 let q=v("in1").trim();if(!q) return;
@@ -325,15 +376,15 @@ box.scrollTop=box.scrollHeight;
 document.getElementById("in1").value="";
 setTimeout(()=>{let ans=smartAnswer(q);document.getElementById(typingId).remove();box.innerHTML+=`<div class="msg other">${ans}</div>`;out(ans);box.scrollTop=box.scrollHeight;},600);
 }
-function aiText(){let topic=v("in1");out("✍️ Caption for "+topic+":\n1. "+topic+" vibes on point ✨\n2. Living my best life with "+topic+" 🔥\n3. No caption needed 😎");}
+function aiText(){let topic=v("in1");out("✍️ Caption for "+topic+": Vibes ✨");}
 function aiImg(){let q=v("in1");document.getElementById("aiImgBox").innerHTML=`<img src="https://image.pollinations.ai/prompt/${encodeURIComponent(q+", cinematic, 4k")}" style="width:100%;border-radius:12px">`;out("🎨 Image ban gayi!");}
-function aiCode(){let q=v("in1");out("💻 Code Help for "+q+":\nconsole.log() se check karo, variable name sahi rakho, try-catch use karo!");}
-function aiLogo(){let name=v("in1");document.getElementById("logoBox").innerHTML=`<div style="width:100px;height:100px;background:linear-gradient(135deg,#0066ff,#00cfff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;margin:10px auto">${name.charAt(0).toUpperCase()}</div>`;out("🪄 Logo Idea for "+name);}
+function aiCode(){out("💻 Code Help: console.log() se check karo!");}
+function aiLogo(){let name=v("in1");document.getElementById("logoBox").innerHTML=`<div style="width:100px;height:100px;background:linear-gradient(135deg,#0066ff,#00cfff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;margin:10px auto">${name.charAt(0).toUpperCase()}</div>`;out("🪄 Logo for "+name);}
 function aiResume(){out("📄 Resume:\nName: "+v("in1")+"\nWork: "+v("in2"));}
-function aiStory(){out("📖 Story: One day in "+v("in1")+", a hacker found a secret... He became a hero!");}
-function aiCap(){out("💬 Captions for "+v("in1")+":\n1. Vibes on point ✨\n2. Cyber mode ON 🔥");}
-function aiTrans(){let lang=document.getElementById("langSel")?.value||"Hindi";out("🌍 Translated ("+lang+"): "+v("in1"));}
-async function lookupIp(){let ip=v("in1")||"8.8.8.8";out("Searching...");try{let r=await fetch("https://ipapi.co/"+ip+"/json/");let j=await r.json();out("📍 IP: "+ip+"\nCity: "+(j.city||"Unknown")+"\nCountry: "+(j.country_name||"Unknown"))}catch(e){out("📍 IP: "+ip+"\nCity: Delhi")}}
+function aiStory(){out("📖 Story: One day in "+v("in1")+", a hacker found a secret...");}
+function aiCap(){out("💬 Captions for "+v("in1")+": Vibes ✨");}
+function aiTrans(){out("🌍 Translated: "+v("in1"));}
+async function lookupIp(){let ip=v("in1")||"8.8.8.8";out("Searching...");try{let r=await fetch("https://ipapi.co/"+ip+"/json/");let j=await r.json();out("📍 IP: "+ip+"\nCity: "+(j.city||"Unknown"))}catch(e){out("📍 IP: "+ip+"\nCity: Delhi")}}
 function scanPort(){out("🎯 Open: 80, 443 ✅");}
 function checkWifi(){out(v("in1").length>=8?"📶 Strong ✅":"❌ Weak");}
 function lookupDns(){out("🌐 DNS: 142.250.1.1");}
@@ -343,7 +394,7 @@ function testSpeed(){out("⚡ Download: "+(Math.random()*80+20).toFixed(1)+" Mbp
 function findSub(){let d=v("in1");out("🗂️ www."+d+"\nmail."+d+"\nblog."+d);}
 function testFirewall(){out("🧱 Score: 92/100 Safe!");}
 function checkSsl(){out("🔒 SSL Valid ✅ Grade A+");}
-function checkLink(){let l=v("in1");out(l.includes("bit.ly")||l.includes("free")?"⚠️ Suspicious!":"✅ Safe");}
+function checkLink(){let l=v("in1");out(l.includes("bit.ly")?"⚠️ Suspicious!":"✅ Safe");}
 function checkPhish(){out(v("in1").includes("login")?"🎣 PHISHING!":"✅ Safe");}
 function scanMalware(){document.getElementById("scanBar").classList.remove("hide");let f=document.getElementById("scanFill");let p=0;let iv=setInterval(()=>{p+=20;f.style.width=p+"%";if(p>=100){clearInterval(iv);out("🦠 Clean ✅");}},300);}
 function checkVpn(){out("🛡️ VPN Working!");}
@@ -369,7 +420,7 @@ function checkScamNum(){out("☎️ Safe ✅");}
 function checkEmailScam(){out(v("in1").includes("winner")?"✉️ SCAM!":"✅ Safe");}
 function runGeneric(){out("✅ Done!\nInput: "+v("in1"))}
 if(loadUser()){showPage("home");}else{showPage("login");}
-renderCats();
+renderCats();syncAllPhotos();
 </script>
 </body>
 </html>
