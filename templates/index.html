@@ -9,8 +9,6 @@
 body{background:#000;color:#fff;padding-bottom:80px}
 .hidden{display:none!important}
 input,select,button{outline:none}
-
-/* ===== LOGIN / SIGNUP - Purana wala ===== */
 .auth{max-width:420px;margin:0 auto;padding:20px;min-height:100vh}
 .logo{font-size:55px;font-weight:900;text-align:center;color:#0090ff;text-shadow:0 0 20px #0090ff;letter-spacing:2px}
 .sub{text-align:center;color:#8a9cff;margin:10px 0 20px;font-weight:700}
@@ -20,8 +18,6 @@ label{display:block;margin:15px 0 6px;font-weight:800;font-size:18px}
 .btn{width:100%;padding:18px;background:#007bff;border:none;border-radius:15px;color:#fff;font-size:28px;font-weight:900;margin-top:20px;cursor:pointer}
 .link{text-align:center;margin-top:20px;color:#8a9cff;font-weight:700;font-size:18px;line-height:1.6}
 .link b{color:#0090ff;cursor:pointer;font-size:22px;text-decoration:underline}
-
-/* ===== MAIN - Purana wala Neon Design ===== */
 .header{padding:15px 15px 5px;display:flex;align-items:center;gap:10px;position:sticky;top:0;background:#000;z-index:10}
 .profpic{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #0090ff;cursor:pointer;background:#111;display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden}
 .topbtn{background:#111;border:1px solid #333;color:#fff;padding:8px 12px;border-radius:10px;cursor:pointer}
@@ -57,7 +53,6 @@ textarea,.txt{width:100%;padding:12px;border-radius:10px;border:1px solid #333;b
 </head>
 <body>
 
-<!-- LOGIN -->
 <div id="loginPage" class="auth">
   <div style="text-align:center;font-size:80px">🛡️</div>
   <div class="logo">CYBER TOOLS</div>
@@ -71,7 +66,6 @@ textarea,.txt{width:100%;padding:12px;border-radius:10px;border:1px solid #333;b
   <p id="loginMsg" style="text-align:center;color:#ff5555;margin-top:10px;font-weight:700"></p>
 </div>
 
-<!-- SIGNUP -->
 <div id="signupPage" class="auth hidden">
   <div style="text-align:center;font-size:80px">🛡️</div>
   <div class="logo">CYBER TOOLS</div>
@@ -85,7 +79,6 @@ textarea,.txt{width:100%;padding:12px;border-radius:10px;border:1px solid #333;b
   <p id="signupMsg" style="text-align:center;color:#ff5555;margin-top:10px;font-weight:700"></p>
 </div>
 
-<!-- MAIN -->
 <div id="mainApp" class="hidden">
   <div class="header">
     <div class="profpic" id="profpic" onclick="changePhoto()">👤</div>
@@ -93,9 +86,8 @@ textarea,.txt{width:100%;padding:12px;border-radius:10px;border:1px solid #333;b
     <button class="topbtn" onclick="openSettings()">⚙️</button>
     <button class="topbtn" onclick="doLogout()">Logout</button>
   </div>
-
   <div class="searchWrap"><input class="search" id="searchBox" placeholder="Search tools..." oninput="filterTools()"></div>
-  <div class="chipRow" id="chipRow">
+  <div class="chipRow">
     <div class="chip active" onclick="setCat('All',this)">All</div>
     <div class="chip" onclick="setCat('Security',this)">Security</div>
     <div class="chip" onclick="setCat('AI Tools',this)">AI Tools</div>
@@ -103,11 +95,8 @@ textarea,.txt{width:100%;padding:12px;border-radius:10px;border:1px solid #333;b
     <div class="chip" onclick="setCat('Fun',this)">Fun</div>
     <div class="chip" onclick="setCat('Daily',this)">Daily</div>
   </div>
-
   <div id="homeView"><div id="toolsList"></div></div>
-
   <div id="toolView" class="hidden"><button class="smallbtn" onclick="goHome()">⬅ Back</button><div id="toolContent"></div></div>
-
   <div id="settingsView" class="hidden"><button class="smallbtn" onclick="goHome()">⬅ Back</button>
     <div class="card"><h3>⚙️ Settings</h3>
       <p>Your Name:</p><input class="txt" id="setName">
@@ -116,9 +105,8 @@ textarea,.txt{width:100%;padding:12px;border-radius:10px;border:1px solid #333;b
       <button class="smallbtn" onclick="saveSettings()">Save Settings</button>
     </div>
   </div>
-
-  <div id="favView" class="hidden"><div class="card"><h3>⭐ Favorites</h3><p>Jo tool pasand hai, usko ⭐ karo, yaha aa jayega!</p><div id="favList"></div></div></div>
-  <div id="profileView" class="hidden"><div class="card" style="text-align:center"><div style="font-size:70px" id="profileBig">👤</div><h3 id="profileName2">Sarvesh</h3><p id="profileLoc">Seattle, WA</p><button class="smallbtn" onclick="openSettings()">Edit Profile</button></div></div>
+  <div id="favView" class="hidden"><div class="card"><h3>⭐ Favorites</h3><p>Jo tool pasand hai, usko ⭐ karo!</p><div id="favList"></div></div></div>
+  <div id="profileView" class="hidden"><div class="card" style="text-align:center"><div style="font-size:70px">👤</div><h3 id="profileName2">Sarvesh</h3><p id="profileLoc">Seattle, WA</p><button class="smallbtn" onclick="openSettings()">Edit Profile</button></div></div>
 </div>
 
 <div class="bottom" id="bottomNav" style="display:none">
@@ -187,7 +175,7 @@ let allTools=[
 {cat:"Daily",icon:"🎭",name:"Roast Me",desc:"Masti me roast karo.",star:"4.8"},
 {cat:"Daily",icon:"🔮",name:"Horoscope",desc:"Aaj ka rashifal.",star:"4.7"},
 {cat:"Daily",icon:"🎂",name:"Birthday Wish",desc:"Birthday wish banao.",star:"4.9"},
-{cat:"Daily",icon:"🧳",name:"Travel Plan",desc:"Ghूमne ka plan.",star:"4.8"},
+{cat:"Daily",icon:"🧳",name:"Travel Plan",desc:"Ghumne ka plan.",star:"4.8"},
 {cat:"Daily",icon:"🏏",name:"Cricket Score",desc:"Cricket ka score.",star:"4.9"},
 {cat:"Daily",icon:"🎓",name:"Career Guide",desc:"Career me kya karu?",star:"4.9"},
 {cat:"Daily",icon:"💅",name:"Fashion Tips",desc:"Style tips.",star:"4.7"},
@@ -199,9 +187,50 @@ let allTools=[
 {cat:"Daily",icon:"🇮🇳",name:"India GK",desc:"India ka GK.",star:"4.9"},
 {cat:"Daily",icon:"🧠",name:"IQ Test",desc:"Apna IQ check karo.",star:"4.8"},
 {cat:"Daily",icon:"🎲",name:"Truth Dare",desc:"Truth ya Dare khelo.",star:"4.9"},
-{cat:"Daily",icon:"🎉",name:"Party Ideas",desc:"Party ke ideas.",star:"4.8"}
+{cat:"Daily",icon:"🎉",name:"Party Ideas",desc:"Party ke ideas.",star:"4.8"},
+{cat:"Daily",icon:"🧑‍🤝‍🧑",name:"Friendship Calculator",desc:"Dosti kitni pakki hai?",star:"4.8"},
+{cat:"Daily",icon:"💌",name:"Love Letter",desc:"Love letter likho.",star:"4.9"},
+{cat:"Daily",icon:"📦",name:"Packing List",desc:"Trip ki packing list.",star:"4.7"},
+{cat:"Daily",icon:"✈️",name:"Flight Check",desc:"Flight ka status.",star:"4.7"},
+{cat:"Daily",icon:"🏨",name:"Hotel Finder",desc:"Sasta hotel dhoondo.",star:"4.7"},
+{cat:"Daily",icon:"🚗",name:"Car Tips",desc:"Car ke tips.",star:"4.7"},
+{cat:"Daily",icon:"🏍️",name:"Bike Tips",desc:"Bike ke tips.",star:"4.8"},
+{cat:"Daily",icon:"📱",name:"Phone Tips",desc:"Phone tez kaise kare?",star:"4.8"},
+{cat:"Daily",icon:"💻",name:"Laptop Tips",desc:"Laptop ke tips.",star:"4.7"},
+{cat:"Daily",icon:"🔧",name:"Repair Guide",desc:"Kharab cheez kaise thik kare?",star:"4.7"},
+{cat:"Daily",icon:"🧹",name:"Cleaning Tips",desc:"Ghar saaf karne ke tips.",star:"4.6"},
+{cat:"Daily",icon:"🌱",name:"Plant Care",desc:"Poudhe kaise bachaye?",star:"4.7"},
+{cat:"Daily",icon:"🐶",name:"Pet Care",desc:"Kutte / Billi ki dekhbhal.",star:"4.8"},
+{cat:"Daily",icon:"👶",name:"Baby Name",desc:"Bacche ka naam.",star:"4.9"},
+{cat:"Daily",icon:"🎓",name:"Exam Tips",desc:"Exam me top kaise kare?",star:"4.9"},
+{cat:"Daily",icon:"📚",name:"Book Suggest",desc:"Kaunsi book padhu?",star:"4.8"},
+{cat:"Daily",icon:"🎨",name:"Drawing Ideas",desc:"Drawing ke ideas.",star:"4.7"},
+{cat:"Daily",icon:"📷",name:"Photography",desc:"Photo achi kaise khiche?",star:"4.8"},
+{cat:"Daily",icon:"🎥",name:"Video Ideas",desc:"Video ke ideas.",star:"4.8"},
+{cat:"Daily",icon:"📱",name:"Reels Ideas",desc:"Viral reels ke ideas.",star:"4.9"},
+{cat:"Daily",icon:"💰",name:"Money Saver",desc:"Paisa kaise bachaye?",star:"4.9"},
+{cat:"Daily",icon:"📊",name:"Budget Plan",desc:"Mahine ka budget banao.",star:"4.8"},
+{cat:"Daily",icon:"🏦",name:"Bank Tips",desc:"Bank ke kaam.",star:"4.7"},
+{cat:"Daily",icon:"🏋️",name:"Gym Diet",desc:"Gym walo ki diet.",star:"4.9"},
+{cat:"Daily",icon:"💪",name:"Protein Calculator",desc:"Kitna protein chahiye?",star:"4.8"},
+{cat:"Daily",icon:"📏",name:"Unit Converter",desc:"Unit badlo.",star:"4.7"},
+{cat:"Daily",icon:"🕐",name:"Time Zone",desc:"Dusre desh me time kitna hai?",star:"4.7"},
+{cat:"Daily",icon:"🔢",name:"Number Trick",desc:"Number ke jadu.",star:"4.8"},
+{cat:"Daily",icon:"🧑‍💼",name:"Resume Maker",desc:"Naukri ke liye resume.",star:"4.9"},
+{cat:"Daily",icon:"📝",name:"Essay Writer",desc:"Essay likhwayo.",star:"4.9"},
+{cat:"Daily",icon:"🔍",name:"Google Search",desc:"Google se search karo.",star:"4.8"},
+{cat:"Daily",icon:"📈",name:"Stock Tips",desc:"Share market ke tips.",star:"4.7"},
+{cat:"Daily",icon:"⚽",name:"Football",desc:"Football ke baare me.",star:"4.7"},
+{cat:"Daily",icon:"🎧",name:"Music",desc:"Music suno.",star:"4.8"},
+{cat:"Daily",icon:"📸",name:"Selfie Tips",desc:"Selfie achi kaise le?",star:"4.7"},
+{cat:"Daily",icon:"🧩",name:"Puzzle",desc:"Puzzle khelo.",star:"4.8"},
+{cat:"Daily",icon:"🤔",name:"Riddle",desc:"Paheliya.",star:"4.8"},
+{cat:"Daily",icon:"📿",name:"Mantra",desc:"Mantra suno.",star:"4.7"},
+{cat:"Daily",icon:"🔮",name:"Future Predict",desc:"Bhavishya kya hai?",star:"4.7"},
+{cat:"Daily",icon:"💬",name:"Chat Ideas",desc:"Usse kya baat karu?",star:"4.9"}
 ];
 let curCat="All";
+let currentTool="Chhota AI";
 function renderTools(){
   let list=allTools.filter(t=> (curCat==="All"||t.cat===curCat) && t.name.toLowerCase().includes((document.getElementById("searchBox")?.value||"").toLowerCase()));
   let grouped={};
@@ -221,19 +250,12 @@ function setCat(c,el){ curCat=c; document.querySelectorAll(".chip").forEach(x=>x
 function filterTools(){ renderTools(); }
 function navTo(where,el){
   document.querySelectorAll(".bottom div").forEach(x=>x.classList.remove("active")); el.classList.add("active");
-  document.getElementById("homeView").classList.add("hidden");
-  document.getElementById("toolView").classList.add("hidden");
-  document.getElementById("settingsView").classList.add("hidden");
-  document.getElementById("favView").classList.add("hidden");
-  document.getElementById("profileView").classList.add("hidden");
-  if(where==="home") document.getElementById("homeView").classList.remove("hidden");
-  if(where==="tools") document.getElementById("homeView").classList.remove("hidden");
+  document.getElementById("homeView").classList.add("hidden"); document.getElementById("toolView").classList.add("hidden"); document.getElementById("settingsView").classList.add("hidden"); document.getElementById("favView").classList.add("hidden"); document.getElementById("profileView").classList.add("hidden");
+  if(where==="home"||where==="tools") document.getElementById("homeView").classList.remove("hidden");
   if(where==="fav") document.getElementById("favView").classList.remove("hidden");
   if(where==="profile"){ document.getElementById("profileView").classList.remove("hidden"); document.getElementById("profileName2").innerText=document.getElementById("profileName").innerText; document.getElementById("profileLoc").innerText=document.getElementById("locText").innerText; }
 }
 function goHome(){ document.getElementById("toolView").classList.add("hidden"); document.getElementById("settingsView").classList.add("hidden"); document.getElementById("homeView").classList.remove("hidden"); }
-
-// ===== SIGNUP FIX - Wahi rahega =====
 function showSignup(){ document.getElementById("loginPage").classList.add("hidden"); document.getElementById("signupPage").classList.remove("hidden"); document.getElementById("mainApp").classList.add("hidden"); }
 function showLogin(){ document.getElementById("signupPage").classList.add("hidden"); document.getElementById("loginPage").classList.remove("hidden"); document.getElementById("mainApp").classList.add("hidden"); }
 function doSignup(){
@@ -263,33 +285,25 @@ window.onload=function(){
   if(localStorage.getItem("cyber_login")==="yes"){ document.getElementById("loginPage").classList.add("hidden"); document.getElementById("mainApp").classList.remove("hidden"); document.getElementById("bottomNav").style.display="flex"; }
 };
 document.getElementById("goSignupBtn").addEventListener("click", showSignup);
-
-// ===== SETTINGS / PHOTO / LOCATION - Purana wala =====
 function openSettings(){ document.getElementById("homeView").classList.add("hidden"); document.getElementById("toolView").classList.add("hidden"); document.getElementById("settingsView").classList.remove("hidden"); document.getElementById("setName").value=document.getElementById("profileName").innerText; }
 function changePhoto(){ document.getElementById("hiddenPhoto").click(); }
 function uploadPhoto(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){ let url=r.result; localStorage.setItem("cyber_pic",url); document.getElementById("profpic").innerHTML=`<img src="${url}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`; }; r.readAsDataURL(f); }
 function changeLocation(){ let l=prompt("Apni Location likho - jaise Delhi, India","Delhi, India"); if(l){ document.getElementById("locText").innerText=l+" ▼"; localStorage.setItem("cyber_loc",l); } }
 function saveSettings(){ let n=document.getElementById("setName").value.trim(); let loc=document.getElementById("setLoc").value; if(n){ document.getElementById("profileName").innerText=n; localStorage.setItem("cyber_name",n); } document.getElementById("locText").innerText=loc+" ▼"; localStorage.setItem("cyber_loc",loc); alert("Save ho gaya bhai! 😎"); goHome(); }
 
-// ===== TOOLS =====
+// ===== 100 TOOLS - SAB ADVANCED AI - NO TIME LIMIT - UNLIMITED =====
 function v(id){return document.getElementById(id).value}
 function openTool(name){
+  currentTool=name;
   document.getElementById("homeView").classList.add("hidden"); document.getElementById("settingsView").classList.add("hidden"); document.getElementById("toolView").classList.remove("hidden");
-  let c=document.getElementById("toolContent"); c.innerHTML="";
-  if(name.includes("Chhota AI")){
-    c.innerHTML=`<div class="card"><h3>🤖 Chhota AI - ChatGPT Jaisa</h3><p style="font-size:13px;color:#aaa">Duniya ka koi bhi sawal pucho!</p><div class="chatbox" id="aiChatBox"><div class="msg other">Haan bhai! Main ChatGPT jaisa AI hu! Koi bhi sawal puch - Maths, Science, Coding, Fitness, sab bata dunga! 😎</div></div><div class="row"><input id="in1" placeholder="Koi bhi sawal pucho..."><button class="smallbtn" onclick="aiChat()">Send ➤</button></div></div>`; return;
-  }
-  if(name==="Spin Wheel"){ c.innerHTML=`<div class="card" style="text-align:center"><h3>🎡 Spin Wheel</h3><div class="wheel" id="wheel">SPIN ME</div><button class="smallbtn" onclick="doSpin()">SPIN 🎡</button><div id="spinRes" style="font-size:20px;font-weight:900;margin-top:10px"></div></div>`; return; }
-  if(name==="Meme Generator"){ c.innerHTML=`<div class="card"><h3>😂 Meme Generator</h3><input class="txt" id="memeTop" placeholder="Upar wali line"><input class="txt" id="memeBot" placeholder="Neeche wali line"><button class="smallbtn" onclick="makeMeme()">Make Meme</button><div id="memeOut" style="font-size:28px;font-weight:900;text-align:center;background:#000;padding:20px;border-radius:10px;margin-top:10px"></div></div>`; return; }
-  if(name==="Love Calculator"){ c.innerHTML=`<div class="card"><h3>❤️ Love Calculator</h3><input class="txt" id="love1" placeholder="Tera naam"><input class="txt" id="love2" placeholder="Uska naam"><button class="smallbtn" onclick="calcLove()">Calculate ❤️</button><div id="loveOut" style="font-size:25px;text-align:center;margin-top:10px"></div></div>`; return; }
-  if(name==="Fake Chat"){ c.innerHTML=`<div class="card"><h3>💬 Fake Chat</h3><input class="txt" id="fakeName" placeholder="Kiska naam?"><input class="txt" id="fakeMsg" placeholder="Kya likha?"><button class="smallbtn" onclick="makeFake()">Add Chat</button><div id="fakeOut"></div></div>`; return; }
-  if(name==="Calculator"){ c.innerHTML=`<div class="card"><h3>🧮 Calculator</h3><input class="txt" id="calcIn" placeholder="Jaise 2+2*5"><button class="smallbtn" onclick="doCalc()">Calculate</button><div id="calcOut" style="font-size:25px"></div></div>`; return; }
-  if(name==="Chest Workout"){ c.innerHTML=`<div class="card"><h3>🏋️ Chest Workout</h3><p>1) Push-ups 3x15<br>2) Wide Push-ups 3x12<br>3) Incline Push-ups 3x15<br>4) Diamond 3x10<br>5) Dips 3x12</p></div>`; return; }
-  if(name==="Back Workout - Wings"){ c.innerHTML=`<div class="card"><h3>💪 Back Workout - Wings</h3><p>1) Pull-ups 3x10 - BEST for Wings<br>2) Lat Pulldown 3x12<br>3) Barbell Row 3x12<br>4) Deadlift 3x8</p></div>`; return; }
-  c.innerHTML=`<div class="card"><h3>${name}</h3><p>Is tool ke baare me AI se pucho!</p><input class="txt" id="in1" placeholder="Yaha likho..."><button class="smallbtn" onclick="aiChat()">Ask AI 🤖</button><div class="chatbox" id="aiChatBox"></div></div>`;
+  let c=document.getElementById("toolContent");
+  c.innerHTML=`<div class="card"><h3>${name} - Advanced AI ✅ Unlimited</h3><p style="font-size:13px;color:#aaa">⏰ Time Limit: <b style="color:#00ff88">NO LIMIT - Unlimited</b> | 🤖 AI: <b style="color:#00ff88">ON</b></p><div class="chatbox" id="aiChatBox"><div class="msg other">Haan bhai! Main ${name} ka Advanced AI hu! 😎<br><br>Koi bhi sawal puch, main ${name} ka expert banke jawab dunga! Unlimited puch sakta hai, koi time limit nahi hai!</div></div><div class="row"><input id="in1" placeholder="${name} se kuch bhi pucho..."><button class="smallbtn" onclick="aiChat()">Send ➤</button></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="smallbtn" onclick="quickAsk('Mujhe iske baare me sab batao')">Sab Batao</button><button class="smallbtn" onclick="quickAsk('Best tips do')">Best Tips</button><button class="smallbtn" onclick="quickAsk('Mujhe 1 example do')">Example Do</button></div></div>`;
+  if(name==="Spin Wheel"){ c.innerHTML+=`<div class="card" style="text-align:center"><h3>🎡 Spin Wheel</h3><div class="wheel" id="wheel">SPIN ME</div><button class="smallbtn" onclick="doSpin()">SPIN 🎡</button><div id="spinRes" style="font-size:20px;font-weight:900;margin-top:10px"></div></div>`; }
+  if(name==="Meme Generator"){ c.innerHTML+=`<div class="card"><h3>😂 Meme Generator</h3><input class="txt" id="memeTop" placeholder="Upar wali line"><input class="txt" id="memeBot" placeholder="Neeche wali line"><button class="smallbtn" onclick="makeMeme()">Make Meme</button><div id="memeOut" style="font-size:28px;font-weight:900;text-align:center;background:#000;padding:20px;border-radius:10px;margin-top:10px"></div></div>`; }
+  if(name==="Love Calculator"){ c.innerHTML+=`<div class="card"><h3>❤️ Love Calculator</h3><input class="txt" id="love1" placeholder="Tera naam"><input class="txt" id="love2" placeholder="Uska naam"><button class="smallbtn" onclick="calcLove()">Calculate ❤️</button><div id="loveOut" style="font-size:25px;text-align:center;margin-top:10px"></div></div>`; }
+  if(name==="Calculator"){ c.innerHTML+=`<div class="card"><h3>🧮 Calculator</h3><input class="txt" id="calcIn" placeholder="Jaise 2+2*5"><button class="smallbtn" onclick="doCalc()">Calculate</button><div id="calcOut" style="font-size:25px"></div></div>`; }
 }
-
-// ===== AI FIX - Wahi rahega =====
+function quickAsk(q){ document.getElementById("in1").value=q; aiChat(); }
 async function aiChat(){
   let q=v("in1").trim(); if(!q) return;
   let box=document.getElementById("aiChatBox");
@@ -297,7 +311,7 @@ async function aiChat(){
   let tid="t"+Date.now(); box.innerHTML+=`<div class="msg other" id="${tid}">Soch raha hu... 🤔</div>`; box.scrollTop=box.scrollHeight;
   document.getElementById("in1").value="";
   let myName=document.getElementById("profileName").innerText;
-  let prompt="You are a smart AI like ChatGPT, talk like desi big brother in Hinglish. User name is "+myName+". Give CORRECT, DIRECT, SHORT answer. Question: "+q;
+  let prompt="You are an advanced AI like ChatGPT, expert in "+currentTool+". Talk like desi big brother in Hinglish. User name is "+myName+". Give CORRECT, DIRECT, ADVANCED answer, no time limit, always answer. Question: "+q;
   let answer="";
   try{ let res=await fetch("https://text.pollinations.ai/"+encodeURIComponent(prompt)); let txt=await res.text(); if(txt && txt.length>3) answer=txt; }catch(e){}
   if(!answer){ try{ let r2=await fetch("https://api.duckduckgo.com/?q="+encodeURIComponent(q)+"&format=json&no_html=1&skip_disambig=1"); let d=await r2.json(); if(d.AbstractText) answer=d.AbstractText; }catch(e){} }
@@ -307,7 +321,6 @@ async function aiChat(){
 function doSpin(){ let names=["Sarvesh","Tu Jeetega","Prize","Try Again","Party","Gym","Love","Paisa"]; let pick=names[Math.floor(Math.random()*names.length)]; let w=document.getElementById("wheel"); w.style.transform="rotate("+(360*5+Math.floor(Math.random()*360))+"deg)"; setTimeout(()=>{document.getElementById("spinRes").innerText="🎉 "+pick+"!";},3000); }
 function makeMeme(){ document.getElementById("memeOut").innerHTML=document.getElementById("memeTop").value+"<br>😂<br>"+document.getElementById("memeBot").value; }
 function calcLove(){ let a=document.getElementById("love1").value, b=document.getElementById("love2").value; let p=(a.length*7+b.length*13)%100; if(p<30)p+=50; document.getElementById("loveOut").innerHTML="❤️ "+a+" + "+b+" = "+p+"% Love! ❤️"; }
-function makeFake(){ let n=document.getElementById("fakeName").value||"Friend"; let m=document.getElementById("fakeMsg").value||"Hi"; document.getElementById("fakeOut").innerHTML+=`<div class="msg other"><b>${n}:</b> ${m}</div>`; }
 function doCalc(){ try{ document.getElementById("calcOut").innerText="= "+Function("return "+document.getElementById("calcIn").value)(); }catch(e){ document.getElementById("calcOut").innerText="Galat likha bhai!"; } }
 </script>
 </body>
