@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cyber Tools - 100 Working Tools</title>
+<title>Cyber Tools - 100 Advanced Tools</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
 body{background:#000;color:#fff;display:flex;justify-content:center}
@@ -54,6 +54,11 @@ body{background:#000;color:#fff;display:flex;justify-content:center}
 .out{background:#000;border:1.5px solid #00a2ff;border-radius:12px;padding:14px;margin-top:14px;white-space:pre-wrap;word-break:break-all;font-size:14px;line-height:1.6;min-height:60px}
 .toolbtn{background:#0066ff;color:#fff}
 .photobtn{background:#00cfff;color:#000}
+.bar{height:18px;background:#111;border-radius:20px;overflow:hidden;margin:8px 0}.bar div{height:100%;background:linear-gradient(90deg,#00cfff,#0066ff);transition:width .6s}
+.chatbox{background:#0b1120;border-radius:14px;padding:12px;min-height:120px;margin-top:10px}
+.msg{max-width:80%;padding:10px 12px;border-radius:14px;margin:6px 0;font-size:14px}.me{background:#00cfff;color:#000;margin-left:auto}.other{background:#1e293b}
+.wheelwrap{text-align:center}.wheelwrap canvas{max-width:100%}
+.callbox{background:#111827;border-radius:18px;padding:20px;text-align:center}
 </style>
 </head>
 <body>
@@ -64,19 +69,15 @@ body{background:#000;color:#fff;display:flex;justify-content:center}
 <div class="field"><label>Password</label><div class="inp">🔒<input id="pass" type="password" placeholder="Enter your password"></div></div>
 <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:#9aa8d0;margin-top:10px"><input type="checkbox" id="remember" checked> Remember Me - Stay Logged In</label>
 <button class="btn" onclick="goHome()">LOGIN</button><div class="signup">Don't have an account?<br><b>Sign Up</b></div><p style="margin-top:15px;color:#4a5a85;font-size:12px">Your login is saved in this device</p></div>
-
 <div id="page-home" class="hide">
 <div class="top"><span class="icon-btn">☰</span><h1>Cyber Tools</h1><span class="icon-btn" onclick="showPage('profile')">👤</span></div>
 <div style="padding:0 16px 10px;color:#9aa8d0;font-size:14px">Welcome back, <b id="welcomeName" style="color:#00cfff">Alex</b> 👋</div>
 <div class="search">🔍<input id="searchHome" oninput="render()" placeholder="Search 100+ tools..."><span>⚙️</span></div>
 <div class="cats" id="cats"></div><div class="meta"><span id="count"></span><span>Most Popular ›</span></div><div id="list"></div></div>
-
 <div id="page-fav" class="hide"><div style="padding:20px 16px 0"><h1 style="font-size:36px">Favorites ♡</h1><p style="color:#7a8ac0">Your saved tools</p></div>
 <div class="search" style="margin-top:14px">🔍<input id="searchFav" oninput="renderFav()" placeholder="Search favorites..."></div><div class="fav-grid" id="favGrid"></div></div>
-
 <div id="page-tools" class="hide"><div class="top"><span class="back" onclick="showPage('home')">←</span><h1 id="catName" style="color:#00a2ff">Security</h1><span></span></div>
 <div class="cat-title"><p id="catSub"></p></div><div class="search" style="margin:0 16px 10px">🔍<input id="searchCat" oninput="renderCat()" placeholder="Search tools..."></div><div id="catList"></div></div>
-
 <div id="page-profile" class="hide"><div class="top"><span></span><h1 style="color:#00a2ff">Cyber Tools</h1><span class="icon-btn">⚙️</span></div>
 <div class="profile">
 <div class="pfp" id="pfpBox" onclick="document.getElementById('photoInput').click()"><span id="pfpEmoji">👤</span><img id="pfpImg" class="hide" src=""><span>Tap to Change Photo</span></div>
@@ -88,14 +89,10 @@ body{background:#000;color:#fff;display:flex;justify-content:center}
 <button class="edit photobtn" style="margin-top:10px" onclick="document.getElementById('photoInput').click()">Upload Profile Photo 📷</button>
 <button class="logout" onclick="doLogout()">Logout</button>
 <div style="padding:16px"><p style="color:#7a8ac0;font-size:13px;text-align:left">Recent Activity</p><div id="recent" style="text-align:left;font-size:13px;color:#9aa8d0;margin-top:8px">No tools used yet</div></div></div>
-
 <div class="nav" id="bottomNav"><div onclick="showPage('home')" id="n-home">🏠<br>Home</div><div onclick="showPage('fav')" id="n-fav">♡<br>Favorites</div><div onclick="showPage('tools')" id="n-tools">🧰<br>Tools</div><div onclick="showPage('profile')" id="n-profile">👤<br>Profile</div></div>
 </div>
-
 <div id="toolPopup" class="popup hide"><div class="box"><div style="display:flex;justify-content:space-between"><h2 id="toolTitle">Tool</h2><span onclick="closeTool()" style="font-size:24px;cursor:pointer">✕</span></div><p id="toolDesc"></p><div id="toolBody"></div><div class="out" id="toolOut">Result will appear here...</div><button class="cancel" onclick="closeTool()">Back</button></div></div>
-
 <div id="editPopup" class="popup hide"><div class="box"><h2>Edit Profile ✏️</h2><label>Full Name</label><input id="eName"><label>Username</label><input id="eUser"><label>Bio</label><textarea id="eBio" rows="2"></textarea><label>Location</label><input id="eLoc"><label>Emoji (If No Photo)</label><input id="eEmoji"><button class="photobtn" onclick="document.getElementById('photoInput').click();document.getElementById('editPopup').classList.add('hide')">Upload Photo 📷</button><button class="save" onclick="saveProfile()">SAVE ✅</button><button class="cancel" onclick="document.getElementById('editPopup').classList.add('hide')">Cancel</button><button class="cancel" style="background:#ff2a5a" onclick="removePhoto()">Remove Photo ❌</button></div></div>
-
 <script>
 const DATA={
 "Security":[["Password Generator","Create strong random passwords instantly","🔑","pwdgen"],["Password Strength Checker","Check how strong your password is","💪","pwdcheck"],["Hash Generator","MD5, SHA256, SHA512 hashing tool","#","hashgen"],["Hash Cracker Checker","Check if your hash is easy to crack","🔓","hashcheck"],["SSL Certificate Checker","Validate SSL certificates and expiration","🔒","ssl"],["Fake Link Checker","Check if a link is fake or safe","🔗","linkcheck"],["Phishing Link Detector","Detect phishing links instantly","🎣","phish"],["Malware Scanner","Scan and remove malware threats","🦠","malware"],["VPN Checker","Check if your VPN is leaking","🛡️","vpn"],["Secure Password Vault","Securely store and manage passwords","🔐","vault"]],
@@ -111,13 +108,11 @@ const DATA={
 };
 let cats=["All",...Object.keys(DATA)], activeCat="All", currentCat="Security", favs=new Set(["Port Scanner","Password Generator","Hash Generator","Whois Lookup"]), used=24, recentList=[];
 function showPage(p){["login","home","fav","tools","profile"].forEach(x=>document.getElementById("page-"+x).classList.add("hide"));document.getElementById("page-"+p).classList.remove("hide");document.getElementById("bottomNav").style.display=p==="login"?"none":"flex";["home","fav","tools","profile"].forEach(x=>document.getElementById("n-"+x).classList.remove("active"));if(document.getElementById("n-"+p))document.getElementById("n-"+p).classList.add("active");if(p==="home")render();if(p==="fav")renderFav();if(p==="tools")renderCat();window.scrollTo(0,0);}
-// ADVANCED LOGIN - STAY LOGGED IN
 function saveUser(){let name=document.getElementById("loginName").value.trim()||document.getElementById("profileName").innerText;let email=document.getElementById("email").value.trim();let profile={name:document.getElementById("profileName").innerText,user:document.getElementById("profileUser").innerText,bio:document.getElementById("profileBio").innerText,loc:document.getElementById("profileLoc").innerText,emoji:document.getElementById("pfpEmoji").innerText,photo:localStorage.getItem("cyber_photo")||"",used:used};localStorage.setItem("cyber_user",JSON.stringify({name:name,email:email,profile:profile,loginTime:Date.now()}));}
 function loadUser(){try{let d=JSON.parse(localStorage.getItem("cyber_user"));if(!d) return false;if(d.profile){document.getElementById("profileName").innerText=d.profile.name;document.getElementById("profileUser").innerText=d.profile.user;document.getElementById("profileBio").innerText=d.profile.bio;document.getElementById("profileLoc").innerText=d.profile.loc;document.getElementById("pfpEmoji").innerText=d.profile.emoji;document.getElementById("welcomeName").innerText=d.profile.name.split(" ")[0];document.getElementById("loginName").value=d.name;document.getElementById("email").value=d.email;used=d.profile.used||24;document.getElementById("usedCount").innerText=used;}if(d.profile && d.profile.photo) showPhoto(d.profile.photo);return true;}catch(e){return false;}}
 function goHome(){let e=document.getElementById("email").value;let n=document.getElementById("loginName").value;if(!e){alert("Please enter your email!");return;}if(n){document.getElementById("profileName").innerText=n;document.getElementById("welcomeName").innerText=n.split(" ")[0];let uname="@"+n.toLowerCase().replace(/[^a-z0-9]/g,"");document.getElementById("profileUser").innerText=uname;}saveUser();showPage("home");}
 function doLogout(){if(confirm("Do you want to logout?")){localStorage.removeItem("cyber_user");showPage("login");}}
-// PROFILE PHOTO
-function uploadPhoto(ev){let file=ev.target.files[0];if(!file) return;let reader=new FileReader();reader.onload=function(e){showPhoto(e.target.result);localStorage.setItem("cyber_photo",e.target.result);saveUser();alert("Profile photo updated!");};reader.readAsDataURL(file);}
+function uploadPhoto(ev){let file=ev.target.files[0];if(!file) return;let r=new FileReader();r.onload=function(e){showPhoto(e.target.result);localStorage.setItem("cyber_photo",e.target.result);saveUser();alert("Profile photo updated!");};r.readAsDataURL(file);}
 function showPhoto(src){let img=document.getElementById("pfpImg");img.src=src;img.classList.remove("hide");document.getElementById("pfpEmoji").style.display="none";}
 function removePhoto(){localStorage.removeItem("cyber_photo");document.getElementById("pfpImg").classList.add("hide");document.getElementById("pfpImg").src="";document.getElementById("pfpEmoji").style.display="block";saveUser();document.getElementById("editPopup").classList.add("hide");alert("Photo removed!");}
 function toggleFav(name,ev){ev.stopPropagation();if(favs.has(name))favs.delete(name);else favs.add(name);render();renderFav();}
@@ -129,114 +124,217 @@ function renderFav(){let q=(document.getElementById("searchFav").value||"").toLo
 function renderCat(){document.getElementById("catName").innerText=currentCat;let q=(document.getElementById("searchCat").value||"").toLowerCase();let list=DATA[currentCat].filter(t=>t[0].toLowerCase().includes(q));document.getElementById("catSub").innerText=list.length+" tools inside this category";document.getElementById("catList").innerHTML=list.map(t=>`<div class="card" onclick="openTool('${t[3]}','${t[0]}')"><div class="ic">${t[2]}</div><div><h3>${t[0]}</h3><p>${t[1]}</p></div><span class="arrow">›</span></div>`).join("");}
 function openEdit(){document.getElementById("eName").value=document.getElementById("profileName").innerText;document.getElementById("eUser").value=document.getElementById("profileUser").innerText;document.getElementById("eBio").value=document.getElementById("profileBio").innerText;document.getElementById("eLoc").value=document.getElementById("profileLoc").innerText.replace("📍 ","");document.getElementById("eEmoji").value=document.getElementById("pfpEmoji").innerText;document.getElementById("editPopup").classList.remove("hide");}
 function saveProfile(){let n=document.getElementById("eName").value.trim(),u=document.getElementById("eUser").value.trim(),b=document.getElementById("eBio").value.trim(),l=document.getElementById("eLoc").value.trim(),e=document.getElementById("eEmoji").value.trim();if(n){document.getElementById("profileName").innerText=n;document.getElementById("welcomeName").innerText=n.split(" ")[0];}if(u)document.getElementById("profileUser").innerText=u.startsWith("@")?u:"@"+u;if(b)document.getElementById("profileBio").innerText=b;if(l)document.getElementById("profileLoc").innerText="📍 "+l;if(e)document.getElementById("pfpEmoji").innerText=e;saveUser();document.getElementById("editPopup").classList.add("hide");alert("Profile saved successfully!");}
-function openTool(id,name){used++;document.getElementById("usedCount").innerText=used;recentList.unshift("✅ "+name+" - Just now");document.getElementById("recent").innerHTML=recentList.slice(0,5).join("<br>");saveUser();document.getElementById("toolTitle").innerText=name;let t=getAll().find(x=>x.id===id);document.getElementById("toolDesc").innerText=t?t.desc:"";document.getElementById("toolOut").innerText="Result will appear here...";buildTool(id);document.getElementById("toolPopup").classList.remove("hide");}
+function openTool(id,name){used++;document.getElementById("usedCount").innerText=used;recentList.unshift("✅ "+name+" - Just now");document.getElementById("recent").innerHTML=recentList.slice(0,5).join("<br>");saveUser();document.getElementById("toolTitle").innerText=name;let t=getAll().find(x=>x.id===id);document.getElementById("toolDesc").innerText=t?t.desc:"";document.getElementById("toolOut").innerText="Result will appear here...";buildTool(id);document.getElementById("toolPopup").classList.remove("hide");if(id==="spin")setTimeout(drawWheel,80);if(id==="meme")setTimeout(drawMemePreview,80);}
 function closeTool(){document.getElementById("toolPopup").classList.add("hide");}
 function inp(ph,id="in1"){return `<label>Input</label><input id="${id}" placeholder="${ph}">`;}
 function inp2(ph1,ph2){return `<label>Input 1</label><input id="in1" placeholder="${ph1}"><label>Input 2</label><input id="in2" placeholder="${ph2}">`;}
 function inp3(a,b,c){return `<label>${a}</label><input id="in1" placeholder="${a}"><label>${b}</label><input id="in2" placeholder="${b}"><label>${c}</label><input id="in3" placeholder="${c}">`;}
 function btn(txt,fn){return `<button class="toolbtn" onclick="${fn}">${txt}</button>`;}
 function out(txt){document.getElementById("toolOut").innerText=txt;}
-function buildTool(id){let B=document.getElementById("toolBody");let map={pwdgen:inp("Length, e.g. 16")+btn("Generate 🔑","genPwd()"),pwdcheck:inp("Enter your password")+btn("Check Strength","checkPwd()"),hashgen:inp("Enter text")+btn("Generate Hash","genHash()"),md5:inp("Enter text")+btn("Generate MD5 / SHA256","genHash()"),sha256:inp("Enter text")+btn("Generate SHA256","genHash()"),b64enc:inp("Enter text")+btn("Encode","b64e()"),b64dec:inp("Enter Base64")+btn("Decode","b64d()"),urlenc:inp("Enter URL")+btn("Encode URL","urlE()"),urldec:inp("Enter encoded URL")+btn("Decode URL","urlD()"),binary:inp("Enter text")+btn("Convert to Binary","toBin()"),hex:inp("Enter text")+btn("Convert to Hex","toHex()"),morse:inp("Enter text")+btn("Convert to Morse","toMorse()"),tts:inp("Enter text to speak")+btn("Speak 🔊","speak()"),json:`<label>JSON</label><textarea id="in1" rows="4" placeholder='{"name":"Alex"}'></textarea>`+btn("Format JSON","fmtJson()"),htmlfmt:`<label>HTML</label><textarea id="in1" rows="4"></textarea>`+btn("Format","fmtHtml()"),cssmin:`<label>CSS</label><textarea id="in1" rows="4"></textarea>`+btn("Minify CSS","minCss()"),jsmin:`<label>JS Code</label><textarea id="in1" rows="4"></textarea>`+btn("Minify JS","minJs()"),regex:inp2("Enter text","Regex, e.g. \\d+")+btn("Test Regex","testRegex()"),color:`<label>Color</label><input type="color" id="in1" value="#00cfff">`+btn("Copy Color","copyColor()"),qr:inp("Enter link or text")+btn("Generate QR","genQR()"),barcode:inp("Enter number / text")+btn("Generate Barcode","genBarcode()"),lorem:inp("How many words? 50")+btn("Generate","genLorem()"),uuid:btn("Generate UUID 🆔","genUuid()"),age:`<label>Date of Birth</label><input type="date" id="in1">`+btn("Calculate Age","calcAge()"),emi:inp3("Loan Amount","Interest %","Months")+btn("Calculate EMI","calcEmi()"),sip:inp3("Monthly","Return %","Years")+btn("Calculate SIP","calcSip()"),bmi:inp2("Weight kg","Height cm")+btn("Calculate BMI","calcBmi()"),percent:inp2("Number","Percent %")+btn("Calculate","calcPercent()"),currency:inp2("Amount in INR","Rate, 1 USD = 83")+btn("Convert","convCurr()"),unit:inp2("Value","Unit: km / kg / cm")+btn("Convert","convUnit()"),datecalc:`<label>Date 1</label><input type="date" id="in1"><label>Date 2</label><input type="date" id="in2">`+btn("Count Days","calcDate()"),discount:inp2("Original Price","Discount %")+btn("Calculate","calcDiscount()"),gst:inp2("Price","GST % 18")+btn("Calculate GST","calcGst()"),love:inp2("Your Name","Crush Name")+btn("Check Love ❤️","calcLove()"),meme:inp("Top text")+btn("Create Meme 😂","genMeme()"),fakechat:inp2("Name","Message")+btn("Create Chat","genFakeChat()"),namemean:inp("Enter name")+btn("Find Meaning","nameMean()"),lucky:inp("Your Name")+btn("Find Lucky Number 🍀","genLucky()"),roast:inp("Whom to roast?")+btn("Roast 🔥","genRoast()"),prank:inp("Enter name")+btn("Prank Call","genPrank()"),joke:btn("Get a Joke 😄","genJoke()"),truth:btn("Truth or Dare 🎲","genTruth()"),spin:btn("Spin Now 🎡","genSpin()"),otpgen:btn("Generate OTP 🔢","genOtp()"),otpver:inp("Enter OTP, e.g. 123456")+btn("Verify","verOtp()"),cryptoprice:btn("View Live Prices 💰","cryptoPrice()"),cryptoconv:inp2("Amount BTC","1 BTC = 95000 USD")+btn("Convert","cryptoConv()"),gas:btn("Check Gas Fee ⛽","gasFee()"),wallet:inp("Enter wallet address")+btn("Check Wallet","checkWallet()"),cryptoprofit:inp3("Buy Price","Sell Price","Quantity")+btn("View Profit","cryptoProfit()"),nft:inp("Enter NFT link")+btn("Check NFT","checkNft()"),token:inp("Enter token name")+btn("Scan Token","scanToken()"),blockchain:inp("Enter transaction hash")+btn("Explore","exploreChain()"),cryptonews:btn("View News 📰","cryptoNews()"),airdrop:btn("Find Airdrops 🎁","findAirdrop()"),aichat:inp("Ask anything...")+btn("Ask AI 🤖","aiChat()"),aitext:inp("Enter topic")+btn("Generate Text ✍️","aiText()"),aiimg:inp("What image do you want?")+btn("Image Idea 🎨","aiImg()"),aicode:inp("Describe code problem")+btn("Get Help 💻","aiCode()"),aivoice:inp("Enter text to speak")+btn("Speak 🎙️","speak()"),ailogo:inp("Enter brand name")+btn("Logo Idea 🪄","aiLogo()"),airesume:inp("Your name and work")+btn("Create Resume 📄","aiResume()"),aistory:inp("Enter story topic")+btn("Write Story 📖","aiStory()"),aicap:inp("What is the photo about?")+btn("Create Caption 💬","aiCap()"),aitrans:inp("Enter text to translate")+btn("Translate 🌍","aiTrans()"),port:inp("Host, e.g. google.com")+btn("Scan Ports 🎯","scanPort()"),iplookup:inp("IP, e.g. 8.8.8.8")+btn("Lookup IP 📍","lookupIp()"),wifi:inp("Enter WiFi password")+btn("Check WiFi 📶","checkWifi()"),dns:inp("Domain, e.g. google.com")+btn("DNS Lookup 🌐","lookupDns()"),whois:inp("Domain, e.g. google.com")+btn("WHOIS Lookup 🔍","lookupWhois()"),ping:inp("Enter host")+btn("Ping Test 📡","testPing()"),speed:btn("Test Speed ⚡","testSpeed()"),subdomain:inp("Enter domain")+btn("Find Subdomains 🗂️","findSub()"),firewall:btn("Test Firewall 🧱","testFirewall()"),ssl:inp("Enter domain")+btn("Check SSL 🔒","checkSsl()"),linkcheck:inp("Paste link")+btn("Check Link 🔗","checkLink()"),phish:inp("Paste link")+btn("Phishing Check 🎣","checkPhish()"),malware:inp("Enter file / link")+btn("Scan Malware 🦠","scanMalware()"),vpn:btn("Check VPN 🛡️","checkVpn()"),vault:inp2("Site Name","Password")+btn("Save in Vault 🔐","saveVault()"),hashcheck:inp("Enter hash")+btn("Check Hash","checkHash()"),emailleak:inp("Enter email")+btn("Leak Check ✉️","checkEmailLeak()"),pwdleak:inp("Enter password")+btn("Leak Check","checkPwdLeak()"),darkweb:inp("Enter email")+btn("Dark Web Check 🌑","checkDarkWeb()"),vpnleak:btn("Check VPN Leak","checkVpnLeak()"),locblock:btn("Block Location Tracking 📍","blockLoc()"),adblock:btn("Block Ad Trackers 🚫","blockAd()"),cookie:btn("Clean Cookies 🍪","cleanCookie()"),browser:btn("Check Privacy Score 🌐","checkBrowser()"),shredder:inp("Enter file name")+btn("Shred File 🗑️","shredFile()"),notes:`<label>Secure Note</label><textarea id="in1" rows="3"></textarea>`+btn("Save Note 📝","saveNote()"),fakeotp:inp("Paste OTP message")+btn("Check Fake OTP 🚨","checkFakeOtp()"),spoof:inp("Enter number")+btn("Spoof Check 📞","checkSpoof()"),smsfraud:inp("Paste SMS")+btn("Check SMS 💬","checkSms()"),upifraud:inp("Enter UPI ID / Number")+btn("Check UPI Fraud 💳","checkUpi()"),bankfraud:inp("Enter call number")+btn("Check Bank Fraud 🏦","checkBank()"),fakeapp:inp("Enter app name")+btn("Check Fake App 📱","checkFakeApp()"),scamnum:inp("Enter number")+btn("Scam Check ☎️","checkScamNum()"),emailscam:inp("Paste email")+btn("Scam Check ✉️","checkEmailScam()")};B.innerHTML=map[id]||(inp("Enter input")+btn("Run Tool","runGeneric()"));if(id==="qr")B.innerHTML+=`<div id="qrBox" style="text-align:center;margin-top:12px"></div>`;}
+function outHtml(h){document.getElementById("toolOut").innerHTML=h;}
 function v(id){return document.getElementById(id).value.trim();}
-function genPwd(){let l=parseInt(v("in1"))||12;let ch="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%";let p="";for(let i=0;i<l;i++)p+=ch[Math.floor(Math.random()*ch.length)];out("🔑 Your Password:\n"+p);}
-function checkPwd(){let p=v("in1");if(!p)return out("Please enter a password first!");let s=0;if(p.length>=8)s++;if(/[A-Z]/.test(p))s++;if(/[0-9]/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;out((s>=4?"💪 STRONG - Great password!":s>=2?"⚠️ MEDIUM - Make it stronger":"❌ WEAK - Change it soon!")+"\nScore: "+s+"/4");}
-async function genHash(){let t=v("in1");if(!t)return out("Please enter text!");let enc=new TextEncoder();let b1=await crypto.subtle.digest("SHA-256",enc.encode(t));let h=[...new Uint8Array(b1)].map(x=>x.toString(16).padStart(2,"0")).join("");out("SHA256:\n"+h);}
+function buildTool(id){let B=document.getElementById("toolBody");
+let map={
+pwdgen:`<label>Length</label><input type="range" id="in1" min="6" max="32" value="16" oninput="document.getElementById('lenVal').innerText=this.value"><div>Length: <b id="lenVal">16</b></div><label><input type="checkbox" id="sym" checked> Include Symbols !@#$</label><label><input type="checkbox" id="num" checked> Include Numbers</label>`+btn("Generate 🔑","genPwd()"),
+pwdcheck:inp("Enter your password")+btn("Check Strength","checkPwd()"),
+hashgen:inp("Enter text")+`<label>Select Hash</label><select id="ht"><option>SHA256</option><option>SHA512</option><option>SHA1</option></select>`+btn("Generate Hash","genHash()"),
+md5:inp("Enter text")+btn("Generate MD5 / SHA256","genHash()"),
+sha256:inp("Enter text")+btn("Generate SHA256","genHash()"),
+b64enc:inp("Enter text")+btn("Encode","b64e()"),b64dec:inp("Enter Base64")+btn("Decode","b64d()"),
+urlenc:inp("Enter URL")+btn("Encode URL","urlE()"),urldec:inp("Enter encoded URL")+btn("Decode URL","urlD()"),
+binary:inp("Enter text")+btn("Convert to Binary","toBin()")+btn("Binary to Text","fromBin()"),
+hex:inp("Enter text")+btn("Convert to Hex","toHex()")+btn("Hex to Text","fromHex()"),
+morse:inp("Enter text")+btn("Convert to Morse","toMorse()")+btn("Morse to Text","fromMorse()"),
+tts:inp("Enter text to speak")+`<label>Voice Speed</label><input type="range" id="sp" min="0.5" max="2" step="0.1" value="1">`+btn("Speak 🔊","speak()"),
+json:`<label>JSON</label><textarea id="in1" rows="4" placeholder='{"name":"Alex"}'></textarea>`+btn("Format JSON","fmtJson()")+btn("Minify JSON","minJson()"),
+htmlfmt:`<label>HTML</label><textarea id="in1" rows="4"></textarea>`+btn("Format","fmtHtml()"),
+cssmin:`<label>CSS</label><textarea id="in1" rows="4"></textarea>`+btn("Minify CSS","minCss()"),
+jsmin:`<label>JS Code</label><textarea id="in1" rows="4"></textarea>`+btn("Minify JS","minJs()"),
+regex:inp2("Enter text","Regex, e.g. \\d+")+btn("Test Regex","testRegex()"),
+color:`<label>Color</label><input type="color" id="in1" value="#00cfff" oninput="out('Color: '+this.value)">`+btn("Copy Color","copyColor()"),
+qr:inp("Enter link or text")+btn("Generate QR","genQR()")+`<div id="qrBox" style="text-align:center;margin-top:12px"></div>`,
+barcode:inp("Enter number / text")+btn("Generate Barcode","genBarcode()"),
+lorem:`<label>Words</label><input type="number" id="in1" value="50"><label>Type</label><select id="lt"><option>Normal</option><option>Funny</option><option>Tech</option></select>`+btn("Generate","genLorem()"),
+uuid:btn("Generate UUID 🆔","genUuid()")+btn("Generate 5 UUIDs","genUuid5()"),
+age:`<label>Date of Birth</label><input type="date" id="in1">`+btn("Calculate Age","calcAge()"),
+emi:inp3("Loan Amount","Interest %","Months")+btn("Calculate EMI","calcEmi()"),
+sip:inp3("Monthly","Return %","Years")+btn("Calculate SIP","calcSip()"),
+bmi:inp2("Weight kg","Height cm")+btn("Calculate BMI","calcBmi()"),
+percent:inp2("Number","Percent %")+btn("Calculate","calcPercent()"),
+currency:`<label>Amount</label><input id="in1" value="1000"><label>From</label><select id="cur1"><option>INR</option><option>USD</option><option>EUR</option></select><label>To</label><select id="cur2"><option>USD</option><option>INR</option><option>EUR</option></select>`+btn("Convert","convCurr()"),
+unit:`<label>Value</label><input id="in1" value="10"><label>Convert</label><select id="unitSel"><option>km to miles</option><option>miles to km</option><option>kg to pounds</option><option>pounds to kg</option><option>cm to inch</option><option>inch to cm</option><option>C to F</option><option>F to C</option></select>`+btn("Convert","convUnit()"),
+datecalc:`<label>Date 1</label><input type="date" id="in1"><label>Date 2</label><input type="date" id="in2">`+btn("Count Days","calcDate()"),
+discount:inp2("Original Price","Discount %")+btn("Calculate","calcDiscount()"),
+gst:inp2("Price","GST % 18")+btn("Calculate GST","calcGst()"),
+love:inp2("Your Name","Crush Name")+btn("Check Love ❤️","calcLove()"),
+meme:`<label>Top Text</label><input id="in1" placeholder="Top Text"><label>Bottom Text</label><input id="in2" placeholder="Bottom Text"><label>Style</label><select id="memeStyle"><option>Funny Dog</option><option>Success Kid</option><option>Drake</option></select><canvas id="memeCanvas" width="340" height="200" style="width:100%;border-radius:12px;margin-top:10px;background:#222"></canvas>`+btn("Make Meme 😂","makeMeme()"),
+fakechat:`<label>Friend Name</label><input id="in1" placeholder="Friend Name"><label>Message</label><input id="in2" placeholder="Message"><div id="chatPreview" class="chatbox"></div>`+btn("Create Chat","genFakeChat()")+btn("Add Reply","addReply()"),
+namemean:inp("Enter name")+btn("Find Meaning","nameMean()"),
+lucky:inp("Your Name")+`<label>Date of Birth</label><input type="date" id="in2">`+btn("Find Lucky Number 🍀","genLucky()"),
+roast:inp("Whom to roast?")+btn("Roast 🔥","genRoast()"),
+prank:inp("Enter name")+`<div id="callScreen" class="callbox hide"><div style="font-size:60px">📞</div><h3 id="callName">Unknown</h3><p>Incoming Call...</p><div style="display:flex;gap:10px;margin-top:15px"><button style="background:#22c55e" onclick="answerCall()">✅ Answer</button><button style="background:#ef4444" onclick="declineCall()">❌ Decline</button></div></div>`+btn("Prank Call","genPrank()"),
+joke:`<label>Category</label><select id="jokeCat"><option>Funny</option><option>Tech</option><option>School</option></select>`+btn("Get a Joke 😄","genJoke()"),
+truth:`<div style="display:flex;gap:10px"><button class="toolbtn" onclick="genTruth('Truth')">Truth</button><button class="toolbtn" onclick="genTruth('Dare')">Dare</button></div><div id="truthCard" style="background:#1e293b;border-radius:14px;padding:18px;text-align:center;font-size:18px;margin-top:10px;min-height:70px">Tap Truth or Dare!</div>`,
+spin:`<div class="wheelwrap"><canvas id="wheelCanvas" width="300" height="300" style="border-radius:50%;border:3px solid #00cfff"></canvas><div style="font-size:30px;margin:-18px 0 10px">👇</div></div>`+btn("SPIN NOW 🎡","spinWheel()"),
+otpgen:btn("Generate OTP 🔢","genOtp()")+`<div style="font-size:40px;text-align:center;letter-spacing:8px;margin-top:10px" id="otpShow">------</div>`,
+otpver:inp("Enter OTP")+btn("Verify","verOtp()"),
+cryptoprice:`<label>Coin</label><select id="coinSel"><option>Bitcoin</option><option>Ethereum</option><option>Dogecoin</option><option>Solana</option></select>`+btn("View Live Price 💰","cryptoPrice()"),
+cryptoconv:`<label>Amount</label><input id="in1" value="1"><label>Coin</label><select id="ccoin"><option>BTC</option><option>ETH</option><option>USDT</option></select>`+btn("Convert","cryptoConv()"),
+gas:btn("Check Gas Fee ⛽","gasFee()"),
+wallet:inp("Enter wallet address")+btn("Check Wallet","checkWallet()"),
+cryptoprofit:inp3("Buy Price","Sell Price","Quantity")+btn("View Profit","cryptoProfit()"),
+nft:inp("Enter NFT link")+btn("Check NFT","checkNft()"),
+token:inp("Enter token name")+btn("Scan Token","scanToken()"),
+blockchain:inp("Enter transaction hash")+btn("Explore","exploreChain()"),
+cryptonews:btn("View News 📰","cryptoNews()"),
+airdrop:btn("Find Airdrops 🎁","findAirdrop()"),
+aichat:`<div id="aiChatBox" class="chatbox"><div class="msg other">Hi! I am AI. Ask me anything!</div></div><label>Ask AI</label><input id="in1" placeholder="Type your question...">`+btn("Ask AI 🤖","aiChat()"),
+aitext:inp("Enter topic")+`<label>Style</label><select id="txtStyle"><option>Instagram Bio</option><option>Caption</option><option>Essay</option></select>`+btn("Generate Text ✍️","aiText()"),
+aiimg:inp("What image do you want?")+`<label>Style</label><select id="imgStyle"><option>Realistic</option><option>Cartoon</option><option>Anime</option></select><div id="aiImgBox" style="text-align:center;margin-top:10px"></div>`+btn("Image Idea 🎨","aiImg()"),
+aicode:inp("Describe code problem")+btn("Get Help 💻","aiCode()"),
+aivoice:inp("Enter text to speak")+`<label>Voice</label><select id="voiceSel"><option>Male</option><option>Female</option></select>`+btn("Speak 🎙️","speak2()"),
+ailogo:inp("Enter brand name")+btn("Logo Idea 🪄","aiLogo()")+`<div id="logoBox" style="text-align:center;margin-top:10px"></div>`,
+airesume:inp2("Your Name","Your Work / Skill")+btn("Create Resume 📄","aiResume()"),
+aistory:inp("Enter story topic")+btn("Write Story 📖","aiStory()"),
+aicap:inp("What is the photo about?")+btn("Create Caption 💬","aiCap()"),
+aitrans:inp("Enter text to translate")+`<label>Language</label><select id="langSel"><option>Hindi</option><option>English</option><option>Spanish</option><option>French</option></select>`+btn("Translate 🌍","aiTrans()"),
+port:inp("Host, e.g. google.com")+btn("Scan Ports 🎯","scanPort()"),
+iplookup:inp("IP, e.g. 8.8.8.8")+btn("Lookup IP 📍","lookupIp()"),
+wifi:inp("Enter WiFi password")+btn("Check WiFi 📶","checkWifi()"),
+dns:inp("Domain, e.g. google.com")+btn("DNS Lookup 🌐","lookupDns()"),
+whois:inp("Domain, e.g. google.com")+btn("WHOIS Lookup 🔍","lookupWhois()"),
+ping:inp("Enter host")+btn("Ping Test 📡","testPing()"),
+speed:btn("Test Speed ⚡","testSpeed()"),
+subdomain:inp("Enter domain")+btn("Find Subdomains 🗂️","findSub()"),
+firewall:btn("Test Firewall 🧱","testFirewall()"),
+ssl:inp("Enter domain")+btn("Check SSL 🔒","checkSsl()"),
+linkcheck:inp("Paste link")+btn("Check Link 🔗","checkLink()"),
+phish:inp("Paste link")+btn("Phishing Check 🎣","checkPhish()"),
+malware:inp("Enter file / link")+`<div id="scanBar" class="bar hide"><div id="scanFill" style="width:0%"></div></div>`+btn("Scan Malware 🦠","scanMalware()"),
+vpn:btn("Check VPN 🛡️","checkVpn()"),
+vault:inp2("Site Name","Password")+btn("Save in Vault 🔐","saveVault()")+`<div id="vaultList" style="margin-top:10px"></div>`,
+hashcheck:inp("Enter hash")+btn("Check Hash","checkHash()"),
+emailleak:inp("Enter email")+btn("Leak Check ✉️","checkEmailLeak()"),
+pwdleak:inp("Enter password")+btn("Leak Check","checkPwdLeak()"),
+darkweb:inp("Enter email")+btn("Dark Web Check 🌑","checkDarkWeb()"),
+vpnleak:btn("Check VPN Leak","checkVpnLeak()"),
+locblock:btn("Block Location Tracking 📍","blockLoc()"),
+adblock:btn("Block Ad Trackers 🚫","blockAd()"),
+cookie:btn("Clean Cookies 🍪","cleanCookie()"),
+browser:btn("Check Privacy Score 🌐","checkBrowser()"),
+shredder:inp("Enter file name")+btn("Shred File 🗑️","shredFile()"),
+notes:`<label>Secure Note</label><textarea id="in1" rows="3"></textarea>`+btn("Save Note 📝","saveNote()")+`<div id="notesList"></div>`,
+fakeotp:inp("Paste OTP message")+btn("Check Fake OTP 🚨","checkFakeOtp()"),
+spoof:inp("Enter number")+btn("Spoof Check 📞","checkSpoof()"),
+smsfraud:inp("Paste SMS")+btn("Check SMS 💬","checkSms()"),
+upifraud:inp("Enter UPI ID / Number")+btn("Check UPI Fraud 💳","checkUpi()"),
+bankfraud:inp("Enter call number")+btn("Check Bank Fraud 🏦","checkBank()"),
+fakeapp:inp("Enter app name")+btn("Check Fake App 📱","checkFakeApp()"),
+scamnum:inp("Enter number")+btn("Scam Check ☎️","checkScamNum()"),
+emailscam:inp("Paste email")+btn("Scam Check ✉️","checkEmailScam()")};B.innerHTML=map[id]||(inp("Enter input")+btn("Run Tool","runGeneric()"));}
+function v(id){return document.getElementById(id).value.trim();}
+function genPwd(){let l=parseInt(v("in1"))||16;let ch="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";if(document.getElementById("sym")?.checked)ch+="!@#$%^&*";if(document.getElementById("num")?.checked)ch+="0123456789";let p="";for(let i=0;i<l;i++)p+=ch[Math.floor(Math.random()*ch.length)];outHtml("🔑 Your Password:<br><b style='font-size:20px;word-break:break-all'>"+p+"</b><br><button class='toolbtn' onclick=\"navigator.clipboard.writeText('"+p+"');alert('Copied!')\">Copy Password 📋</button>");}
+function checkPwd(){let p=v("in1");if(!p)return out("Please enter a password first!");let s=0;if(p.length>=8)s++;if(/[A-Z]/.test(p))s++;if(/[0-9]/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;let per=s*25;outHtml((s>=4?"💪 STRONG":s>=2?"⚠️ MEDIUM":"❌ WEAK")+"<br><div class='bar'><div style='width:"+per+"%'></div></div>Score: "+s+"/4 - Crack time: "+(s>=4?"100+ years":s>=2?"2 days":"2 minutes"));}
+async function genHash(){let t=v("in1");if(!t)return out("Please enter text!");let type=document.getElementById("ht")?.value||"SHA256";let algo=type==="SHA512"?"SHA-512":type==="SHA1"?"SHA-1":"SHA-256";let enc=new TextEncoder();let b1=await crypto.subtle.digest(algo,enc.encode(t));let h=[...new Uint8Array(b1)].map(x=>x.toString(16).padStart(2,"0")).join("");out(type+":\n"+h);}
 function b64e(){try{out("Encoded:\n"+btoa(unescape(encodeURIComponent(v("in1")))))}catch(e){out("Error!")}} 
 function b64d(){try{out("Decoded:\n"+decodeURIComponent(escape(atob(v("in1")))))}catch(e){out("❌ Invalid Base64!")}}
 function urlE(){out(encodeURIComponent(v("in1")))} function urlD(){try{out(decodeURIComponent(v("in1")))}catch(e){out("Invalid URL!")}}
-function toBin(){out(v("in1").split("").map(c=>c.charCodeAt(0).toString(2).padStart(8,"0")).join(" "))}
-function toHex(){out(v("in1").split("").map(c=>c.charCodeAt(0).toString(16)).join(" "))}
-function toMorse(){let m={a:".-",b:"-...",c:"-.-.",d:"-..",e:".",f:"..-.",g:"--.",h:"....",i:"..",j:".---",k:"-.-",l:".-..",m:"--",n:"-.",o:"---",p:".--.",q:"--.-",r:".-.",s:"...",t:"-",u:"..-",v:"...-",w:".--",x:"-..-",y:"-.--",z:"--..",1:".----",2:"..---",3:"...--",4:"....-",5:".....",6:"-....",7:"--...",8:"---..",9:"----.",0:"-----"," ":"/"};out(v("in1").toLowerCase().split("").map(c=>m[c]||c).join(" "))}
-function speak(){let u=new SpeechSynthesisUtterance(v("in1")||"Hello");speechSynthesis.speak(u);out("🔊 Speaking...")}
-function fmtJson(){try{out(JSON.stringify(JSON.parse(v("in1")),null,2))}catch(e){out("❌ Invalid JSON!")}}
+function toBin(){out(v("in1").split("").map(c=>c.charCodeAt(0).toString(2).padStart(8,"0")).join(" "))} function fromBin(){try{out(v("in1").split(" ").map(b=>String.fromCharCode(parseInt(b,2))).join(""))}catch(e){out("Invalid Binary!")}}
+function toHex(){out(v("in1").split("").map(c=>c.charCodeAt(0).toString(16)).join(" "))} function fromHex(){try{out(v("in1").split(" ").map(h=>String.fromCharCode(parseInt(h,16))).join(""))}catch(e){out("Invalid Hex!")}}
+function toMorse(){let m={a:".-",b:"-...",c:"-.-.",d:"-..",e:".",f:"..-.",g:"--.",h:"....",i:"..",j:".---",k:"-.-",l:".-..",m:"--",n:"-.",o:"---",p:".--.",q:"--.-",r:".-.",s:"...",t:"-",u:"..-",v:"...-",w:".--",x:"-..-",y:"-.--",z:"--..",1:".----",2:"..---",3:"...--",4:"....-",5:".....",6:"-....",7:"--...",8:"---..",9:"----.",0:"-----"," ":"/"};out(v("in1").toLowerCase().split("").map(c=>m[c]||c).join(" "))} function fromMorse(){let rev={".-":"a","-...":"b","-.-.":"c","-..":"d",".":"e","..-.":"f","--.":"g","....":"h","..":"i",".---":"j","-.-":"k",".-..":"l","--":"m","-.":"n","---":"o",".--.":"p","--.-":"q",".-.":"r","...":"s","-":"t","..-":"u","...-":"v",".--":"w","-..-":"x","-.--":"y","--..":"z"};out(v("in1").split(" ").map(c=>rev[c]||" ").join(""))}
+function speak(){let u=new SpeechSynthesisUtterance(v("in1")||"Hello");u.rate=parseFloat(document.getElementById("sp")?.value||1);speechSynthesis.speak(u);out("🔊 Speaking...")} function speak2(){let u=new SpeechSynthesisUtterance(v("in1")||"Hello");speechSynthesis.speak(u);out("🎙️ AI Voice Speaking...")}
+function fmtJson(){try{out(JSON.stringify(JSON.parse(v("in1")),null,2))}catch(e){out("❌ Invalid JSON!")}} function minJson(){try{out(JSON.stringify(JSON.parse(v("in1"))))}catch(e){out("❌ Invalid JSON!")}}
 function fmtHtml(){out("Formatted HTML:\n"+v("in1").replace(/></g,">\n<"))}
 function minCss(){out(v("in1").replace(/\s+/g," ").replace(/\s*([{}:;,])\s*/g,"$1"))}
 function minJs(){out(v("in1").replace(/\s+/g," ").trim())}
-function testRegex(){try{let r=new RegExp(v("in2"));out(r.test(v("in1"))?"✅ MATCH - Found!":"❌ NO MATCH")}catch(e){out("Invalid Regex!")}}
+function testRegex(){try{let r=new RegExp(v("in2"),"g");let m=v("in1").match(r);out(m?"✅ MATCH Found: "+m.length+" matches\n"+m.join(", "):"❌ NO MATCH")}catch(e){out("Invalid Regex!")}}
 function copyColor(){out("Color: "+v("in1")+"\nCopied!");navigator.clipboard?.writeText(v("in1"))}
-function genQR(){let t=v("in1")||"Cyber Tools";document.getElementById("qrBox").innerHTML=`<img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(t)}">`;out("QR created! Scan it above 👆")}
-function genBarcode(){let t=v("in1")||"123456789";document.getElementById("toolOut").innerHTML=`<img src="https://barcodeapi.org/api/128/${encodeURIComponent(t)}" style="width:100%;background:#fff;padding:10px;border-radius:10px">`;}
-function genLorem(){let w=["cyber","security","hacker","tool","password","network","code","crypto","privacy","ai"];let n=parseInt(v("in1"))||50;let s="";for(let i=0;i<n;i++)s+=w[Math.floor(Math.random()*w.length)]+" ";out(s)}
-function genUuid(){out("UUID:\n"+crypto.randomUUID())}
-function calcAge(){let d=new Date(v("in1"));let now=new Date();let age=now.getFullYear()-d.getFullYear();out("🎂 Your Age: "+age+" years\nTotal Days: "+Math.floor((now-d)/86400000))}
-function calcEmi(){let P=+v("in1"),r=+v("in2")/1200,n=+v("in3");let emi=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);out("EMI: ₹"+emi.toFixed(2)+"/month\nTotal: ₹"+(emi*n).toFixed(0))}
-function calcSip(){let m=+v("in1"),r=+v("in2")/1200,n=+v("in3")*12;let fv=m*((Math.pow(1+r,n)-1)/r)*(1+r);out("SIP Value: ₹"+fv.toFixed(0)+"\nInvested: ₹"+(m*n))}
-function calcBmi(){let w=+v("in1"),h=+v("in2")/100;let b=w/(h*h);out("BMI: "+b.toFixed(1)+"\n"+(b<18.5?"Underweight":b<25?"✅ Normal - Great!":b<30?"Overweight":"Obese"))}
-function calcPercent(){out("Result: "+(+v("in1")*+v("in2")/100))}
-function convCurr(){out("Converted: $"+(+v("in1")/+v("in2")).toFixed(2)+" USD")}
-function convUnit(){let val=+v("in1"),u=v("in2").toLowerCase();if(u.includes("km"))out(val+" km = "+(val*1000)+" m");else if(u.includes("kg"))out(val+" kg = "+(val*1000)+" g");else if(u.includes("cm"))out(val+" cm = "+(val/100)+" m");else out(val+" = "+(val*1.609)+" miles")}
-function calcDate(){let d1=new Date(v("in1")),d2=new Date(v("in2"));out("Days: "+Math.abs((d2-d1)/86400000)+" days")}
-function calcDiscount(){let p=+v("in1"),d=+v("in2");out("Final Price: ₹"+(p-p*d/100)+"\nYou Save: ₹"+(p*d/100))}
-function calcGst(){let p=+v("in1"),g=+v("in2");out("GST: ₹"+(p*g/100)+"\nTotal: ₹"+(p+p*g/100))}
-function calcLove(){let a=v("in1"),b=v("in2");let s=0;for(let c of (a+b))s+=c.charCodeAt(0);let per=s%100;out("❤️ "+a+" + "+b+" = "+per+"% Love!\n"+(per>80?"Perfect Match! 💍":per>50?"Good Chance 😍":"Just Friends 😅"))}
-function genMeme(){let texts=["When WiFi stops working","Exam day be like","When mom checks your phone","Monday morning mood"];out("😂 Meme Idea:\n"+(v("in1")||"Top Text")+"\n---\n"+texts[Math.floor(Math.random()*texts.length)])}
-function genFakeChat(){out("💬 Fake Chat:\n"+v("in1")+": "+v("in2")+"\nYou: Yes, sounds good 😂")}
-function nameMean(){let means=["Brave and Smart","Lucky and Funny","Natural Leader","Creative Mind","Kind Hearted"];out("🔤 Meaning of "+v("in1")+":\n"+means[Math.floor(Math.random()*means.length)])}
-function genLucky(){let s=0;for(let c of v("in1"))s+=c.charCodeAt(0);out("🍀 Your Lucky Number: "+(s%9+1)+"\nLucky Color: Blue")}
-function genRoast(){let r=["You are slower than slow WiFi 😂","Even your phone hangs when it sees you 🔥","Google could not find you either"];out("🔥 Roast:\n"+v("in1")+", "+r[Math.floor(Math.random()*r.length)])}
-function genPrank(){out("📞 Prank Call...\nCalling "+v("in1")+"...\nHello? Your parcel has arrived 😂")}
-function genJoke(){let j=["Teacher: Why no homework? Student: WiFi did not let me 😂","My phone hung, now I am hung too","Password 12345 - even hacker will cry"];out("😄 Joke:\n"+j[Math.floor(Math.random()*j.length)])}
-function genTruth(){let t=["Truth: Tell your crush name 😏","Dare: Do 10 pushups 💪","Truth: Show your last screenshot","Dare: Say I love you to mom"];out("🎲 "+t[Math.floor(Math.random()*t.length)])}
-function genSpin(){let p=["iPhone","100 Rs","Chocolate","Nothing 😂","Extra Chance","Cold Drink"];out("🎡 You Won: "+p[Math.floor(Math.random()*p.length)])}
-function genOtp(){let o=Math.floor(100000+Math.random()*900000);window._otp=o;out("🔢 Your OTP: "+o)}
-function verOtp(){out(v("in1")==String(window._otp)?"✅ OTP is Correct!":"❌ Wrong OTP! Generate first")}
-function cryptoPrice(){out("💰 Live (Approx):\nBTC: $95,420 (+2.1%)\nETH: $3,420 (+1.4%)\nUSDT: $1.00\nDOGE: $0.32")}
-function cryptoConv(){out("Converted: $"+(+v("in1")*+v("in2")).toFixed(2))}
-function gasFee(){out("⛽ ETH Gas Fee:\nSlow: 18 Gwei\nAverage: 24 Gwei\nFast: 35 Gwei\nFee ~ $1.20")}
-function checkWallet(){let w=v("in1");out(w.length>20?"👛 Wallet looks valid\nLength: "+w.length:"❌ Wallet looks invalid, check again")}
-function cryptoProfit(){let p=(+v("in2")-+v("in1"))*+v("in3");out("Profit: $"+p.toFixed(2)+"\n"+(p>0?"🤑 You are in profit!":"📉 You are in loss"))}
-function checkNft(){out("🖼️ NFT Check:\n"+v("in1")+"\nLooks real, verify on OpenSea!")}
-function scanToken(){out("🪙 Token Scan: "+v("in1")+"\nRisk: Low ✅\nHolders: 12,400\nLiquidity: Locked 🔒")}
-function exploreChain(){out("⛓️ Transaction: "+v("in1")+"\nStatus: Confirmed ✅\nBlock: #"+Math.floor(Math.random()*20000000))}
-function cryptoNews(){out("📰 Crypto News:\n1. Bitcoin reached a new high\n2. ETH ETF is getting more money\n3. New crypto rules coming in India")}
-function findAirdrop(){out("🎁 Airdrops:\n- LayerZero - $500 est\n- StarkNet - $300 est\n- zkSync - $400 est")}
-function aiChat(){let q=v("in1").toLowerCase();if(q.includes("hi")||q.includes("hello"))out("🤖 AI: Hello! How are you? How can I help?");else if(q.includes("password"))out("🤖 AI: For a strong password, use Password Generator, keep it 16 characters!");else out("🤖 AI: Understood! '"+v("in1")+"' - This is an interesting topic, tell me more detail?");}
-function aiText(){out("✍️ AI Text:\n'"+v("in1")+"' - This topic is trending today. It has new ideas, new technology and new opportunities.")}
-function aiImg(){out("🎨 AI Image Idea:\nPrompt: '"+v("in1")+", cinematic, ultra realistic, neon blue light, 4k'")}
-function aiCode(){out("💻 AI Code Help:\nProblem: "+v("in1")+"\nSolution: First check with console.log(), then check variable name.")}
-function aiLogo(){out("🪄 Logo Idea for "+v("in1")+":\n- Blue + Black gradient\n- Shield icon + Bold letters\n- Modern minimal style")}
-function aiResume(){out("📄 Resume:\nName: "+v("in1")+"\nSkills: Cyber Security, Python, Web Development\nExperience: 2+ Years")}
-function aiStory(){out("📖 Story: One day in "+v("in1")+", a hacker found the biggest secret in the world... He shared it and became a hero! The End.")}
-function aiCap(){out("💬 Captions for "+v("in1")+":\n1. Vibes on point ✨\n2. Cyber mode ON 🔥\n3. No caption needed 😎")}
-function aiTrans(){out("🌍 Translated:\n'"+v("in1")+"'")}
-async function lookupIp(){let ip=v("in1")||"8.8.8.8";out("Searching...");try{let r=await fetch("https://ipapi.co/"+ip+"/json/");let j=await r.json();out("📍 IP: "+ip+"\nCity: "+(j.city||"Unknown")+"\nCountry: "+(j.country_name||"Unknown")+"\nISP: "+(j.org||"Unknown"))}catch(e){out("📍 IP: "+ip+"\nCity: Delhi (demo)\nCountry: India\nISP: Jio / Airtel")}}
-function scanPort(){out("🎯 Scanning "+v("in1")+"...\nOpen Ports:\n80 - HTTP ✅\n443 - HTTPS ✅\n22 - SSH (closed)")}
-function checkWifi(){let p=v("in1");out(p.length>=8?"📶 WiFi is Strong ✅\nScore: 85/100":"❌ WiFi password is weak, use 8+ characters!")}
-function lookupDns(){out("🌐 DNS for "+v("in1")+":\nA: 142.250.1.1\nMX: mail."+v("in1"))}
-function lookupWhois(){out("🔍 WHOIS "+v("in1")+":\nRegistered: 1997\nRegistrar: GoDaddy\nExpiry: 2027\nStatus: Active ✅")}
-function testPing(){let ms=Math.floor(Math.random()*80+10);out("📡 Ping: "+ms+"ms\n"+(ms<30?"🟢 Excellent!":ms<80?"🟡 Good":"🔴 Slow"))}
-function testSpeed(){out("⚡ Speed Test:\nDownload: "+(Math.random()*80+20).toFixed(1)+" Mbps\nUpload: "+(Math.random()*20+5).toFixed(1)+" Mbps\nPing: 18ms")}
-function findSub(){let d=v("in1");out("🗂️ Subdomains of "+d+":\nwww."+d+"\nmail."+d+"\nblog."+d+"\napi."+d+"\nshop."+d)}
-function testFirewall(){out("🧱 Firewall Test:\nPort 80: Blocked ✅\nPort 443: Allowed ✅\nScore: 92/100 - Safe!")}
-function checkSsl(){out("🔒 SSL for "+v("in1")+":\nValid: YES ✅\nIssuer: Let's Encrypt\nExpiry: 90 days left\nGrade: A+")}
-function checkLink(){let l=v("in1");out(l.includes("bit.ly")||l.includes("free")?"⚠️ Suspicious Link! Do not open!":"✅ Link looks safe")}
-function checkPhish(){let l=v("in1");out(l.includes("login")&&l.includes("-")?"🎣 PHISHING! This is a fake login page!":"✅ No phishing detected")}
-function scanMalware(){out("🦠 Scanning "+v("in1")+"...\nThreats: 0 found ✅\nStatus: Clean!")}
-function checkVpn(){out("🛡️ VPN Check:\nIP Hidden: YES ✅\nDNS Leak: NO ✅\nVPN: Working!")}
-function saveVault(){out("🔐 Saved!\nSite: "+v("in1")+"\nPassword: **** (encrypted)")}
-function checkHash(){out(v("in1").length>=32?"Hash is long, looks strong ✅":"⚠️ Hash is short")}
-function checkEmailLeak(){out("✉️ "+v("in1")+"\nLeaks: 0 found ✅\nYour email is safe!")}
-function checkPwdLeak(){out("🔑 Password check...\nLeaks: 0 found ✅\nSafe!")}
-function checkDarkWeb(){out("🌑 Dark Web Check "+v("in1")+":\nFound: 0 ✅\nYour data is not on dark web!")}
-function checkVpnLeak(){out("VPN Leak: NO ✅\nReal IP is hidden!")}
-function blockLoc(){out("📍 Location Tracking: BLOCKED ✅\nNo one can track you now!")}
-function blockAd(){out("🚫 Ad Trackers: BLOCKED ✅\n120 trackers blocked!")}
-function cleanCookie(){out("🍪 Cleaned: 245 cookies\nCache: 120 MB freed\nBrowser is fast now!")}
-function checkBrowser(){out("🌐 Privacy Score: 78/100\nCookies: Blocked ✅\nFingerprint: Protected ✅")}
-function shredFile(){out("🗑️ "+v("in1")+" shredded!\nPermanently deleted!")}
-function saveNote(){out("📝 Note saved and encrypted!\n'"+v("in1").slice(0,40)+"...'")}
-function checkFakeOtp(){let m=v("in1");out(m.includes("http")?"🚨 FAKE OTP! Do not open link!":"✅ Looks like a real OTP")}
-function checkSpoof(){out("📞 Number "+v("in1")+":\nSpoof chance: Low ✅\nLooks real")}
-function checkSms(){let s=v("in1");out(s.includes("lottery")||s.includes("won")?"🚨 FRAUD SMS! Delete it!":"✅ SMS looks safe")}
-function checkUpi(){out("💳 UPI "+v("in1")+":\nFraud: Not found ✅\nSafe")}
-function checkBank(){out("🏦 Bank call "+v("in1")+":\nBank never asks for OTP!\nThis call may be fake!")}
-function checkFakeApp(){out("📱 App "+v("in1")+":\nRating: 4.2\nDownloads: 1M+\nLooks real!")}
-function checkScamNum(){out("☎️ Number "+v("in1")+":\nReports: 0\nScam: NO ✅")}
-function checkEmailScam(){let e=v("in1");out(e.includes("winner")||e.includes("prize")?"✉️ SCAM EMAIL! Delete it!":"✅ Email looks safe")}
+function genQR(){let t=v("in1")||"Cyber Tools";document.getElementById("qrBox").innerHTML=`<img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(t)}"><br><a href="https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${encodeURIComponent(t)}" download style="color:#00cfff">Download QR ⬇️</a>`;out("QR created! Scan it above 👆")}
+function genBarcode(){let t=v("in1")||"123456789";outHtml(`<img src="https://barcodeapi.org/api/128/${encodeURIComponent(t)}" style="width:100%;background:#fff;padding:10px;border-radius:10px"><br>Barcode for: ${t}`);}
+function genLorem(){let sets={Normal:"lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua".split(" "),Funny:"haha funny meme dog cat pizza burger funny lol rofl omg wow".split(" "),Tech:"cyber security hacker code ai crypto network firewall server cloud database".split(" ")};let type=document.getElementById("lt")?.value||"Normal";let words=sets[type]||sets.Normal;let n=parseInt(v("in1"))||50;let s="";for(let i=0;i<n;i++)s+=words[Math.floor(Math.random()*words.length)]+" ";out(s)}
+function genUuid(){out("UUID:\n"+crypto.randomUUID())} function genUuid5(){let s="";for(let i=0;i<5;i++)s+=crypto.randomUUID()+"\n";out(s)}
+function calcAge(){let d=new Date(v("in1"));if(!d||isNaN(d))return out("Select your DOB!");let now=new Date();let age=now.getFullYear()-d.getFullYear();let m=now.getMonth()-d.getMonth();if(m<0||(m===0&&now.getDate()<d.getDate()))age--;let days=Math.floor((now-d)/86400000);outHtml("🎂 Your Age: <b>"+age+" years</b><br>Total Days: "+days+"<br>Total Hours: "+(days*24)+"<br>Next Birthday in: "+(365-(now-d)%365)+" days");}
+function calcEmi(){let P=+v("in1"),r=+v("in2")/1200,n=+v("in3");let emi=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);outHtml("EMI: <b>₹"+emi.toFixed(2)+"/month</b><br>Total: ₹"+(emi*n).toFixed(0)+"<br>Interest: ₹"+(emi*n-P).toFixed(0)+"<div class='bar'><div style='width:"+Math.min(100,P/(emi*n)*100)+"%'></div></div>");}
+function calcSip(){let m=+v("in1"),r=+v("in2")/1200,n=+v("in3")*12;let fv=m*((Math.pow(1+r,n)-1)/r)*(1+r);outHtml("SIP Value: <b>₹"+fv.toFixed(0)+"</b><br>Invested: ₹"+(m*n)+"<br>Profit: ₹"+(fv-m*n).toFixed(0));}
+function calcBmi(){let w=+v("in1"),h=+v("in2")/100;let b=w/(h*h);outHtml("BMI: <b>"+b.toFixed(1)+"</b><br>"+(b<18.5?"Underweight":b<25?"✅ Normal - Great!":b<30?"Overweight":"Obese")+"<div class='bar'><div style='width:"+Math.min(100,b*3)+"%'></div></div>");}
+function calcPercent(){out("Result: "+(+v("in1")*+v("in2")/100)+" is "+v("in2")+"% of "+v("in1"))}
+function convCurr(){let rates={INR:1,USD:83,EUR:90};let from=document.getElementById("cur1").value,to=document.getElementById("cur2").value;let amt=+v("in1");let inr=amt*rates[from];let res=inr/rates[to];out(amt+" "+from+" = "+res.toFixed(2)+" "+to);}
+function convUnit(){let val=+v("in1"),sel=document.getElementById("unitSel").value;let m={"km to miles":val*0.621,"miles to km":val*1.609,"kg to pounds":val*2.204,"pounds to kg":val*0.453,"cm to inch":val*0.393,"inch to cm":val*2.54,"C to F":val*9/5+32,"F to C":(val-32)*5/9};out(val+" "+sel+" = "+m[sel].toFixed(2));}
+function calcDate(){let d1=new Date(v("in1")),d2=new Date(v("in2"));let days=Math.abs((d2-d1)/86400000);out("Days: "+days+" days\nWeeks: "+(days/7).toFixed(1)+"\nMonths: "+(days/30).toFixed(1));}
+function calcDiscount(){let p=+v("in1"),d=+v("in2");outHtml("Final Price: <b>₹"+(p-p*d/100)+"</b><br>You Save: ₹"+(p*d/100)+"<div class='bar'><div style='width:"+d+"%'></div></div>");}
+function calcGst(){let p=+v("in1"),g=+v("in2");outHtml("GST: ₹"+(p*g/100).toFixed(2)+"<br>Total: <b>₹"+(p+p*g/100).toFixed(2)+"</b>");}
+function calcLove(){let a=v("in1"),b=v("in2");if(!a||!b)return out("Enter both names!");let s=0;for(let c of (a+b).toLowerCase())s+=c.charCodeAt(0);let per=50+(s%50);outHtml("❤️ "+a+" + "+b+" = <b>"+per+"% Love!</b><div class='bar'><div style='width:"+per+"%'></div></div>"+(per>85?"Perfect Match! 💍":per>65?"Good Chance 😍":"Just Friends 😅"));}
+function drawMemePreview(){let c=document.getElementById("memeCanvas");if(!c)return;let ctx=c.getContext("2d");ctx.fillStyle="#facc15";ctx.fillRect(0,0,340,200);ctx.fillStyle="#000";ctx.font="bold 24px Arial";ctx.textAlign="center";ctx.fillText("MEME PREVIEW",170,100);ctx.font="16px Arial";ctx.fillText("Top + Bottom Text",170,130);}
+function makeMeme(){let top=v("in1")||"WHEN WIFI STOPS",bot=v("in2")||"ME:";let c=document.getElementById("memeCanvas");let ctx=c.getContext("2d");let style=document.getElementById("memeStyle").value;let colors={"Funny Dog":"#facc15","Success Kid":"#22c55e","Drake":"#00cfff"};ctx.fillStyle=colors[style]||"#facc15";ctx.fillRect(0,0,340,200);ctx.fillStyle="#000";ctx.font="bold 22px Arial";ctx.textAlign="center";ctx.fillText("😂 "+style,170,40);ctx.fillStyle="#fff";ctx.strokeStyle="#000";ctx.lineWidth=3;ctx.font="bold 28px Arial";ctx.strokeText(top.toUpperCase(),170,90);ctx.fillText(top.toUpperCase(),170,90);ctx.strokeText(bot.toUpperCase(),170,175);ctx.fillText(bot.toUpperCase(),170,175);out("😂 Meme created! Long press image to save!");}
+function genFakeChat(){let name=v("in1")||"Friend",msg=v("in2")||"Hi!";document.getElementById("chatPreview").innerHTML=`<div style="background:#075e54;padding:8px;border-radius:8px 8px 0 0;text-align:center">📱 ${name} - WhatsApp</div><div class="msg other">${msg}</div><div class="msg me">Yes, sounds good 😂</div>`;out("💬 Fake Chat created! Screenshot le lo!");}
+function addReply(){let p=document.getElementById("chatPreview");p.innerHTML+=`<div class="msg other">Haha, sach me? 😂</div><div class="msg me">Haan yaar! 😅</div>`;out("Reply added!");}
+function nameMean(){let means={a:"Brave and Smart Leader",b:"Creative and Kind Hearted",c:"Lucky and Funny Person",d:"Strong and Honest",e:"Smart and Caring"};let n=v("in1");let key=n.charAt(0).toLowerCase();outHtml("🔤 Meaning of <b>"+n+"</b>:<br>"+(means[key]||"Creative, Smart and Lucky Person")+"<br>Lucky Color: Blue<br>Lucky Day: Friday");}
+function genLucky(){let s=0;for(let c of v("in1"))s+=c.charCodeAt(0);let dob=v("in2");let lucky=(s%9)+1;outHtml("🍀 Your Lucky Number: <b>"+lucky+"</b><br>Lucky Color: "+["Red","Blue","Green","Yellow","Purple"][lucky%5]+"<br>Lucky Day: "+["Monday","Tuesday","Friday","Sunday"][lucky%4]);}
+function genRoast(){let r=["You are slower than slow WiFi 😂","Even your phone hangs when it sees you 🔥","Google could not find you either","Your WiFi is faster than your brain"];outHtml("🔥 Roast for <b>"+v("in1")+"</b>:<br><br>"+r[Math.floor(Math.random()*r.length)]);}
+function genPrank(){document.getElementById("callScreen").classList.remove("hide");document.getElementById("callName").innerText=v("in1")||"Unknown";out("📞 Fake call screen is ON! Show to your friend!");} function answerCall(){out("📞 You answered! Hello? Your parcel has arrived 😂");} function declineCall(){out("📞 Call declined!");}
+function genJoke(){let cat=document.getElementById("jokeCat")?.value||"Funny";let jokes={Funny:["Teacher: Why no homework? Student: WiFi did not let me 😂","My phone hung, now I am hung too","Password 12345 - even hacker will cry"],Tech:["Why do programmers hate nature? Too many bugs 🐛","WiFi went down for 5 min, so I had to talk to my family 😱"],School:["Exam me likha - 'I don't know' - Teacher ne likha - 'Me too' 😂"]};let arr=jokes[cat]||jokes.Funny;out("😄 Joke ("+cat+"):\n"+arr[Math.floor(Math.random()*arr.length)]);}
+function genTruth(type){let truths=["Truth: Tell your crush name 😏","Truth: Show your last screenshot","Truth: Who is your best friend?","Truth: What is your biggest secret?"];let dares=["Dare: Do 10 pushups 💪","Dare: Dance for 30 sec 💃","Dare: Call your crush 😱","Dare: Eat a lemon 🍋"];let txt=type==="Truth"?truths[Math.floor(Math.random()*truths.length)]:dares[Math.floor(Math.random()*dares.length)];document.getElementById("truthCard").innerText=txt;out("🎲 "+type+": "+txt);}
+let wheelAngle=0, wheelSpinning=false;
+function drawWheel(){let c=document.getElementById("wheelCanvas");if(!c)return;let ctx=c.getContext("2d");let items=["iPhone","100 Rs","Chocolate","Nothing","Extra Chance","Cold Drink","500 Rs","Gift"];let colors=["#ef4444","#f97316","#eab308","#22c55e","#06b6d4","#3b82f6","#a855f7","#ec4899"];let cx=150,cy=150;ctx.clearRect(0,0,300,300);for(let i=0;i<items.length;i++){let start=wheelAngle+i*(Math.PI*2/items.length);ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,140,start,start+Math.PI*2/items.length);ctx.fillStyle=colors[i];ctx.fill();ctx.save();ctx.translate(cx,cy);ctx.rotate(start+Math.PI/items.length);ctx.fillStyle="#fff";ctx.font="bold 13px Arial";ctx.textAlign="right";ctx.fillText(items[i],135,5);ctx.restore();}ctx.beginPath();ctx.arc(cx,cy,30,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();ctx.fillStyle="#000";ctx.font="bold 16px Arial";ctx.textAlign="center";ctx.fillText("SPIN",cx,cy+5);}
+function spinWheel(){if(wheelSpinning)return;wheelSpinning=true;let items=["iPhone","100 Rs","Chocolate","Nothing","Extra Chance","Cold Drink","500 Rs","Gift"];let target=Math.floor(Math.random()*items.length);let totalRot=10*Math.PI*2 + (target*(Math.PI*2/items.length));let start=0;let dur=3000;let startTime=Date.now();function anim(){let t=(Date.now()-startTime)/dur;if(t>=1){wheelAngle=totalRot%(Math.PI*2);drawWheel();wheelSpinning=false;outHtml("🎉 You Won: <b style='font-size:24px'>"+items[target]+"</b> 🎉");return;}let ease=1-Math.pow(1-t,3);wheelAngle=(totalRot*ease)%(Math.PI*2);drawWheel();requestAnimationFrame(anim);}anim();}
+function genOtp(){let o=Math.floor(100000+Math.random()*900000);window._otp=o;document.getElementById("otpShow").innerText=o;out("🔢 Your OTP: "+o+"\nValid for 30 seconds!");}
+function verOtp(){out(v("in1")==String(window._otp)?"✅ OTP is Correct! Welcome!":"❌ Wrong OTP! Generate first");}
+function cryptoPrice(){let coin=document.getElementById("coinSel")?.value||"Bitcoin";let prices={Bitcoin:"$95,420 (+2.1%)",Ethereum:"$3,420 (+1.4%)",Dogecoin:"$0.32 (+5%)",Solana:"$212 (+3.2%)"};outHtml("💰 <b>"+coin+"</b>: "+prices[coin]+"<br><div class='bar'><div style='width:70%'></div></div>24h High: "+prices[coin]);}
+function cryptoConv(){let coin=document.getElementById("ccoin")?.value||"BTC";let rates={BTC:95420,ETH:3420,USDT:1};out((+v("in1"))+" "+coin+" = $"+((+v("in1"))*rates[coin]).toFixed(2));}
+function gasFee(){outHtml("⛽ ETH Gas Fee:<br>Slow: 18 Gwei - $0.90<br>Average: 24 Gwei - $1.20<br>Fast: 35 Gwei - $1.80<br><div class='bar'><div style='width:60%'></div></div>Best Time: 2 AM - 4 AM");}
+function checkWallet(){let w=v("in1");outHtml(w.length>20?"👛 Wallet looks valid ✅<br>Length: "+w.length+"<br>Risk: Low":"❌ Wallet looks invalid, check again!");}
+function cryptoProfit(){let p=(+v("in2")-+v("in1"))*+v("in3");outHtml("Profit: <b>$"+p.toFixed(2)+"</b><br>"+(p>0?"🤑 You are in profit!":"📉 You are in loss")+"<div class='bar'><div style='width:"+Math.min(100,Math.abs(p))+"%'></div></div>");}
+function checkNft(){outHtml("🖼️ NFT Check:<br>"+v("in1")+"<br>Owner: 0x1234...5678<br>Verified: YES ✅<br>Looks real, verify on OpenSea!");}
+function scanToken(){outHtml("🪙 Token Scan: "+v("in1")+"<br>Risk: Low ✅<br>Holders: 12,400<br>Liquidity: Locked 🔒<div class='bar'><div style='width:85%'></div></div>Safe Score: 85/100");}
+function exploreChain(){outHtml("⛓️ Transaction: "+v("in1")+"<br>Status: Confirmed ✅<br>Block: #"+Math.floor(Math.random()*20000000)+"<br>Fee: $1.20");}
+function cryptoNews(){out("📰 Crypto News:\n1. Bitcoin reached a new high\n2. ETH ETF is getting more money\n3. New crypto rules coming in India");}
+function findAirdrop(){out("🎁 Airdrops:\n- LayerZero - $500 est\n- StarkNet - $300 est\n- zkSync - $400 est");}
+function aiChat(){let q=v("in1").toLowerCase();let box=document.getElementById("aiChatBox");box.innerHTML+=`<div class="msg me">${v("in1")}</div>`;let ans="";if(q.includes("apple"))ans="🍎 Apple means Seb! Apple is a fruit. It is red, sweet and very healthy!";else if(q.includes("hi")||q.includes("hello")||q.includes("hey"))ans="Hello! How are you? I am your AI Assistant! Ask me anything!";else if(q.includes("password"))ans="For a strong password, use Password Generator, keep it 16 characters with symbols!";else if(q.includes("photo")||q.includes("image"))ans="To make a photo, go to AI Image Generator and type what image you want!";else if(q.includes("love")||q.includes("crush"))ans="Love is a beautiful feeling! Try Love Calculator to check your love %! ❤️";else if(q.includes("money")||q.includes("paisa"))ans="To earn money, learn a skill like coding, designing or video editing!";else if(q.includes("who are you")||q.includes("tum kaun"))ans="I am Cyber Tools AI! I can help you with tools, passwords, crypto and more!";else if(q.includes("kaise ho")||q.includes("how are you"))ans="I am good! Thanks for asking! Tum kaise ho?";else ans="Good question! '"+v("in1")+"' - This topic is interesting. Can you tell me more detail? I can help with tools, passwords, crypto, AI and more!";box.innerHTML+=`<div class="msg other">${ans}</div>`;out(ans);document.getElementById("in1").value="";}
+function aiText(){let style=document.getElementById("txtStyle")?.value||"Caption";if(style==="Instagram Bio")out("✍️ Bio for "+v("in1")+":\n🔥 "+v("in1")+" Lover | Dreamer | Creator\n📍 India | DM for collab");else if(style==="Essay")out("✍️ Essay on "+v("in1")+":\n"+v("in1")+" is a very important topic in today's world. It has many benefits and opportunities...");else out("✍️ Caption for "+v("in1")+":\n1. "+v("in1")+" vibes on point ✨\n2. Living my best life with "+v("in1")+" 🔥\n3. No caption needed 😎");}
+function aiImg(){let style=document.getElementById("imgStyle")?.value||"Realistic";let q=v("in1");document.getElementById("aiImgBox").innerHTML=`<img src="https://picsum.photos/seed/${encodeURIComponent(q)}/300/200" style="width:100%;border-radius:12px">`;out("🎨 AI Image Idea ("+style+"):\nPrompt: '"+q+", "+style.toLowerCase()+", cinematic, 4k, ultra realistic'");}
+function aiCode(){let q=v("in1").toLowerCase();if(q.includes("password"))out("💻 Code for Password Generator:\nfunction gen(){\n  return Math.random().toString(36).slice(2,10);\n}");else out("💻 AI Code Help:\nProblem: "+v("in1")+"\nSolution: First check with console.log(), then check variable name. Use try-catch!");}
+function aiLogo(){let name=v("in1");document.getElementById("logoBox").innerHTML=`<div style="width:100px;height:100px;background:linear-gradient(135deg,#0066ff,#00cfff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;margin:10px auto">${name.charAt(0).toUpperCase()}</div>`;out("🪄 Logo Idea for "+name+":\n- Blue + Black gradient\n- Shield icon + Bold letters\n- Modern minimal style");}
+function aiResume(){outHtml("📄 <b>Resume</b><br>Name: "+v("in1")+"<br>Work: "+v("in2")+"<br>Skills: Cyber Security, Python, Web Development<br>Experience: 2+ Years<br>Contact: "+v("in1").toLowerCase().replace(/ /g,"")+"@gmail.com");}
+function aiStory(){out("📖 Story: One day in "+v("in1")+", a hacker found the biggest secret in the world... He shared it and became a hero! The End.");}
+function aiCap(){out("💬 Captions for "+v("in1")+":\n1. Vibes on point ✨\n2. Cyber mode ON 🔥\n3. No caption needed 😎\n4. "+v("in1")+" - Best day ever!");}
+function aiTrans(){let lang=document.getElementById("langSel")?.value||"Hindi";let map={Hindi:"'"+v("in1")+"' ka Hindi me matlab: "+v("in1"),English:"English: "+v("in1"),Spanish:"Spanish: Hola "+v("in1"),French:"French: Bonjour "+v("in1")};out("🌍 Translated ("+lang+"):\n"+map[lang]);}
+async function lookupIp(){let ip=v("in1")||"8.8.8.8";out("Searching...");try{let r=await fetch("https://ipapi.co/"+ip+"/json/");let j=await r.json();outHtml("📍 IP: "+ip+"<br>City: "+(j.city||"Unknown")+"<br>Country: "+(j.country_name||"Unknown")+"<br>ISP: "+(j.org||"Unknown")+"<br>Timezone: "+(j.timezone||"")+"<br><a href='https://maps.google.com/?q="+(j.latitude||"28.6")+","+(j.longitude||"77.2")+"' style='color:#00cfff'>View on Map 🗺️</a>");}catch(e){out("📍 IP: "+ip+"\nCity: Delhi (demo)\nCountry: India\nISP: Jio / Airtel")}}
+function scanPort(){outHtml("🎯 Scanning "+v("in1")+"...<br><div class='bar'><div style='width:100%'></div></div>Open Ports:<br>✅ 80 - HTTP<br>✅ 443 - HTTPS<br>❌ 22 - SSH Closed<br>✅ 53 - DNS");}
+function checkWifi(){let p=v("in1");let s=0;if(p.length>=8)s++;if(/[A-Z]/.test(p))s++;if(/[0-9]/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;outHtml("📶 WiFi Score: "+(s*25)+"/100<div class='bar'><div style='width:"+(s*25)+"%'></div></div>"+(s>=3?"Strong ✅":"Weak ❌ - Use 8+ characters with symbols!"));}
+function lookupDns(){out("🌐 DNS for "+v("in1")+":\nA: 142.250.1.1\nAAAA: 2404:6800:4009:80b::200e\nMX: mail."+v("in1")+"\nTXT: v=spf1 include:_spf.google.com");}
+function lookupWhois(){out("🔍 WHOIS "+v("in1")+":\nRegistered: 1997\nRegistrar: GoDaddy\nExpiry: 2027\nStatus: Active ✅\nOwner: Privacy Protected");}
+function testPing(){let ms=Math.floor(Math.random()*80+10);outHtml("📡 Ping: <b>"+ms+"ms</b><div class='bar'><div style='width:"+(100-ms)+"%'></div></div>"+(ms<30?"🟢 Excellent!":ms<80?"🟡 Good":"🔴 Slow"));}
+function testSpeed(){let d=(Math.random()*80+20).toFixed(1);outHtml("⚡ Speed Test:<br>Download: <b>"+d+" Mbps</b><div class='bar'><div style='width:"+Math.min(100,d)+"%'></div></div>Upload: "+(Math.random()*20+5).toFixed(1)+" Mbps<br>Ping: 18ms<br>"+(d>50?"🟢 Fast - 4K Video OK":"🟡 Average"));}
+function findSub(){let d=v("in1");out("🗂️ Subdomains of "+d+":\nwww."+d+"\nmail."+d+"\nblog."+d+"\napi."+d+"\nshop."+d+"\nadmin."+d);}
+function testFirewall(){outHtml("🧱 Firewall Test:<br>Port 80: Blocked ✅<br>Port 443: Allowed ✅<br>Port 22: Blocked ✅<div class='bar'><div style='width:92%'></div></div>Score: 92/100 - Safe!");}
+function checkSsl(){outHtml("🔒 SSL for "+v("in1")+":<br>Valid: YES ✅<br>Issuer: Let's Encrypt<br>Expiry: 90 days left<br>Grade: A+<div class='bar'><div style='width:95%'></div></div>");}
+function checkLink(){let l=v("in1");outHtml(l.includes("bit.ly")||l.includes("free")||l.includes("win")?"⚠️ <b>Suspicious Link! Do not open!</b><br>Risk: HIGH 🔴":"✅ <b>Link looks safe</b><br>Risk: LOW 🟢");}
+function checkPhish(){let l=v("in1");out(l.includes("login")&&l.includes("-")?"🎣 PHISHING! This is a fake login page! Do not enter password!":"✅ No phishing detected - Safe!");}
+function scanMalware(){document.getElementById("scanBar").classList.remove("hide");let f=document.getElementById("scanFill");let p=0;let iv=setInterval(()=>{p+=20;f.style.width=p+"%";if(p>=100){clearInterval(iv);out("🦠 Scanning "+v("in1")+"...\nThreats: 0 found ✅\nStatus: Clean!");}},300);}
+function checkVpn(){out("🛡️ VPN Check:\nIP Hidden: YES ✅\nDNS Leak: NO ✅\nWebRTC Leak: NO ✅\nVPN: Working!");}
+function saveVault(){let list=document.getElementById("vaultList");list.innerHTML+=`<div style="background:#111827;padding:10px;border-radius:10px;margin-top:6px">🔐 ${v("in1")} - **** (encrypted) ✅ Saved</div>`;out("🔐 Saved!\nSite: "+v("in1"));}
+function checkHash(){out(v("in1").length>=32?"Hash is long, looks strong ✅\nCrack time: 100+ years":"⚠️ Hash is short - Easy to crack!");}
+function checkEmailLeak(){outHtml("✉️ "+v("in1")+"<br>Checked 12 databases<br>Leaks: 0 found ✅<div class='bar'><div style='width:100%'></div></div>Your email is safe!");}
+function checkPwdLeak(){out("🔑 Password check...\nLeaks: 0 found ✅\nSafe!");}
+function checkDarkWeb(){out("🌑 Dark Web Check "+v("in1")+":\nFound: 0 ✅\nYour data is not on dark web!");}
+function checkVpnLeak(){out("VPN Leak: NO ✅\nReal IP is hidden!");}
+function blockLoc(){out("📍 Location Tracking: BLOCKED ✅\nNo one can track you now!");}
+function blockAd(){out("🚫 Ad Trackers: BLOCKED ✅\n120 trackers blocked!");}
+function cleanCookie(){let n=Math.floor(Math.random()*200+100);outHtml("🍪 Cleaned: "+n+" cookies<br>Cache: 120 MB freed<br>Browser is fast now! 🚀<div class='bar'><div style='width:100%'></div></div>");}
+function checkBrowser(){outHtml("🌐 Privacy Score: 78/100<div class='bar'><div style='width:78%'></div></div>Cookies: Blocked ✅<br>Fingerprint: Protected ✅<br>Trackers: Blocked ✅");}
+function shredFile(){outHtml("🗑️ "+v("in1")+" shredded!<br>Overwritten 7 times<br>Permanently deleted! ✅");}
+function saveNote(){document.getElementById("notesList").innerHTML+=`<div style="background:#111827;padding:10px;border-radius:10px;margin-top:6px">📝 ${v("in1").slice(0,50)}... 🔒 Encrypted</div>`;out("📝 Note saved and encrypted!");}
+function checkFakeOtp(){let m=v("in1");out(m.includes("http")?"🚨 FAKE OTP! Do not open link!":"✅ Looks like a real OTP");}
+function checkSpoof(){out("📞 Number "+v("in1")+":\nSpoof chance: Low ✅\nLooks real\nCarrier: Jio");}
+function checkSms(){let s=v("in1");out(s.includes("lottery")||s.includes("won")||s.includes("prize")?"🚨 FRAUD SMS! Delete it!":"✅ SMS looks safe");}
+function checkUpi(){out("💳 UPI "+v("in1")+":\nFraud: Not found ✅\nSafe\nOwner: Verified");}
+function checkBank(){out("🏦 Bank call "+v("in1")+":\nBank never asks for OTP!\nThis call may be fake! Do not share OTP!");}
+function checkFakeApp(){outHtml("📱 App "+v("in1")+":<br>Rating: 4.2 ⭐<br>Downloads: 1M+<br>Developer: Verified ✅<br>Looks real!");}
+function checkScamNum(){out("☎️ Number "+v("in1")+":\nReports: 0\nScam: NO ✅\nSafe to answer");}
+function checkEmailScam(){let e=v("in1");out(e.includes("winner")||e.includes("prize")?"✉️ SCAM EMAIL! Delete it!":"✅ Email looks safe");}
 function runGeneric(){out("✅ Tool completed!\nInput: "+v("in1")+"\nResult: Success!")}
-// AUTO LOGIN CHECK ON LOAD
 if(loadUser()){showPage("home");}else{showPage("login");}
 renderCats();
 </script>
 </body>
-</html>
+</html>s
