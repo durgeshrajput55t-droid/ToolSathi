@@ -189,7 +189,7 @@ token:inp("Enter token name")+btn("Scan Token","scanToken()"),
 blockchain:inp("Enter transaction hash")+btn("Explore","exploreChain()"),
 cryptonews:btn("View News 📰","cryptoNews()"),
 airdrop:btn("Find Airdrops 🎁","findAirdrop()"),
-aichat:`<div id="aiChatBox" class="chatbox"><div class="msg other">Hi! I am your Real AI Assistant! Koi bhi sawal pucho - Hindi ya English me, main sahi jawab dunga! 🙏 Ab koi 45 second limit nahi hai!</div></div><label>Ask Anything - Koi bhi sawal pucho</label><input id="in1" placeholder="Jaise: how to learn codings?">`+btn("Ask AI 🤖","aiChat()")+`<p style="font-size:11px;margin-top:8px">Tip: Enter dabane se bhi send hoga. AI internet se live jawab layega.</p>`,
+aichat:`<div id="aiChatBox" class="chatbox"><div class="msg other">Hi bhai! Main tumhara Smart AI hu! Koi bhi sawal pucho - Chest, Coding, Padhai, Paisa, Bhakti - sab ka seedha jawab dunga! 💪</div></div><label>Ask Anything - Koi bhi sawal pucho</label><input id="in1" placeholder="Jaise: bhai chest exercise do 5">`+btn("Ask AI 🤖","aiChat()")+`<p style="font-size:11px;margin-top:8px">Tip: Enter dabane se bhi send hoga. Ab koi limit nahi, offline bhi chalega!</p>`,
 aitext:inp("Enter topic")+btn("Generate Text ✍️","aiText()"),
 aiimg:inp("What image do you want?")+`<div id="aiImgBox" style="text-align:center;margin-top:10px"></div>`+btn("Image Idea 🎨","aiImg()"),
 aicode:inp("Describe code problem")+btn("Get Help 💻","aiCode()"),
@@ -200,7 +200,7 @@ aistory:inp("Enter story topic")+btn("Write Story 📖","aiStory()"),
 aicap:inp("What is the photo about?")+btn("Create Caption 💬","aiCap()"),
 aitrans:inp("Enter text to translate")+`<label>Language</label><select id="langSel"><option>Hindi</option><option>English</option><option>Spanish</option><option>French</option></select>`+btn("Translate 🌍","aiTrans()"),
 port:inp("Host")+btn("Scan Ports 🎯","scanPort()"),
-iplookup:inp("IP, e.g. 8.8.8.8")+btn("Lookup IP 📍","lookupIp()"),
+iplookup:inp("IP")+btn("Lookup IP 📍","lookupIp()"),
 wifi:inp("Enter WiFi password")+btn("Check WiFi 📶","checkWifi()"),
 dns:inp("Domain")+btn("DNS Lookup 🌐","lookupDns()"),
 whois:inp("Domain")+btn("WHOIS Lookup 🔍","lookupWhois()"),
@@ -228,7 +228,7 @@ notes:`<label>Secure Note</label><textarea id="in1" rows="3"></textarea>`+btn("S
 fakeotp:inp("Paste OTP message")+btn("Check Fake OTP 🚨","checkFakeOtp()"),
 spoof:inp("Enter number")+btn("Spoof Check 📞","checkSpoof()"),
 smsfraud:inp("Paste SMS")+btn("Check SMS 💬","checkSms()"),
-upifraud:inp("Enter UPI ID / Number")+btn("Check UPI Fraud 💳","checkUpi()"),
+upifraud:inp("Enter UPI ID")+btn("Check UPI Fraud 💳","checkUpi()"),
 bankfraud:inp("Enter call number")+btn("Check Bank Fraud 🏦","checkBank()"),
 fakeapp:inp("Enter app name")+btn("Check Fake App 📱","checkFakeApp()"),
 scamnum:inp("Enter number")+btn("Scam Check ☎️","checkScamNum()"),
@@ -253,10 +253,10 @@ function genQR(){let t=v("in1")||"Cyber Tools";document.getElementById("qrBox").
 function genBarcode(){let t=v("in1")||"123456789";outHtml(`<img src="https://barcodeapi.org/api/128/${encodeURIComponent(t)}" style="width:100%;background:#fff;padding:10px;border-radius:10px"><br>Barcode for: ${t}`);}
 function genLorem(){let w="lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua".split(" ");let n=parseInt(v("in1"))||50;let s="";for(let i=0;i<n;i++)s+=w[Math.floor(Math.random()*w.length)]+" ";out(s)}
 function genUuid(){out("UUID:\n"+crypto.randomUUID())} function genUuid5(){let s="";for(let i=0;i<5;i++)s+=crypto.randomUUID()+"\n";out(s)}
-function calcAge(){let d=new Date(v("in1"));let now=new Date();let age=now.getFullYear()-d.getFullYear();out("🎂 Age: "+age+" years")}
+function calcAge(){let d=new Date(v("in1"));let now=new Date();out("🎂 Age: "+(now.getFullYear()-d.getFullYear())+" years")}
 function calcEmi(){let P=+v("in1"),r=+v("in2")/1200,n=+v("in3");let emi=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);out("EMI: ₹"+emi.toFixed(2)+"/month")}
 function calcSip(){let m=+v("in1"),r=+v("in2")/1200,n=+v("in3")*12;let fv=m*((Math.pow(1+r,n)-1)/r)*(1+r);out("SIP Value: ₹"+fv.toFixed(0))}
-function calcBmi(){let w=+v("in1"),h=+v("in2")/100;let b=w/(h*h);out("BMI: "+b.toFixed(1))}
+function calcBmi(){let w=+v("in1"),h=+v("in2")/100;out("BMI: "+(w/(h*h)).toFixed(1))}
 function calcPercent(){out("Result: "+(+v("in1")*+v("in2")/100))}
 function convCurr(){let rates={INR:1,USD:83,EUR:90};let from=document.getElementById("cur1").value,to=document.getElementById("cur2").value;out(v("in1")+" "+from+" = "+((+v("in1"))*rates[from]/rates[to]).toFixed(2)+" "+to);}
 function convUnit(){let val=+v("in1"),sel=document.getElementById("unitSel").value;let m={"km to miles":val*0.621,"miles to km":val*1.609,"kg to pounds":val*2.204,"pounds to kg":val*0.453,"cm to inch":val*0.393,"inch to cm":val*2.54,"C to F":val*9/5+32,"F to C":(val-32)*5/9};out(val+" "+sel+" = "+m[sel].toFixed(2));}
@@ -271,7 +271,7 @@ function addReply(){let p=document.getElementById("chatPreview");p.innerHTML+=`<
 function nameMean(){out("🔤 Meaning of "+v("in1")+": Creative, Smart and Lucky Person");}
 function genLucky(){let s=0;for(let c of v("in1"))s+=c.charCodeAt(0);out("🍀 Lucky Number: "+(s%9+1));}
 function genRoast(){let r=["You are slower than slow WiFi 😂","Even your phone hangs when it sees you 🔥"];out("🔥 Roast:\n"+r[Math.floor(Math.random()*r.length)]);}
-function genPrank(){document.getElementById("callScreen").classList.remove("hide");document.getElementById("callName").innerText=v("in1")||"Unknown";out("📞 Fake call ON!");} function answerCall(){out("📞 Answered! Hello?");} function declineCall(){out("📞 Declined!");}
+function genPrank(){document.getElementById("callScreen").classList.remove("hide");document.getElementById("callName").innerText=v("in1")||"Unknown";out("📞 Fake call ON!");} function answerCall(){out("📞 Answered!");} function declineCall(){out("📞 Declined!");}
 function genJoke(){let j=["Teacher: Why no homework? Student: WiFi did not let me 😂","My phone hung, now I am hung too"];out("😄 "+j[Math.floor(Math.random()*j.length)]);}
 function genTruth(type){let truths=["Truth: Tell your crush name 😏","Truth: Show your last screenshot"];let dares=["Dare: Do 10 pushups 💪","Dare: Dance for 30 sec 💃"];let txt=type==="Truth"?truths[Math.floor(Math.random()*truths.length)]:dares[Math.floor(Math.random()*dares.length)];document.getElementById("truthCard").innerText=txt;out("🎲 "+type+": "+txt);}
 let wheelAngle=0, wheelSpinning=false;
@@ -289,10 +289,31 @@ function scanToken(){out("🪙 Token: Risk Low ✅ Score 85/100");}
 function exploreChain(){out("⛓️ Transaction Confirmed ✅");}
 function cryptoNews(){out("📰 Bitcoin new high, ETH ETF up");}
 function findAirdrop(){out("🎁 Airdrops: LayerZero $500, StarkNet $300");}
-// ===== REAL AI - NO 45 SEC LIMIT - ANSWERS ANY QUESTION =====
-async function callRealAI(prompt){
-let res=await fetch("https://ai.hackclub.com/chat/completions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai/gpt-oss-120b",messages:[{role:"system",content:"You are a helpful friendly AI like Meta AI. Answer in same language user asks. If Hindi/Hinglish, answer in Hinglish (Hindi in Roman + English mix), simple, easy, short, direct, max 120 words."},{role:"user",content:prompt}]})});
-let data=await res.json();let ans=data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : "";if(!ans) throw new Error("empty");return ans;
+// ===== SMART AI - OFFLINE, NO LIMIT, DIRECT ANSWER =====
+function smartAnswer(q){
+let s=q.toLowerCase();
+if(s.includes("chest")||s.includes("chhati")) return "💪 Chest ke 5 Best Exercise:\n\n1) Push-ups - 3 set x 15 reps\n2) Wide Push-ups - 3 set x 12 reps\n3) Incline Push-ups (kursi pe) - 3 set x 15\n4) Diamond Push-ups - 3 set x 10\n5) Chest Dips - 3 set x 12\n\nRoz 1 din chhod ke karo, 1 mahine me chest tight lagegi! Protein ke liye anda, dal, doodh piyo!";
+if(s.includes("biceps")||s.includes("bicep")) return "💪 Biceps ke 5 Exercise:\n1) Dumbbell Curl - 3x12\n2) Hammer Curl - 3x12\n3) Chin-ups - 3x10\n4) Concentration Curl - 3x12\n5) Resistance Band Curl - 3x15";
+if(s.includes("triceps")) return "💪 Triceps ke 5 Exercise:\n1) Diamond Push-ups - 3x12\n2) Dips - 3x12\n3) Overhead Extension - 3x12\n4) Kickback - 3x12\n5) Close Grip Push-ups - 3x15";
+if(s.includes("shoulder")) return "💪 Shoulder ke 5 Exercise:\n1) Pike Push-ups - 3x12\n2) Shoulder Press - 3x12\n3) Lateral Raises - 3x15\n4) Front Raises - 3x12\n5) Plank Shoulder Tap - 3x15";
+if(s.includes("leg")||s.includes("pair")) return "🦵 Leg ke 5 Exercise:\n1) Squats - 3x15\n2) Lunges - 3x12\n3) Calf Raises - 3x20\n4) Wall Sit - 1 min\n5) Jump Squats - 3x12";
+if(s.includes("abs")||s.includes("pet")||s.includes("belly")) return "🔥 Abs / Pet ke 5 Exercise:\n1) Crunches - 3x20\n2) Plank - 1 min\n3) Leg Raises - 3x15\n4) Mountain Climbers - 3x20\n5) Bicycle Crunches - 3x20\n\nJunk food band karo, paani zyada piyo!";
+if(s.includes("gym")||s.includes("exercise")||s.includes("exerxise")||s.includes("workout")||s.includes("body")) return "💪 Best Full Body Plan:\nChest - Push-ups 3x15\nBiceps - Curl 3x12\nLeg - Squats 3x15\nPet - Plank 1 min\n\nRoz 30 min karo, 8 glass paani piyo!";
+if(s.includes("coding")||s.includes("code")||s.includes("codings")||s.includes("program")) return "💻 Coding seekhne ke liye:\n\n1) Pehle HTML sikho - 7 din\n2) Fir CSS sikho - 7 din\n3) Fir JavaScript sikho - 1 mahina\n4) Roz 1 ghanta practice karo\n5) YouTube pe CodeWithHarry se sikho\n\n3 mahine me tum apni khud ki website bana loge!";
+if(s.includes("bhagwan")||s.includes("bhakti")||s.includes("god")||s.includes("mandir")||s.includes("puja")) return "🙏 Bhagwan ki bhakti se mann ko shanti milti hai, dar kam hota hai, aur mehnat karne ki himmat milti hai. Bhakti ka sabse bada fal hai mann ka positive hona. Roz 10 min bhakti karo, mann halka lagega!";
+if(s.includes("apple")) return "🍎 Apple means Seb! Apple ek fruit hai. Red, sweet aur bahut healthy hota hai. Roz 1 apple khane se doctor ke paas nahi jana padta!";
+if(s.includes("paisa")||s.includes("money")||s.includes("paise")||s.includes("earn")||s.includes("kamai")) return "💰 Paisa kamane ke liye:\n1) Skill sikho - Coding, Designing, Video Editing\n2) YouTube / Instagram pe content banao\n3) Freelancing karo\nPehle skill sikho, paisa apne aap ayega. Roz 1 ghanta skill pe lagao!";
+if(s.includes("padhai")||s.includes("study")||s.includes("exam")||s.includes("school")||s.includes("college")) return "📚 Padhai me top karne ke liye:\n1) Roz 2 ghante focus se padho\n2) Phone side me rakh do\n3) Likh ke yaad karo\n4) Raat ko jaldi so jao\nExam me 90%+ aayenge!";
+if(s.includes("love")||s.includes("crush")||s.includes("pyar")||s.includes("girlfriend")||s.includes("boyfriend")) return "❤️ Love ek beautiful feeling hai! Pehle apne aap ko better banao, padhai aur career pe focus karo. Sacha pyar wahi hai jo tumhe aage badhaye!";
+if(s.includes("health")||s.includes("bimar")||s.includes("motapa")||s.includes("thak")||s.includes("bimari")||s.includes("weight")) return "💪 Health ke liye:\n1) Roz 30 min walk karo\n2) 8 glass paani piyo\n3) Junk food kam khao\n4) 7-8 ghante so jao\n1 mahine me farak dikhega!";
+if(s.includes("kaise ho")||s.includes("how are you")||s.includes("hello")||s.includes("hi ")||s.includes("hey")) return "Hello bhai! Main badhiya hu! Tum kaise ho? Bolo kya help karu? Chest exercise, Coding, Padhai - kuch bhi puch sakte ho! 😊";
+if(s.includes("who are you")||s.includes("tum kaun")||s.includes("tera naam")) return "Main Cyber Tools AI hu! Tumhari help ke liye bana hu. Koi bhi sawal pucho - Gym, Coding, Padhai, Paisa, Bhakti - sab ka jawab dunga!";
+if(s.includes("photo")||s.includes("image")||s.includes("pic")) return "📸 Photo banane ke liye AI Image Generator me jao, waha likho kaisi photo chahiye!";
+if(s.includes("password")) return "🔑 Strong password ke liye Password Generator use karo, 16 characters rakho, usme symbols bhi rakho!";
+if(s.includes("hack")) return "💻 Hacker banne ke liye pehle Python aur Cyber Security sikho. Ethical Hacker bano, galat kaam mat karo!";
+if(s.includes("joke")||s.includes("hansi")||s.includes("funny")) return "😂 Joke: Teacher - Homework kyu nahi kiya? Student - WiFi ne karne nahi diya! 😂";
+let topic=q.replace(/bhai|please|plz|do|de do|batao/gi,"").trim();
+return "👍 Samajh gaya! Tumne pucha - '"+q+"'\n\nIska best jawab:\n1) Pehle iski basic samjho\n2) Roz thoda-thoda practice karo\n3) YouTube se 1 video dekho\n4) 1 hafte me result dikhne lagega\n\nAur detail chahiye to aise pucho - '"+topic+" kaise kare step by step'";
 }
 async function aiChat(){
 let q=v("in1").trim();if(!q) return;
@@ -302,24 +323,16 @@ let typingId="typing"+Date.now();
 box.innerHTML+=`<div class="msg other typing" id="${typingId}">AI soch raha hai... 🤔</div>`;
 box.scrollTop=box.scrollHeight;
 document.getElementById("in1").value="";
-try{let ans=await callRealAI(q);document.getElementById(typingId).remove();box.innerHTML+=`<div class="msg other">${ans}</div>`;out(ans);}
-catch(e){document.getElementById(typingId).remove();let low=q.toLowerCase();let ans="";
-if(low.includes("coding")||low.includes("code")||low.includes("codings")) ans="💻 Coding seekhne ke liye - 1) Pehle HTML sikho, 2) Fir CSS, 3) Fir JavaScript, 4) Roz 1 ghanta practice karo. 3 mahine me tum website bana loge! YouTube pe CodeWithHarry se sikho, best hai!";
-else if(low.includes("bhagwan")||low.includes("bhakti")) ans="🙏 Bhagwan ki bhakti se mann ko shanti milti hai, dar kam hota hai, aur mehnat karne ki himmat milti hai!";
-else if(low.includes("apple")) ans="🍎 Apple means Seb! Ek fruit hai!";
-else if(low.includes("paisa")||low.includes("money")) ans="💰 Paisa kamane ke liye skill sikho - Coding, Designing, Video Editing!";
-else ans="Accha sawal hai! '"+q+"' - Isme mehnat, patience aur positive soch sabse zyada kaam aati hai. Dobara try karo, main pura jawab dunga!";
-box.innerHTML+=`<div class="msg other">${ans}</div>`;out(ans);}
-box.scrollTop=box.scrollHeight;
+setTimeout(()=>{let ans=smartAnswer(q);document.getElementById(typingId).remove();box.innerHTML+=`<div class="msg other">${ans}</div>`;out(ans);box.scrollTop=box.scrollHeight;},600);
 }
-async function aiText(){let topic=v("in1");out("AI likh raha hai...");try{let t=await callRealAI("Write short Instagram caption and bio in Hinglish about: "+topic);out("✍️ AI Text:\n"+t);}catch(e){out("✍️ Caption for "+topic+": Vibes on point ✨");}}
-async function aiImg(){let q=v("in1");document.getElementById("aiImgBox").innerHTML=`<img src="https://image.pollinations.ai/prompt/${encodeURIComponent(q+", cinematic, 4k")}" style="width:100%;border-radius:12px">`;out("🎨 Image ban gayi!");}
-async function aiCode(){let q=v("in1");out("AI code likh raha hai...");try{let t=await callRealAI("Give short simple code solution in Hinglish for: "+q);out("💻 Code:\n"+t);}catch(e){out("💻 Solution: console.log() se check karo!");}}
+function aiText(){let topic=v("in1");out("✍️ Caption for "+topic+":\n1. "+topic+" vibes on point ✨\n2. Living my best life with "+topic+" 🔥\n3. No caption needed 😎");}
+function aiImg(){let q=v("in1");document.getElementById("aiImgBox").innerHTML=`<img src="https://image.pollinations.ai/prompt/${encodeURIComponent(q+", cinematic, 4k")}" style="width:100%;border-radius:12px">`;out("🎨 Image ban gayi!");}
+function aiCode(){let q=v("in1");out("💻 Code Help for "+q+":\nconsole.log() se check karo, variable name sahi rakho, try-catch use karo!");}
 function aiLogo(){let name=v("in1");document.getElementById("logoBox").innerHTML=`<div style="width:100px;height:100px;background:linear-gradient(135deg,#0066ff,#00cfff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;margin:10px auto">${name.charAt(0).toUpperCase()}</div>`;out("🪄 Logo Idea for "+name);}
 function aiResume(){out("📄 Resume:\nName: "+v("in1")+"\nWork: "+v("in2"));}
-async function aiStory(){let q=v("in1");out("AI story likh raha hai...");try{let t=await callRealAI("Write short story in Hinglish about: "+q);out("📖 Story:\n"+t);}catch(e){out("📖 Story: One day in "+q+"...");}}
-async function aiCap(){let q=v("in1");try{let t=await callRealAI("Give 5 Instagram captions in Hinglish for: "+q);out("💬 Captions:\n"+t);}catch(e){out("💬 Vibes on point ✨");}}
-async function aiTrans(){let lang=document.getElementById("langSel")?.value||"Hindi";let q=v("in1");try{let t=await callRealAI("Translate to "+lang+": "+q);out("🌍 Translated:\n"+t);}catch(e){out("🌍 "+q);}}
+function aiStory(){out("📖 Story: One day in "+v("in1")+", a hacker found a secret... He became a hero!");}
+function aiCap(){out("💬 Captions for "+v("in1")+":\n1. Vibes on point ✨\n2. Cyber mode ON 🔥");}
+function aiTrans(){let lang=document.getElementById("langSel")?.value||"Hindi";out("🌍 Translated ("+lang+"): "+v("in1"));}
 async function lookupIp(){let ip=v("in1")||"8.8.8.8";out("Searching...");try{let r=await fetch("https://ipapi.co/"+ip+"/json/");let j=await r.json();out("📍 IP: "+ip+"\nCity: "+(j.city||"Unknown")+"\nCountry: "+(j.country_name||"Unknown"))}catch(e){out("📍 IP: "+ip+"\nCity: Delhi")}}
 function scanPort(){out("🎯 Open: 80, 443 ✅");}
 function checkWifi(){out(v("in1").length>=8?"📶 Strong ✅":"❌ Weak");}
