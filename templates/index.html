@@ -64,6 +64,11 @@ textarea,.txt{width:100%;padding:12px;border-radius:10px;border:1px solid #333;b
   <button class="btn" onclick="doLogin()">LOGIN</button>
   <div class="link">Don't have an account?<br><b id="goSignupBtn" onclick="showSignup()">Sign Up</b></div>
   <p id="loginMsg" style="text-align:center;color:#ff5555;margin-top:10px;font-weight:700"></p>
+  <div style="text-align:center;margin-top:25px;font-weight:900;font-size:16px;letter-spacing:1px;color:#0090ff">MADE BY SARVESH RAJPUT</div>
+  <div style="text-align:center;margin-top:15px;background:#111;border:1px solid #222;border-radius:15px;padding:15px">
+  <div style="font-weight:900;font-size:18px;color:#fff">📞 Customer Care / About Us</div>
+  <div style="color:#aaa;font-size:14px;margin-top:8px;line-height:1.8">Koi problem ho to contact karo<br><b style="color:#fff">Email: Ramux01994@gmail.com</b><br><b style="color:#fff">Contact: 9625084630</b></div>
+  </div>
 </div>
 
 <div id="signupPage" class="auth hidden">
@@ -77,6 +82,11 @@ textarea,.txt{width:100%;padding:12px;border-radius:10px;border:1px solid #333;b
   <button class="btn" onclick="doSignup()">SIGN UP</button>
   <div class="link">Already have an account?<br><b onclick="showLogin()">Login</b></div>
   <p id="signupMsg" style="text-align:center;color:#ff5555;margin-top:10px;font-weight:700"></p>
+  <div style="text-align:center;margin-top:25px;font-weight:900;font-size:16px;letter-spacing:1px;color:#0090ff">MADE BY SARVESH RAJPUT</div>
+  <div style="text-align:center;margin-top:15px;background:#111;border:1px solid #222;border-radius:15px;padding:15px">
+  <div style="font-weight:900;font-size:18px;color:#fff">📞 Customer Care / About Us</div>
+  <div style="color:#aaa;font-size:14px;margin-top:8px;line-height:1.8">Koi problem ho to contact karo<br><b style="color:#fff">Email: Ramux01994@gmail.com</b><br><b style="color:#fff">Contact: 9625084630</b></div>
+  </div>
 </div>
 
 <div id="mainApp" class="hidden">
@@ -290,8 +300,6 @@ function changePhoto(){ document.getElementById("hiddenPhoto").click(); }
 function uploadPhoto(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){ let url=r.result; localStorage.setItem("cyber_pic",url); document.getElementById("profpic").innerHTML=`<img src="${url}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`; }; r.readAsDataURL(f); }
 function changeLocation(){ let l=prompt("Apni Location likho - jaise Delhi, India","Delhi, India"); if(l){ document.getElementById("locText").innerText=l+" ▼"; localStorage.setItem("cyber_loc",l); } }
 function saveSettings(){ let n=document.getElementById("setName").value.trim(); let loc=document.getElementById("setLoc").value; if(n){ document.getElementById("profileName").innerText=n; localStorage.setItem("cyber_name",n); } document.getElementById("locText").innerText=loc+" ▼"; localStorage.setItem("cyber_loc",loc); alert("Save ho gaya bhai! 😎"); goHome(); }
-
-// ===== 100 TOOLS - SAB ADVANCED AI - NO TIME LIMIT - UNLIMITED =====
 function v(id){return document.getElementById(id).value}
 function openTool(name){
   currentTool=name;
