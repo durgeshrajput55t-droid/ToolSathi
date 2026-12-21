@@ -29,7 +29,7 @@ import os, json, urllib.request
 def ai():
     q = request.args.get('q', '')
     key = os.environ.get('GEMINI_API_KEY')
-    url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + key
+    url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + key
     text = 'You are an expert assistant. Answer in same language as user. Question: ' + q
     data = json.dumps({'contents': [{'parts': [{'text': text}]}]}).encode()
     
