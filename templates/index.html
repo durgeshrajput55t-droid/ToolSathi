@@ -321,7 +321,7 @@ async function aiChat(){
   let myName=document.getElementById("profileName").innerText;
   let prompt="You are an advanced AI like ChatGPT, expert in "+currentTool+". Talk like desi big brother in Hinglish. User name is "+myName+". Give CORRECT, DIRECT, ADVANCED answer, no time limit, always answer. Question: "+q;
   let answer="";
-  try{ let res=await fetch("https://text.pollinations.ai/"+encodeURIComponent(prompt)+"?model=openai-fast"); let txt=await res.text(); if(txt && txt.length>3) answer=txt; }catch(e){}
+  try{let res=await fetch("/ai?q="+encodeURIComponent(prompt));answer=await res.text();}catch(e){}
   if(!answer){ try{ let r2=await fetch("https://api.duckduckgo.com/?q="+encodeURIComponent(q)+"&format=json&no_html=1&skip_disambig=1"); let d=await r2.json(); if(d.AbstractText) answer=d.AbstractText; }catch(e){} }
   if(!answer) answer="Bhai net slow hai, ek baar fir se puch na! Internet on karke '"+q+"' likh.";
   document.getElementById(tid).remove(); box.innerHTML+=`<div class="msg other">${answer}</div>`; box.scrollTop=box.scrollHeight;
