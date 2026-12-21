@@ -280,7 +280,7 @@ function doLogin(){
   let n=document.getElementById("loginName").value.trim(), e=document.getElementById("loginEmail").value.trim(), p=document.getElementById("loginPass").value;
   if(!n||!e){document.getElementById("loginMsg").innerText="Bhai naam aur email bharo!";return;}
   let saved=JSON.parse(localStorage.getItem("cyber_user")||"null");
-  if(saved && saved.email===e && saved.pass!==p && p!==""){document.getElementById("loginMsg").innerText="Galat password!";return;}
+  if(!saved){document.getElementById("loginMsg").innerText="Pehle Sign Up karo bhai";return}if(saved.email!==e||saved.pass!==p){document.getElementById("loginMsg").innerText="Galat email ya password";return}
   let finalName=saved?saved.name:n;
   document.getElementById("profileName").innerText=finalName;
   localStorage.setItem("cyber_login","yes"); localStorage.setItem("cyber_name",finalName);
